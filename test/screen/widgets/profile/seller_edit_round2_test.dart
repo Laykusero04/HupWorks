@@ -204,7 +204,8 @@ void main() {
     await t.enterText(
         find.byWidgetPredicate(
             (w) => w is TextField && w.controller?.text == '1990'),
-        '2010');
+        // Relative to today so the test does not rot: always under 16.
+        '${DateTime.now().year - 10}');
     await t.pump();
     expect(f, findsWidgets);
     expect(ageSwitch(t).value, isFalse);

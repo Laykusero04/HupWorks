@@ -109,5 +109,5 @@ const List<String> reportTitle = [
   'Other reasons',
 ];
 
-const List<String> currency = ['EUR', 'USD', 'BDT'];
-String selectedCurrency = 'USD';
+const List<String> currency = ['EUR', 'USD'];
+String selectedCurrency = 'EUR';

@@ -1173,7 +1173,7 @@ class _CreateNewJobPostState extends State<CreateNewJobPost>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionHeader(IconlyBold.wallet, l10n.createJobStepBudget),
+        _sectionHeader(IconlyBold.chart, l10n.createJobStepBudget),
         const SizedBox(height: 8),
         Text(
           l10n.createJobBudgetSubtitle,

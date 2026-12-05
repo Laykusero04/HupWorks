@@ -151,9 +151,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get favorite => 'সংরক্ষণ';
 
   @override
-  String get transaction => 'লেনদেন';
-
-  @override
   String get saving => 'সংরক্ষণ হচ্ছে...';
 
   @override
@@ -955,9 +952,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get activeContracts => 'সক্রিয় চুক্তি';
 
   @override
-  String get wallet => 'ওয়ালেট';
-
-  @override
   String get needsAttention => 'মনোযোগ প্রয়োজন';
 
   @override
@@ -1172,19 +1166,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get deposit => 'জমা';
 
   @override
-  String get withdraw => 'উত্তোলন';
-
-  @override
-  String get addPaymentMethod => 'পেমেন্ট পদ্ধতি যোগ';
-
-  @override
   String get amount => 'পরিমাণ';
 
   @override
   String get history => 'ইতিহাস';
-
-  @override
-  String get noTransactionsYet => 'এখনও কোনো লেনদেন নেই';
 
   @override
   String get supportChat => 'সাপোর্ট চ্যাট';
@@ -1648,18 +1633,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get depositHistory => 'জমার ইতিহাস';
 
   @override
-  String get paymentMethods => 'পেমেন্ট পদ্ধতি';
-
-  @override
-  String get withdrawals => 'উত্তোলন';
-
-  @override
-  String get withdrawMoney => 'টাকা উত্তোলন';
-
-  @override
-  String get withdrawHistory => 'উত্তোলনের ইতিহাস';
-
-  @override
   String balanceWithAmount(String amount) {
     return 'ব্যালেন্স: $amount';
   }
@@ -2015,28 +1988,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noDepositHistory => 'কোনো জমার ইতিহাস নেই';
 
   @override
-  String get withdrawalRequestSubmitted => 'উত্তোলনের অনুরোধ জমা হয়েছে!';
-
-  @override
-  String get withdrawMethod => 'উত্তোলন পদ্ধতি';
-
-  @override
   String get enterAmount => 'পরিমাণ লিখুন';
 
   @override
   String get creditOrDebitCard => 'ক্রেডিট বা ডেবিট কার্ড';
-
-  @override
-  String get txnTypeDeposit => 'জমা';
-
-  @override
-  String get txnTypeWithdrawal => 'উত্তোলন';
-
-  @override
-  String get txnTypeEarning => 'আয়';
-
-  @override
-  String get txnTypePayment => 'পেমেন্ট';
 
   @override
   String get processingOrder => 'আমরা আপনার\nঅর্ডার প্রক্রিয়া করছি';
@@ -2088,19 +2043,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gotIt => 'বুঝেছি!';
 
   @override
-  String get withdrawAmount => 'উত্তোলনের পরিমাণ';
-
-  @override
-  String get reviewWithdrawalDetails => 'উত্তোলনের বিবরণ পর্যালোচনা করুন';
-
-  @override
   String get transferTo => 'স্থানান্তর';
 
   @override
   String get account => 'অ্যাকাউন্ট';
-
-  @override
-  String get withdrawalCompleted => 'উত্তোলন সম্পন্ন';
 
   @override
   String get orderCompleted => 'অর্ডার সম্পন্ন';
@@ -2956,18 +2902,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String skillAlreadyAdded(String skill) {
     return 'You already added \"$skill\"';
   }
-
-  @override
-  String get noWithdrawalHistory => 'No withdrawal history';
-
-  @override
-  String get paymentPayPal => 'PayPal';
-
-  @override
-  String get paymentCreditCard => 'Credit Card';
-
-  @override
-  String get paymentBkash => 'Bkash';
 
   @override
   String get bidOfferLabel => 'Bid Offer';

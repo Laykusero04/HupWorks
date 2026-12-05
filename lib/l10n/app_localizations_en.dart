@@ -151,9 +151,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorite => 'Save';
 
   @override
-  String get transaction => 'Transaction';
-
-  @override
   String get saving => 'Saving...';
 
   @override
@@ -515,11 +512,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appOnboardPage5Body => 'Finish your shift and leave a review.';
 
   @override
-  String get appOnboardPage6Title => 'Get paid';
+  String get appOnboardPage6Title => 'Hours & payment';
 
   @override
   String get appOnboardPage6Body =>
-      'Enter your hours and send your invoice to the employer. Once they approve it based on your clock-in and clock-out times, you get paid according to your preferences!';
+      'Your hours come from your clock-in and clock-out times. Once the employer approves them, you and the employer arrange payment directly. Payment happens outside the app.';
 
   @override
   String get appOnboardPage7Title => 'Huppakee — update your admin';
@@ -953,9 +950,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activeContracts => 'Active contracts';
 
   @override
-  String get wallet => 'Wallet';
-
-  @override
   String get needsAttention => 'Needs attention';
 
   @override
@@ -1171,19 +1165,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deposit => 'Deposit';
 
   @override
-  String get withdraw => 'Withdraw';
-
-  @override
-  String get addPaymentMethod => 'Add payment method';
-
-  @override
   String get amount => 'Amount';
 
   @override
   String get history => 'History';
-
-  @override
-  String get noTransactionsYet => 'No transactions yet';
 
   @override
   String get supportChat => 'Support chat';
@@ -1645,18 +1630,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depositHistory => 'Deposit History';
 
   @override
-  String get paymentMethods => 'Payment Methods';
-
-  @override
-  String get withdrawals => 'Withdrawals';
-
-  @override
-  String get withdrawMoney => 'Withdraw Money';
-
-  @override
-  String get withdrawHistory => 'Withdraw History';
-
-  @override
   String balanceWithAmount(String amount) {
     return 'Balance: $amount';
   }
@@ -2011,28 +1984,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDepositHistory => 'No deposit history';
 
   @override
-  String get withdrawalRequestSubmitted => 'Withdrawal request submitted!';
-
-  @override
-  String get withdrawMethod => 'Withdraw method';
-
-  @override
   String get enterAmount => 'Enter amount';
 
   @override
   String get creditOrDebitCard => 'Credit or Debit Card';
-
-  @override
-  String get txnTypeDeposit => 'Deposit';
-
-  @override
-  String get txnTypeWithdrawal => 'Withdrawal';
-
-  @override
-  String get txnTypeEarning => 'Earning';
-
-  @override
-  String get txnTypePayment => 'Payment';
 
   @override
   String get processingOrder => 'We\'re processing\nyour Order';
@@ -2085,19 +2040,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gotIt => 'Got it!';
 
   @override
-  String get withdrawAmount => 'Withdraw Amount';
-
-  @override
-  String get reviewWithdrawalDetails => 'Review your withdrawal details';
-
-  @override
   String get transferTo => 'Transfer To';
 
   @override
   String get account => 'Account';
-
-  @override
-  String get withdrawalCompleted => 'Withdrawal Completed';
 
   @override
   String get orderCompleted => 'Order Completed';
@@ -2953,18 +2899,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String skillAlreadyAdded(String skill) {
     return 'You already added \"$skill\"';
   }
-
-  @override
-  String get noWithdrawalHistory => 'No withdrawal history';
-
-  @override
-  String get paymentPayPal => 'PayPal';
-
-  @override
-  String get paymentCreditCard => 'Credit Card';
-
-  @override
-  String get paymentBkash => 'Bkash';
 
   @override
   String get bidOfferLabel => 'Application price';

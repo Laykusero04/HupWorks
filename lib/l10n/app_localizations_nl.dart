@@ -152,9 +152,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get favorite => 'Opslaan';
 
   @override
-  String get transaction => 'Transactie';
-
-  @override
   String get saving => 'Opslaan...';
 
   @override
@@ -521,11 +518,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Rond je dienst af en laat een review achter.';
 
   @override
-  String get appOnboardPage6Title => 'Krijg betaald';
+  String get appOnboardPage6Title => 'Uren & betaling';
 
   @override
   String get appOnboardPage6Body =>
-      'Vul je uren in en stuur je factuur naar de werkgever. Zodra de werkgever deze goedkeurt a.d.h.v. je in- en uitkloktijd, krijg je betaald a.d.h.v. je voorkeuren!';
+      'Je uren komen uit je in- en uitkloktijden. Zodra de werkgever ze goedkeurt, regel je de betaling rechtstreeks met de werkgever. De betaling gebeurt buiten de app.';
 
   @override
   String get appOnboardPage7Title => 'Huppakee, administratie bijwerken';
@@ -960,9 +957,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get activeContracts => 'Actieve overeenkomsten';
 
   @override
-  String get wallet => 'Portemonnee';
-
-  @override
   String get needsAttention => 'Aandacht nodig';
 
   @override
@@ -1178,19 +1172,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get deposit => 'Storten';
 
   @override
-  String get withdraw => 'Opnemen';
-
-  @override
-  String get addPaymentMethod => 'Betaalmethode toevoegen';
-
-  @override
   String get amount => 'Bedrag';
 
   @override
   String get history => 'Geschiedenis';
-
-  @override
-  String get noTransactionsYet => 'Nog geen transacties';
 
   @override
   String get supportChat => 'Supportchat';
@@ -1656,18 +1641,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get depositHistory => 'Stortingsgeschiedenis';
 
   @override
-  String get paymentMethods => 'Betaalmethoden';
-
-  @override
-  String get withdrawals => 'Opnames';
-
-  @override
-  String get withdrawMoney => 'Geld opnemen';
-
-  @override
-  String get withdrawHistory => 'Opnamegeschiedenis';
-
-  @override
   String balanceWithAmount(String amount) {
     return 'Saldo: $amount';
   }
@@ -2026,28 +1999,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get noDepositHistory => 'Geen stortingsgeschiedenis';
 
   @override
-  String get withdrawalRequestSubmitted => 'Opnameverzoek ingediend!';
-
-  @override
-  String get withdrawMethod => 'Opnamemethode';
-
-  @override
   String get enterAmount => 'Voer bedrag in';
 
   @override
   String get creditOrDebitCard => 'Credit- of debetkaart';
-
-  @override
-  String get txnTypeDeposit => 'Storting';
-
-  @override
-  String get txnTypeWithdrawal => 'Opname';
-
-  @override
-  String get txnTypeEarning => 'Verdienste';
-
-  @override
-  String get txnTypePayment => 'Betaling';
 
   @override
   String get processingOrder => 'We verwerken\nje bestelling';
@@ -2100,19 +2055,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gotIt => 'Begrepen!';
 
   @override
-  String get withdrawAmount => 'Opnamebedrag';
-
-  @override
-  String get reviewWithdrawalDetails => 'Controleer je opnamegegevens';
-
-  @override
   String get transferTo => 'Overmaken naar';
 
   @override
   String get account => 'Account';
-
-  @override
-  String get withdrawalCompleted => 'Opname voltooid';
 
   @override
   String get orderCompleted => 'Order voltooid';
@@ -2974,18 +2920,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String skillAlreadyAdded(String skill) {
     return 'U heeft \"$skill\" al toegevoegd';
   }
-
-  @override
-  String get noWithdrawalHistory => 'Geen opnamegeschiedenis';
-
-  @override
-  String get paymentPayPal => 'PayPal';
-
-  @override
-  String get paymentCreditCard => 'Creditcard';
-
-  @override
-  String get paymentBkash => 'Bkash';
 
   @override
   String get bidOfferLabel => 'Prijs van aanmelding';

@@ -376,12 +376,6 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get favorite;
 
-  /// No description provided for @transaction.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction'**
-  String get transaction;
-
   /// No description provided for @saving.
   ///
   /// In en, this message translates to:
@@ -1027,13 +1021,13 @@ abstract class AppLocalizations {
   /// No description provided for @appOnboardPage6Title.
   ///
   /// In en, this message translates to:
-  /// **'Get paid'**
+  /// **'Hours & payment'**
   String get appOnboardPage6Title;
 
   /// No description provided for @appOnboardPage6Body.
   ///
   /// In en, this message translates to:
-  /// **'Enter your hours and send your invoice to the employer. Once they approve it based on your clock-in and clock-out times, you get paid according to your preferences!'**
+  /// **'Your hours come from your clock-in and clock-out times. Once the employer approves them, you and the employer arrange payment directly. Payment happens outside the app.'**
   String get appOnboardPage6Body;
 
   /// No description provided for @appOnboardPage7Title.
@@ -1858,12 +1852,6 @@ abstract class AppLocalizations {
   /// **'Active contracts'**
   String get activeContracts;
 
-  /// No description provided for @wallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Wallet'**
-  String get wallet;
-
   /// No description provided for @needsAttention.
   ///
   /// In en, this message translates to:
@@ -2254,18 +2242,6 @@ abstract class AppLocalizations {
   /// **'Deposit'**
   String get deposit;
 
-  /// No description provided for @withdraw.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdraw'**
-  String get withdraw;
-
-  /// No description provided for @addPaymentMethod.
-  ///
-  /// In en, this message translates to:
-  /// **'Add payment method'**
-  String get addPaymentMethod;
-
   /// No description provided for @amount.
   ///
   /// In en, this message translates to:
@@ -2277,12 +2253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History'**
   String get history;
-
-  /// No description provided for @noTransactionsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No transactions yet'**
-  String get noTransactionsYet;
 
   /// No description provided for @supportChat.
   ///
@@ -3088,30 +3058,6 @@ abstract class AppLocalizations {
   /// **'Deposit History'**
   String get depositHistory;
 
-  /// No description provided for @paymentMethods.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment Methods'**
-  String get paymentMethods;
-
-  /// No description provided for @withdrawals.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdrawals'**
-  String get withdrawals;
-
-  /// No description provided for @withdrawMoney.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdraw Money'**
-  String get withdrawMoney;
-
-  /// No description provided for @withdrawHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdraw History'**
-  String get withdrawHistory;
-
   /// No description provided for @balanceWithAmount.
   ///
   /// In en, this message translates to:
@@ -3748,18 +3694,6 @@ abstract class AppLocalizations {
   /// **'No deposit history'**
   String get noDepositHistory;
 
-  /// No description provided for @withdrawalRequestSubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdrawal request submitted!'**
-  String get withdrawalRequestSubmitted;
-
-  /// No description provided for @withdrawMethod.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdraw method'**
-  String get withdrawMethod;
-
   /// No description provided for @enterAmount.
   ///
   /// In en, this message translates to:
@@ -3771,30 +3705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit or Debit Card'**
   String get creditOrDebitCard;
-
-  /// No description provided for @txnTypeDeposit.
-  ///
-  /// In en, this message translates to:
-  /// **'Deposit'**
-  String get txnTypeDeposit;
-
-  /// No description provided for @txnTypeWithdrawal.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdrawal'**
-  String get txnTypeWithdrawal;
-
-  /// No description provided for @txnTypeEarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Earning'**
-  String get txnTypeEarning;
-
-  /// No description provided for @txnTypePayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment'**
-  String get txnTypePayment;
 
   /// No description provided for @processingOrder.
   ///
@@ -3892,18 +3802,6 @@ abstract class AppLocalizations {
   /// **'Got it!'**
   String get gotIt;
 
-  /// No description provided for @withdrawAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdraw Amount'**
-  String get withdrawAmount;
-
-  /// No description provided for @reviewWithdrawalDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Review your withdrawal details'**
-  String get reviewWithdrawalDetails;
-
   /// No description provided for @transferTo.
   ///
   /// In en, this message translates to:
@@ -3915,12 +3813,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account'**
   String get account;
-
-  /// No description provided for @withdrawalCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Withdrawal Completed'**
-  String get withdrawalCompleted;
 
   /// No description provided for @orderCompleted.
   ///
@@ -5410,30 +5302,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You already added \"{skill}\"'**
   String skillAlreadyAdded(String skill);
-
-  /// No description provided for @noWithdrawalHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'No withdrawal history'**
-  String get noWithdrawalHistory;
-
-  /// No description provided for @paymentPayPal.
-  ///
-  /// In en, this message translates to:
-  /// **'PayPal'**
-  String get paymentPayPal;
-
-  /// No description provided for @paymentCreditCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Credit Card'**
-  String get paymentCreditCard;
-
-  /// No description provided for @paymentBkash.
-  ///
-  /// In en, this message translates to:
-  /// **'Bkash'**
-  String get paymentBkash;
 
   /// No description provided for @bidOfferLabel.
   ///

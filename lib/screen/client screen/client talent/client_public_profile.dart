@@ -130,7 +130,7 @@ class _ClientPublicProfileState extends State<ClientPublicProfile> {
         elevation: 0,
         iconTheme: const IconThemeData(color: kNeutralColor),
         title: Text(
-          'Client profile',
+          context.l10n.clientProfile,
           style: kTextStyle.copyWith(
             color: kPrimaryText,
             fontWeight: FontWeight.bold,
@@ -256,11 +256,11 @@ class _ClientPublicProfileState extends State<ClientPublicProfile> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _stat('$jobCount', 'Jobs posted'),
+                      _stat('$jobCount', context.l10n.jobsPosted),
                       _divider(),
-                      _stat(memberSince, 'Member since'),
+                      _stat(memberSince, context.l10n.memberSince),
                       _divider(),
-                      _stat(avgLabel, 'Avg rating'),
+                      _stat(avgLabel, context.l10n.avgRating),
                     ],
                   ),
                 ),
@@ -278,7 +278,7 @@ class _ClientPublicProfileState extends State<ClientPublicProfile> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'About',
+                          context.l10n.about,
                           style: kTextStyle.copyWith(
                             color: kPrimaryText,
                             fontWeight: FontWeight.bold,
@@ -307,19 +307,26 @@ class _ClientPublicProfileState extends State<ClientPublicProfile> {
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Row(
                   children: [
-                    Text(
-                      context.l10n.reviews,
-                      style: kTextStyle.copyWith(
-                        color: kNeutralColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                    Expanded(
+                      child: Text(
+                        context.l10n.reviews,
+                        style: kTextStyle.copyWith(
+                          color: kNeutralColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
-                    const Spacer(),
-                    Text(
-                      reviewCount == 0 ? 'None yet' : '$reviewCount total',
-                      style: kTextStyle.copyWith(
-                          color: kLightNeutralColor, fontSize: 12),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        reviewCount == 0
+                            ? context.l10n.noReviewsYet
+                            : context.l10n.countTotal(reviewCount),
+                        textAlign: TextAlign.end,
+                        style: kTextStyle.copyWith(
+                            color: kLightNeutralColor, fontSize: 12),
+                      ),
                     ),
                   ],
                 ),

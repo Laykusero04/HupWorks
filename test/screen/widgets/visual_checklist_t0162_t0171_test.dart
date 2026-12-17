@@ -6,7 +6,7 @@ import 'package:freelancer/core/constants/colors.dart';
 import 'package:freelancer/core/utils/employer_verification_gate.dart';
 import 'package:freelancer/l10n/app_localizations.dart';
 import 'package:freelancer/screen/client screen/client job post/employer_verification_required_gate.dart';
-import 'package:freelancer/screen/widgets/auth/auth_ui.dart';
+import 'package:freelancer/screen/widgets/private_details/privacy_consent_row.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Visual checklist (QA, widget level) for T-0171 gate screen and T-0162
@@ -77,13 +77,16 @@ void main() {
           scale: scale,
           locale: Locale(code),
           child: Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.all(16),
-              child: AuthTermsRow(
-                checked: false,
-                accentColor: kPrimaryFill,
-                onChanged: (_) {},
-                launcher: (_) async => true,
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: PrivacyConsentRow(
+                  checked: false,
+                  showVersion: false,
+                  accent: kPrimaryFill,
+                  onChanged: (_) {},
+                  launcher: (_) async => true,
+                ),
               ),
             ),
           ),
@@ -93,17 +96,18 @@ void main() {
         expect(checkbox, findsOneWidget);
         _expectInside(t, checkbox, viewport, 'checkbox');
         // The terms span is part of a RichText; check the whole row box.
-        final row = find.byType(AuthTermsRow);
-        _expectInside(t, row, viewport, 'terms row');
+        final row = find.byType(PrivacyConsentRow);
+        _expectInside(t, row, viewport, 'terms row', vertical: false);
         // The "Terms of Service" link is a TextSpan inside RichText.
         final richTexts = find.byType(RichText);
         expect(richTexts, findsWidgets);
         var checked = 0;
         for (final e in richTexts.evaluate()) {
           final rt = e.widget as RichText;
-          if (rt.text.toPlainText().contains(l10n.authTermsOfService)) {
+          if (rt.text.toPlainText().contains(l10n.pdConsentTerms)) {
             checked++;
-            _expectInside(t, find.byWidget(rt), viewport, 'terms text');
+            _expectInside(t, find.byWidget(rt), viewport, 'terms text',
+                vertical: false);
           }
         }
         expect(checked, greaterThan(0), reason: 'terms link text not found');
@@ -153,26 +157,28 @@ Future<void> _pump(
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     builder: (context, w) => MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaler: TextScaler.linear(scale)),
+      data:
+          MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
       child: w!,
     ),
     home: child,
   ));
   for (var i = 0; i < 5; i++) {
-    await t.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 5)));
+    await t
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
     await t.pump(const Duration(milliseconds: 50));
   }
 }
 
 /// The widget must be laid out and fully inside the viewport.
-void _expectInside(WidgetTester t, Finder f, Size viewport, String what) {
+void _expectInside(WidgetTester t, Finder f, Size viewport, String what,
+    {bool vertical = true}) {
   final rect = t.getRect(f.first);
   expect(rect.left >= 0 && rect.top >= 0, isTrue,
       reason: '$what starts off-screen: $rect');
   expect(rect.right <= viewport.width + 0.5, isTrue,
       reason: '$what runs past ${viewport.width}pt: $rect');
-  expect(rect.bottom <= viewport.height + 0.5, isTrue,
+  // The sign-up form scrolls, so long rows may run below the first screen.
+  expect(!vertical || rect.bottom <= viewport.height + 0.5, isTrue,
       reason: '$what runs below ${viewport.height}pt: $rect');
 }

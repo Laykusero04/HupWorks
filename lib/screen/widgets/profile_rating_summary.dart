@@ -60,9 +60,13 @@ class ProfileRatingSummary extends StatelessWidget {
           ),
           if (reviewCount > 0) ...[
             Text(' · ', style: metaStyle.copyWith(color: onMuted)),
-            Text(
-              l10n.reviewCount(reviewCount),
-              style: metaStyle.copyWith(color: onMuted),
+            Flexible(
+              child: Text(
+                l10n.reviewCount(reviewCount),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: metaStyle.copyWith(color: onMuted),
+              ),
             ),
           ],
         ],
@@ -88,9 +92,13 @@ class ProfileRatingSummary extends StatelessWidget {
             style: valueStyle.copyWith(color: accent)),
         if (reviewCount > 0) ...[
           Text(' · ', style: metaStyle),
-          Text(
-            l10n.reviewCount(reviewCount),
-            style: metaStyle,
+          Flexible(
+            child: Text(
+              l10n.reviewCount(reviewCount),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: metaStyle,
+            ),
           ),
         ],
       ],

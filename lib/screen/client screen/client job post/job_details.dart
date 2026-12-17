@@ -1,3 +1,4 @@
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/screen/widgets/label_value_row.dart';
 import 'package:freelancer/core/chat/chat_contact_policy.dart';
 import 'package:freelancer/core/guide/guide_anchor.dart';
@@ -498,8 +499,8 @@ class _JobDetailsState extends State<JobDetails> with GuideHost<JobDetails> {
     if (!mounted) return;
     final l10n = context.l10n;
     final sellerName = seller?['name'] ?? l10n.thisFreelancer;
-    final priceLabel = JobPostsService.formatOfferAmountShort(
-        offer['price'], offer['price_basis']);
+    final priceLabel =
+        L10nLabels.offerAmountShort(l10n, offer['price'], offer['price_basis']);
     final accepted = JobPostsService.countAcceptedOffers(_offers);
     final unlimited =
         JobPostsService.workersNeededIsUnlimited(_jobPost?['workers_needed']);
@@ -888,7 +889,7 @@ class _JobDetailsState extends State<JobDetails> with GuideHost<JobDetails> {
                                                         ),
                                                       ),
                                                       Text(
-                                                        '${JobPostsService.formatOfferAmountShort(offer['price'], offer['price_basis'])} • ${JobOfferDelivery.formatLabel(offer['delivery_time'], offer['delivery_time_unit'])}',
+                                                        '${L10nLabels.offerAmountShort(context.l10n, offer['price'], offer['price_basis'])} • ${ContractText.localizeLegacy(context.l10n, JobOfferDelivery.formatLabel(offer['delivery_time'], offer['delivery_time_unit']))}',
                                                         style:
                                                             kTextStyle.copyWith(
                                                           color: kSubTitleColor,

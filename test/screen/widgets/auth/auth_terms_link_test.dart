@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:freelancer/core/constants/colors.dart';
 import 'package:freelancer/l10n/app_localizations.dart';
 import 'package:freelancer/screen/app_config/app_config.dart';
-import 'package:freelancer/screen/widgets/auth/auth_ui.dart';
+import 'package:freelancer/screen/widgets/private_details/privacy_consent_row.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// T-0162: the "Terms of Service" span on signup opens AppInfo.termsUrl.
+/// T-0162 / T-0228: the "Terms" span of the combined sign-up consent row opens AppInfo.termsUrl.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -20,7 +20,7 @@ void main() {
     WidgetTester t, {
     required Future<bool> Function(Uri) launcher,
     Locale locale = const Locale('en'),
-    ValueChanged<bool?>? onChanged,
+    ValueChanged<bool>? onChanged,
   }) async {
     await t.pumpWidget(MaterialApp(
       locale: locale,
@@ -29,9 +29,10 @@ void main() {
       home: Scaffold(
         body: Padding(
           padding: const EdgeInsets.all(16),
-          child: AuthTermsRow(
+          child: PrivacyConsentRow(
             checked: false,
-            accentColor: kPrimaryFill,
+            showVersion: false,
+            accent: kPrimaryFill,
             onChanged: onChanged ?? (_) {},
             launcher: launcher,
           ),

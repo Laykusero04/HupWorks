@@ -1,5 +1,6 @@
 import 'package:freelancer/screen/widgets/label_value_row.dart';
 import 'package:freelancer/core/utils/contract_text.dart';
+import 'package:freelancer/screen/widgets/contract_deadline_countdown.dart';
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/guide/guide_anchor.dart';
 import 'package:freelancer/core/guide/guide_host.dart';
@@ -29,10 +30,11 @@ import 'package:freelancer/services/orders_service.dart';
 import 'package:freelancer/screen/widgets/button_global.dart';
 import 'package:freelancer/services/seller_orders_service.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:slide_countdown/slide_countdown.dart';
 
 import '../../widgets/constant.dart';
 import '../../widgets/hour_reports_section.dart';
+import '../../widgets/invoice/order_invoices_gate.dart';
+import '../../widgets/invoice/seller_invoices_section.dart';
 import '../../widgets/order_delivery_panel.dart';
 import '../../widgets/order_payment_received_card.dart';
 import '../report/seller_report.dart';
@@ -295,15 +297,6 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
     }
   }
 
-  Duration _getTimeRemaining() {
-    final deadline = _order?['delivery_deadline'];
-    if (deadline == null) return Duration.zero;
-    final d = DateTime.tryParse(deadline);
-    if (d == null) return Duration.zero;
-    final r = d.difference(DateTime.now());
-    return r.isNegative ? Duration.zero : r;
-  }
-
   String _formatDate(String? s) {
     final d = DateTime.tryParse(s ?? '');
     if (d == null) return '';
@@ -431,7 +424,7 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
       title: OrderContractDisplay.title(_order, _service),
       statusKey: status,
       statusLabel: OrderCancellationReason.statusLabel(status, context.l10n),
-      deadlineLabel: _formatDate(_order?['delivery_deadline']),
+      deadlineLabel: _formatDate(ContractText.deliveryDeadlineRaw(_order)),
       preferredContactLabel: preferred.label,
       isWithinPreferredWindow: preferred.inWindow,
       isClientViewer: false,
@@ -732,8 +725,6 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
     final description = OrderContractDisplay.serviceInfo(_order, _service);
     final durationText = ContractText.localizeLegacy(
         l10n, OrderContractDisplay.durationLabel(_order, _service));
-    final revisionText = ContractText.localizeLegacy(
-        l10n, OrderContractDisplay.revisionsLabel(_order, _service));
     final price = ContractText.money(
         _order?['price'], Localizations.localeOf(context).toString());
     final clientName = _client?['name'] ?? l10n.roleClient;
@@ -858,20 +849,28 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
                     _buildCancelledSummary(),
                     const SizedBox(height: 12),
                   ],
-                  if (isCompleted) ...[
-                    OrderPaymentReceivedCard(
-                      guideAnchor: _anchor(
-                          _guidePaidKey,
-                          l10n.guideSellerContractPaidTitle,
-                          l10n.guideSellerContractPaidDesc,
-                          radius: BorderRadius.circular(12)),
+                  if (isCompleted)
+                    // Hidden once the contract has a non-draft invoice: the
+                    // invoice status is then the payment record (T-0208).
+                    HideWhenOrderHasInvoices(
                       orderId: widget.orderId,
-                      order: _order,
-                      isSellerView: true,
-                      onChanged: _loadOrder,
+                      child: Column(
+                        children: [
+                          OrderPaymentReceivedCard(
+                            guideAnchor: _anchor(
+                                _guidePaidKey,
+                                l10n.guideSellerContractPaidTitle,
+                                l10n.guideSellerContractPaidDesc,
+                                radius: BorderRadius.circular(12)),
+                            orderId: widget.orderId,
+                            order: _order,
+                            isSellerView: true,
+                            onChanged: _loadOrder,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 12),
-                  ],
                   if (deliveries.isNotEmpty) ...[
                     OrderDeliveryPanel(
                       guideAnchor: _anchor(
@@ -928,21 +927,7 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
                                       ),
                                     ),
                                   ),
-                                  const Spacer(),
-                                  if (!isCancelled && !isCancellationRequested)
-                                    SlideCountdownSeparated(
-                                      duration: _getTimeRemaining(),
-                                      separatorType: SeparatorType.symbol,
-                                      separatorStyle: kTextStyle.copyWith(
-                                          color: Colors.transparent),
-                                      decoration: BoxDecoration(
-                                        color: isCompleted
-                                            ? const Color(0xFFBFBFBF)
-                                            : kSellerPrimary,
-                                        borderRadius:
-                                            BorderRadius.circular(3.0),
-                                      ),
-                                    ),
+                                  ...contractDeadlineCountdown(context, _order, kSellerPrimary),
                                 ],
                               ),
                               const SizedBox(height: 10.0),
@@ -993,33 +978,13 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
                                 OrderCancellationReason.statusLabel(
                                     status, l10n),
                               ),
-                              const SizedBox(height: 15.0),
-                              Text(
-                                l10n.orderDetailsTitle,
-                                style: kTextStyle.copyWith(
-                                  color: kNeutralColor,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 8.0),
-                              _row(l10n.labelRevisions, revisionText),
-                              const SizedBox(height: 15.0),
-                              Text(
-                                l10n.orderSummary,
-                                style: kTextStyle.copyWith(
-                                  color: kNeutralColor,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 8.0),
-                              _row(l10n.labelTotal, price),
-                              if (_formatDate(_order?['delivery_deadline'])
+                              if (_formatDate(ContractText.deliveryDeadlineRaw(_order))
                                   .trim()
                                   .isNotEmpty) ...[
                                 const SizedBox(height: 8.0),
                                 _row(
                                   l10n.deliveryDate,
-                                  _formatDate(_order?['delivery_deadline']),
+                                  _formatDate(ContractText.deliveryDeadlineRaw(_order)),
                                 ),
                               ],
                               if (ShiftSchedule.fromOrderMap(_order)
@@ -1085,6 +1050,10 @@ class _SellerOrderDetailsState extends State<SellerOrderDetails>
                             isEmployer: false,
                             onChanged: _loadOrder,
                           ),
+                        if (status == 'active' ||
+                            status == 'delivered' ||
+                            status == 'completed')
+                          SellerInvoicesSection(orderId: widget.orderId),
                         SizedBox(height: 15.0 + bottomInset),
                       ],
                     ),

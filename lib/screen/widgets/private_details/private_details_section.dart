@@ -10,7 +10,6 @@ import 'package:freelancer/screen/widgets/constant.dart';
 import 'package:freelancer/screen/widgets/private_details/dob_field.dart';
 import 'package:freelancer/screen/widgets/private_details/private_details_errors.dart';
 import 'package:freelancer/screen/widgets/private_details/privacy_consent_row.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
 import 'package:freelancer/services/user_private_details_service.dart';
 import 'package:intl/intl.dart';
 
@@ -143,7 +142,6 @@ class PrivateDetailsSectionState extends State<PrivateDetailsSection> {
         consentVersion: plan.consent ? AppInfo.privacyConsentVersion : null,
         clear: plan.clear,
       );
-      if (plan.consent) PersonalDetailsGate.markSaved();
       final fresh = await widget.loader().catchError((_) => null);
       if (mounted) setState(() => _row = fresh ?? r);
       return true;

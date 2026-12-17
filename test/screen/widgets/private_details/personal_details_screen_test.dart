@@ -4,7 +4,6 @@ import 'package:freelancer/core/constants/colors.dart';
 import 'package:freelancer/data/models/user_private_details.dart';
 import 'package:freelancer/l10n/app_localizations.dart';
 import 'package:freelancer/screen/widgets/private_details/personal_details_screen.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
 import 'package:freelancer/services/user_private_details_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -20,22 +19,18 @@ void main() {
 
   late List<Map<String, Object?>> saved;
   late int done;
-  late int skipped;
   late int signedOut;
   Object? failWith;
   UserPrivateDetails? existing;
 
   Widget screen({
     Color accent = kPrimaryColor,
-    bool fromTrust = false,
     List<Uri>? opened,
   }) =>
       PersonalDetailsScreen(
         accent: accent,
-        fromTrust: fromTrust,
         now: today,
         onDone: () => done++,
-        onSkip: () async => skipped++,
         onSignOut: () async => signedOut++,
         loader: () async => existing,
         launcher: (uri) async {
@@ -51,11 +46,10 @@ void main() {
   setUp(() {
     saved = [];
     done = 0;
-    skipped = 0;
+
     signedOut = 0;
     failWith = null;
     existing = null;
-    PersonalDetailsGate.reset();
   });
 
   Future<void> fill(WidgetTester t, String d, String m, String y) async {
@@ -107,7 +101,6 @@ void main() {
     expect(saved.single['dob'], DateTime(2010, 11, 20));
     expect(saved.single['consent'], 'privacy-2026-11');
     expect(done, 1);
-    expect(PersonalDetailsGate.needsPrompt, isFalse);
   });
 
   testWidgets('consent unticked blocks even with a valid date', (t) async {
@@ -119,20 +112,10 @@ void main() {
     expect(saved, isEmpty);
   });
 
-  testWidgets('skip is allowed, remembered via onSkip, saves nothing',
-      (t) async {
+  testWidgets('no skip button and no skip hint (T-0228)', (t) async {
     await pdPump(t, screen());
-    await tapText(t, en.skipForNow);
-    expect(skipped, 1);
-    expect(done, 1);
-    expect(saved, isEmpty);
-  });
-
-  testWidgets('opened from the trust item: no skip button, shows back',
-      (t) async {
-    await pdPump(t, screen(fromTrust: true));
     expect(find.text(en.skipForNow), findsNothing);
-    expect(find.text(en.pdSkipHint), findsNothing);
+    expect(find.text(en.continueLabel), findsOneWidget);
   });
 
   testWidgets('server error: friendly banner, input kept, Try again works',
@@ -247,9 +230,8 @@ void main() {
         await t.tap(find.text(nl.continueLabel));
         await t.pump();
         expect(find.text(nl.pdDobErrorUnder16), findsOneWidget);
-        // Continue + Skip stay reachable (docked action bar).
+        // Continue stays reachable (docked action bar).
         expect(find.text(nl.continueLabel), findsOneWidget);
-        expect(find.text(nl.skipForNow), findsOneWidget);
         expect(t.takeException(), isNull);
       });
     }

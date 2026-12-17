@@ -1198,18 +1198,6 @@ abstract class AppLocalizations {
   /// **'Or continue with'**
   String get authOrContinueWith;
 
-  /// No description provided for @authAgreeToThe.
-  ///
-  /// In en, this message translates to:
-  /// **'I agree to the '**
-  String get authAgreeToThe;
-
-  /// No description provided for @authTermsOfService.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get authTermsOfService;
-
   /// No description provided for @authFirstName.
   ///
   /// In en, this message translates to:
@@ -1287,12 +1275,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least 6 characters'**
   String get authPasswordMinLength;
-
-  /// No description provided for @authMustAgreeTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'Please agree to the Terms of Service'**
-  String get authMustAgreeTerms;
 
   /// No description provided for @authForgotPasswordTitle.
   ///
@@ -2011,7 +1993,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Messaging is unavailable while you are blocked. Finish or settle any open job first, or unblock to continue.'**
+  /// **'Messaging is unavailable while a block is active. Finish or settle any open job first.'**
   String get contactBlocked;
 
   /// No description provided for @contactBlockedShort.
@@ -5699,12 +5681,6 @@ abstract class AppLocalizations {
   /// **'Please set your date of birth'**
   String get pleaseSetDateOfBirth;
 
-  /// No description provided for @mustBeAtLeast18.
-  ///
-  /// In en, this message translates to:
-  /// **'You must be at least 18 years old'**
-  String get mustBeAtLeast18;
-
   /// No description provided for @pleaseUploadClearProfilePhoto.
   ///
   /// In en, this message translates to:
@@ -8420,7 +8396,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSetupReqDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add your job title and birth date. Your age is shown; your birth date stays private.'**
+  /// **'Add your job title and phone number. If we still need your birth date, add it here too; it stays private.'**
   String get guideSetupReqDesc;
 
   /// No description provided for @guideSetupContinueTitle.
@@ -9506,7 +9482,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideDeliverMessageDesc.
   ///
   /// In en, this message translates to:
-  /// **'Tell the client what you did. This is required.'**
+  /// **'Tell the client what you did. Optional: if you leave it empty, we send “Work finished.”'**
   String get guideDeliverMessageDesc;
 
   /// No description provided for @guideDeliverSendTitle.
@@ -10097,12 +10073,6 @@ abstract class AppLocalizations {
   /// **'We need your date of birth to check that you are 16 or older. It stays private and is never shown to other users.'**
   String get pdLead;
 
-  /// No description provided for @pdSkipHint.
-  ///
-  /// In en, this message translates to:
-  /// **'You can skip this for now. Your trust score stays lower until you add your personal details.'**
-  String get pdSkipHint;
-
   /// No description provided for @pdDobLabel.
   ///
   /// In en, this message translates to:
@@ -10336,6 +10306,2125 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your profile was saved, but your private details were not. Check them and try again.'**
   String get pdPublicSavedPrivateFailed;
+
+  /// No description provided for @invDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice details'**
+  String get invDetailsTitle;
+
+  /// No description provided for @invDetailsSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, address, tax and bank details for invoices'**
+  String get invDetailsSettingsSubtitle;
+
+  /// No description provided for @invDetailsMissingChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get invDetailsMissingChip;
+
+  /// No description provided for @invDetailsCompleteChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get invDetailsCompleteChip;
+
+  /// No description provided for @invPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your IBAN is private. It is only shown on invoices you send, to that employer.'**
+  String get invPrivacyNote;
+
+  /// No description provided for @invAddressPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address will appear on your invoices. Use a business address if you prefer.'**
+  String get invAddressPrivacyNote;
+
+  /// No description provided for @invAccountantNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your tax details with your accountant. HupWorks is a tool, not tax advice.'**
+  String get invAccountantNote;
+
+  /// No description provided for @invChangesNewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to new invoices only.'**
+  String get invChangesNewOnly;
+
+  /// No description provided for @invCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get invCountry;
+
+  /// No description provided for @invCountryNl.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get invCountryNl;
+
+  /// No description provided for @invCountryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other country'**
+  String get invCountryOther;
+
+  /// No description provided for @invFieldCountryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code (2 letters, for example BE)'**
+  String get invFieldCountryCode;
+
+  /// No description provided for @invFieldLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name or business name'**
+  String get invFieldLegalName;
+
+  /// No description provided for @invFieldStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street and number'**
+  String get invFieldStreet;
+
+  /// No description provided for @invFieldPostal.
+  ///
+  /// In en, this message translates to:
+  /// **'Postcode'**
+  String get invFieldPostal;
+
+  /// No description provided for @invFieldCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get invFieldCity;
+
+  /// No description provided for @invFieldKvk.
+  ///
+  /// In en, this message translates to:
+  /// **'KvK number'**
+  String get invFieldKvk;
+
+  /// No description provided for @invKvkHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'8 digits on your KvK extract'**
+  String get invKvkHelper;
+
+  /// No description provided for @invFieldVatId.
+  ///
+  /// In en, this message translates to:
+  /// **'BTW id'**
+  String get invFieldVatId;
+
+  /// No description provided for @invVatIdHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Example NL123456789B01. This is not your BSN.'**
+  String get invVatIdHelper;
+
+  /// No description provided for @invFieldIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get invFieldIban;
+
+  /// No description provided for @invIbanHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers pay you directly to this account.'**
+  String get invIbanHelper;
+
+  /// No description provided for @invFieldBic.
+  ///
+  /// In en, this message translates to:
+  /// **'BIC (optional)'**
+  String get invFieldBic;
+
+  /// No description provided for @invVatSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get invVatSectionTitle;
+
+  /// No description provided for @invRegimeStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge VAT (21% or 9%)'**
+  String get invRegimeStandard;
+
+  /// No description provided for @invRegimeStandardHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'You pick 21% or 9% on each invoice line.'**
+  String get invRegimeStandardHelper;
+
+  /// No description provided for @invRegimeKor.
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT, KOR small business scheme'**
+  String get invRegimeKor;
+
+  /// No description provided for @invRegimeKorHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice will say VAT is not charged under the KOR.'**
+  String get invRegimeKorHelper;
+
+  /// No description provided for @invPaymentTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment term'**
+  String get invPaymentTerm;
+
+  /// No description provided for @invFieldOtherTaxId.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax ID or company number (optional)'**
+  String get invFieldOtherTaxId;
+
+  /// No description provided for @invFieldOtherTaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax name (for example VAT or GST)'**
+  String get invFieldOtherTaxLabel;
+
+  /// No description provided for @invFieldOtherTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate in %'**
+  String get invFieldOtherTaxRate;
+
+  /// No description provided for @invOtherTaxRateHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 if you do not charge tax.'**
+  String get invOtherTaxRateHelper;
+
+  /// No description provided for @invOtherCountryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices are in euros for now. Only an IBAN is supported for bank details.'**
+  String get invOtherCountryInfo;
+
+  /// No description provided for @invErrRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get invErrRequired;
+
+  /// No description provided for @invErrKvk.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 8 digits'**
+  String get invErrKvk;
+
+  /// No description provided for @invErrVatId.
+  ///
+  /// In en, this message translates to:
+  /// **'Format: NL123456789B01'**
+  String get invErrVatId;
+
+  /// No description provided for @invErrIban.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the IBAN'**
+  String get invErrIban;
+
+  /// No description provided for @invErrBic.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the BIC'**
+  String get invErrBic;
+
+  /// No description provided for @invErrCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 2 letters, for example BE'**
+  String get invErrCountry;
+
+  /// No description provided for @invErrRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 0 to 100'**
+  String get invErrRate;
+
+  /// No description provided for @invErrLabelLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most 30 characters'**
+  String get invErrLabelLong;
+
+  /// No description provided for @invErrTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long'**
+  String get invErrTooLong;
+
+  /// No description provided for @invSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get invSave;
+
+  /// No description provided for @invSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice details saved'**
+  String get invSavedSnack;
+
+  /// No description provided for @invFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fields marked in red.'**
+  String get invFixErrors;
+
+  /// No description provided for @invDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get invDiscardTitle;
+
+  /// No description provided for @invDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to the invoice details have not been saved.'**
+  String get invDiscardBody;
+
+  /// No description provided for @invDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get invDiscard;
+
+  /// No description provided for @invKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get invKeepEditing;
+
+  /// No description provided for @invLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your invoice details. Check your connection and try again.'**
+  String get invLoadError;
+
+  /// No description provided for @invTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get invTryAgain;
+
+  /// No description provided for @invPaymentNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'HupWorks does not process payments. The employer pays the freelancer directly, for example to the IBAN on the invoice.'**
+  String get invPaymentNotice;
+
+  /// No description provided for @invPaymentNoticeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the freelancer directly. Not via HupWorks.'**
+  String get invPaymentNoticeShort;
+
+  /// No description provided for @invPaymentNoticeEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay outside the app. HupWorks never takes or holds money.'**
+  String get invPaymentNoticeEmployer;
+
+  /// No description provided for @invGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your invoice details first'**
+  String get invGateTitle;
+
+  /// No description provided for @invGateBodyNl.
+  ///
+  /// In en, this message translates to:
+  /// **'We need your name, address, KvK, BTW id and IBAN to put on the invoice.'**
+  String get invGateBodyNl;
+
+  /// No description provided for @invGateBodyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'We need your name, address and bank details to put on the invoice.'**
+  String get invGateBodyOther;
+
+  /// No description provided for @invGateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get invGateAdd;
+
+  /// No description provided for @invGateNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get invGateNotNow;
+
+  /// No description provided for @invErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get invErrGeneric;
+
+  /// No description provided for @invErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get invErrOffline;
+
+  /// No description provided for @invErrPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this.'**
+  String get invErrPermission;
+
+  /// No description provided for @invErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice could not be found.'**
+  String get invErrNotFound;
+
+  /// No description provided for @invErrOrderNotInvoiceable.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices can only be made for active or finished contracts.'**
+  String get invErrOrderNotInvoiceable;
+
+  /// No description provided for @invErrTooManyDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'You have too many drafts. Delete some first.'**
+  String get invErrTooManyDrafts;
+
+  /// No description provided for @invErrHoursNotInvoiceable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some hours can\'t be invoiced. Only accepted hours can.'**
+  String get invErrHoursNotInvoiceable;
+
+  /// No description provided for @invErrHoursAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Some hours are already on another invoice.'**
+  String get invErrHoursAlready;
+
+  /// No description provided for @invErrWrongStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice can\'t be changed any more. Refresh and try again.'**
+  String get invErrWrongStatus;
+
+  /// No description provided for @invErrInvalidContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the invoice details and lines.'**
+  String get invErrInvalidContent;
+
+  /// No description provided for @invErrTooManyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice can have at most 50 lines.'**
+  String get invErrTooManyLines;
+
+  /// No description provided for @invErrContactBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t send an invoice to this person.'**
+  String get invErrContactBlocked;
+
+  /// No description provided for @invErrDetailsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your invoice details first.'**
+  String get invErrDetailsMissing;
+
+  /// No description provided for @invErrIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details are missing. Check your invoice details and the customer details.'**
+  String get invErrIncomplete;
+
+  /// No description provided for @invErrTotalNotPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'The total must be more than zero.'**
+  String get invErrTotalNotPositive;
+
+  /// No description provided for @invErrTotalTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The total is too large.'**
+  String get invErrTotalTooLarge;
+
+  /// No description provided for @invErrPaidOnFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment date can\'t be in the future.'**
+  String get invErrPaidOnFuture;
+
+  /// No description provided for @invErrPaidOnBeforeIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment date can\'t be before the invoice date.'**
+  String get invErrPaidOnBeforeIssue;
+
+  /// No description provided for @invErrNoticeAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You already told the freelancer that you paid.'**
+  String get invErrNoticeAlready;
+
+  /// No description provided for @invErrReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason.'**
+  String get invErrReasonRequired;
+
+  /// No description provided for @invErrOrderHasInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment for this contract is tracked on its invoices.'**
+  String get invErrOrderHasInvoices;
+
+  /// No description provided for @invErrDetailsRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the details isn\'t accepted. Check them and try again.'**
+  String get invErrDetailsRejected;
+
+  /// No description provided for @invErrRegimeCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'The Dutch VAT options need the country Netherlands.'**
+  String get invErrRegimeCountry;
+
+  /// No description provided for @invDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String invDaysCount(int count);
+
+  /// No description provided for @invListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invListTitle;
+
+  /// No description provided for @invListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your drafts and sent invoices'**
+  String get invListSubtitle;
+
+  /// No description provided for @invFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get invFilterAll;
+
+  /// No description provided for @invStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get invStatusDraft;
+
+  /// No description provided for @invStatusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get invStatusSent;
+
+  /// No description provided for @invStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get invStatusPaid;
+
+  /// No description provided for @invStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get invStatusCancelled;
+
+  /// No description provided for @invStatusCreditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get invStatusCreditNote;
+
+  /// No description provided for @invStatusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get invStatusOverdue;
+
+  /// No description provided for @invSubAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment'**
+  String get invSubAwaiting;
+
+  /// No description provided for @invSubCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get invSubCredited;
+
+  /// No description provided for @invEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet'**
+  String get invEmptyTitle;
+
+  /// No description provided for @invEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an invoice from a contract with accepted hours.'**
+  String get invEmptyBody;
+
+  /// No description provided for @invListLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load invoices.'**
+  String get invListLoadError;
+
+  /// No description provided for @invRowDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String invRowDue(String date);
+
+  /// No description provided for @invNoCustomerName.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer name yet'**
+  String get invNoCustomerName;
+
+  /// No description provided for @invSecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invSecTitle;
+
+  /// No description provided for @invSecHoursSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} accepted, not yet invoiced'**
+  String invSecHoursSummary(String hours);
+
+  /// No description provided for @invSecNoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'No accepted hours to invoice yet. You can still add your own lines.'**
+  String get invSecNoHours;
+
+  /// No description provided for @invSecAllInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'All accepted hours are on an invoice.'**
+  String get invSecAllInvoiced;
+
+  /// No description provided for @invCreateInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get invCreateInvoice;
+
+  /// No description provided for @invCreateOwnLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice with my own lines'**
+  String get invCreateOwnLines;
+
+  /// No description provided for @invSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all invoices'**
+  String get invSeeAll;
+
+  /// No description provided for @invHoursAbbrev.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} h'**
+  String invHoursAbbrev(String qty);
+
+  /// No description provided for @invPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose hours'**
+  String get invPickerTitle;
+
+  /// No description provided for @invPickerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the accepted hours to put on this invoice. Hours that are already on another invoice are not shown.'**
+  String get invPickerIntro;
+
+  /// No description provided for @invPickerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No accepted hours to invoice. You can start with your own lines.'**
+  String get invPickerNone;
+
+  /// No description provided for @invPickerSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get invPickerSelectAll;
+
+  /// No description provided for @invPickerClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get invPickerClear;
+
+  /// No description provided for @invPickerSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String invPickerSelected(int count);
+
+  /// No description provided for @invPickerPerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per hour'**
+  String invPickerPerHour(String price);
+
+  /// No description provided for @invPickerNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'No hourly rate, you enter the price'**
+  String get invPickerNoRate;
+
+  /// No description provided for @invPickerCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create draft'**
+  String get invPickerCreate;
+
+  /// No description provided for @invEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice draft'**
+  String get invEditorTitle;
+
+  /// No description provided for @invDeleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get invDeleteDraft;
+
+  /// No description provided for @invDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft?'**
+  String get invDeleteTitle;
+
+  /// No description provided for @invDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The hours on it can be invoiced again. A draft has no invoice number, so nothing is lost.'**
+  String get invDeleteBody;
+
+  /// No description provided for @invDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get invDelete;
+
+  /// No description provided for @invCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get invCancel;
+
+  /// No description provided for @invDraftDeletedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft deleted'**
+  String get invDraftDeletedSnack;
+
+  /// No description provided for @invNumberLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is assigned when you send.'**
+  String get invNumberLater;
+
+  /// No description provided for @invSecBillTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill to'**
+  String get invSecBillTo;
+
+  /// No description provided for @invBillToHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You type these details yourself. HupWorks does not share the employer\'s private details with you.'**
+  String get invBillToHint;
+
+  /// No description provided for @invBillToName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name'**
+  String get invBillToName;
+
+  /// No description provided for @invBillToLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Address line 2'**
+  String get invBillToLine2;
+
+  /// No description provided for @invBillToCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (2 letters)'**
+  String get invBillToCountry;
+
+  /// No description provided for @invBillToVatId.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer BTW id'**
+  String get invBillToVatId;
+
+  /// No description provided for @invSecLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get invSecLines;
+
+  /// No description provided for @invLinesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No lines yet. Add a line to continue.'**
+  String get invLinesEmpty;
+
+  /// No description provided for @invAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add line'**
+  String get invAddLine;
+
+  /// No description provided for @invRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get invRemoveLine;
+
+  /// No description provided for @invLineNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {n}'**
+  String invLineNumber(int n);
+
+  /// No description provided for @invLineFromHours.
+  ///
+  /// In en, this message translates to:
+  /// **'From accepted hours'**
+  String get invLineFromHours;
+
+  /// No description provided for @invLineHoursQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours: {qty}'**
+  String invLineHoursQty(String qty);
+
+  /// No description provided for @invLineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get invLineDescription;
+
+  /// No description provided for @invLineDescriptionOpt.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get invLineDescriptionOpt;
+
+  /// No description provided for @invLineQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get invLineQty;
+
+  /// No description provided for @invLineUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get invLineUnit;
+
+  /// No description provided for @invUnitHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour'**
+  String get invUnitHour;
+
+  /// No description provided for @invUnitDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get invUnitDay;
+
+  /// No description provided for @invUnitPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece'**
+  String get invUnitPiece;
+
+  /// No description provided for @invUnitFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed amount'**
+  String get invUnitFixed;
+
+  /// No description provided for @invLinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price excl. VAT'**
+  String get invLinePrice;
+
+  /// No description provided for @invLineVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get invLineVat;
+
+  /// No description provided for @invVat21.
+  ///
+  /// In en, this message translates to:
+  /// **'21% VAT'**
+  String get invVat21;
+
+  /// No description provided for @invVat9.
+  ///
+  /// In en, this message translates to:
+  /// **'9% VAT'**
+  String get invVat9;
+
+  /// No description provided for @invVat0.
+  ///
+  /// In en, this message translates to:
+  /// **'0% VAT'**
+  String get invVat0;
+
+  /// No description provided for @invVatKor.
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT (KOR)'**
+  String get invVatKor;
+
+  /// No description provided for @invVatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tax rate'**
+  String get invVatOther;
+
+  /// No description provided for @invErrNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get invErrNumber;
+
+  /// No description provided for @invErrQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above 0, up to 2 decimals'**
+  String get invErrQty;
+
+  /// No description provided for @invErrPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 12.50. Don\'t use thousands separators.'**
+  String get invErrPrice;
+
+  /// No description provided for @invSecExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference and note'**
+  String get invSecExtra;
+
+  /// No description provided for @invReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reference'**
+  String get invReference;
+
+  /// No description provided for @invNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note on the invoice'**
+  String get invNotes;
+
+  /// No description provided for @invTotalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals (last saved)'**
+  String get invTotalsTitle;
+
+  /// No description provided for @invSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal excl. VAT'**
+  String get invSubtotal;
+
+  /// No description provided for @invVatRow.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}%'**
+  String invVatRow(String rate);
+
+  /// No description provided for @invTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get invTotal;
+
+  /// No description provided for @invTotalInclVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Total incl. VAT'**
+  String get invTotalInclVat;
+
+  /// No description provided for @invKorNoVat.
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT charged (KOR)'**
+  String get invKorNoVat;
+
+  /// No description provided for @invTotalsFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated by HupWorks when you save.'**
+  String get invTotalsFromServer;
+
+  /// No description provided for @invTotalsUnsavedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. These totals are from your last save.'**
+  String get invTotalsUnsavedNote;
+
+  /// No description provided for @invTotalsStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the totals. Reopen the draft to see them.'**
+  String get invTotalsStale;
+
+  /// No description provided for @invEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate before saving, not final: {amount} excl. VAT'**
+  String invEstimate(String amount);
+
+  /// No description provided for @invPayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer pays to: {iban}'**
+  String invPayTo(String iban);
+
+  /// No description provided for @invEditDetailsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit invoice details'**
+  String get invEditDetailsLink;
+
+  /// No description provided for @invBlockersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you can send'**
+  String get invBlockersTitle;
+
+  /// No description provided for @invBlkNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one line'**
+  String get invBlkNoLines;
+
+  /// No description provided for @invBlkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer name'**
+  String get invBlkName;
+
+  /// No description provided for @invBlkAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer\'s street and number'**
+  String get invBlkAddress;
+
+  /// No description provided for @invBlkPostal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer\'s postcode'**
+  String get invBlkPostal;
+
+  /// No description provided for @invBlkCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer\'s city'**
+  String get invBlkCity;
+
+  /// No description provided for @invBlkCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer\'s country code'**
+  String get invBlkCountry;
+
+  /// No description provided for @invBlkLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the lines marked in red'**
+  String get invBlkLines;
+
+  /// No description provided for @invBlkDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your invoice details'**
+  String get invBlkDetails;
+
+  /// No description provided for @invSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get invSaveDraft;
+
+  /// No description provided for @invDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get invDraftSaved;
+
+  /// No description provided for @invUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get invUnsaved;
+
+  /// No description provided for @invPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get invPreview;
+
+  /// No description provided for @invEditorDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to this draft have not been saved.'**
+  String get invEditorDiscardBody;
+
+  /// No description provided for @invDraftLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this invoice. Check your connection and try again.'**
+  String get invDraftLoadError;
+
+  /// No description provided for @invPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice preview'**
+  String get invPreviewTitle;
+
+  /// No description provided for @invPreviewChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview, number assigned on send'**
+  String get invPreviewChip;
+
+  /// No description provided for @invPreviewBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to edit'**
+  String get invPreviewBack;
+
+  /// No description provided for @invNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number'**
+  String get invNumberLabel;
+
+  /// No description provided for @invIssueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice date'**
+  String get invIssueDate;
+
+  /// No description provided for @invDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get invDueDate;
+
+  /// No description provided for @invDueAfterSend.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day after sending} other{{days} days after sending}}'**
+  String invDueAfterSend(int days);
+
+  /// No description provided for @invFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get invFromLabel;
+
+  /// No description provided for @invToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get invToLabel;
+
+  /// No description provided for @invKvkLine.
+  ///
+  /// In en, this message translates to:
+  /// **'KvK: {value}'**
+  String invKvkLine(String value);
+
+  /// No description provided for @invVatIdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'BTW id: {value}'**
+  String invVatIdLine(String value);
+
+  /// No description provided for @invIbanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN: {value}'**
+  String invIbanLine(String value);
+
+  /// No description provided for @invLineCalc.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} {unit} × {price}'**
+  String invLineCalc(String qty, String unit, String price);
+
+  /// No description provided for @invReferenceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reference: {value}'**
+  String invReferenceLine(String value);
+
+  /// No description provided for @invPreviewNeedsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your draft first...'**
+  String get invPreviewNeedsSave;
+
+  /// No description provided for @invSendInvoiceHook.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invoice'**
+  String get invSendInvoiceHook;
+
+  /// No description provided for @invOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get invOptional;
+
+  /// No description provided for @invBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get invBack;
+
+  /// No description provided for @invHourLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours {date}'**
+  String invHourLineDesc(String date);
+
+  /// No description provided for @invVatSchemeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT scheme: {scheme}'**
+  String invVatSchemeRow(String scheme);
+
+  /// No description provided for @invRegimeOtherShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Other country, your own tax rate'**
+  String get invRegimeOtherShort;
+
+  /// No description provided for @invVatLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by your VAT scheme'**
+  String get invVatLocked;
+
+  /// No description provided for @invNumberWhenSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Number assigned when sent'**
+  String get invNumberWhenSent;
+
+  /// No description provided for @invOverdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since {date}'**
+  String invOverdueSince(String date);
+
+  /// No description provided for @invDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invDetailTitle;
+
+  /// No description provided for @invDetailTitleCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get invDetailTitleCredit;
+
+  /// No description provided for @invSharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get invSharePdf;
+
+  /// No description provided for @invPdfFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the PDF. Try again.'**
+  String get invPdfFailed;
+
+  /// No description provided for @invMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get invMarkPaid;
+
+  /// No description provided for @invMarkPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid?'**
+  String get invMarkPaidTitle;
+
+  /// No description provided for @invMarkPaidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only mark this invoice as paid when the money has reached your account outside the app. HupWorks does not process payments. You can undo this.'**
+  String get invMarkPaidBody;
+
+  /// No description provided for @invPaidOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String invPaidOnLabel(String date);
+
+  /// No description provided for @invPaidOnChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get invPaidOnChange;
+
+  /// No description provided for @invMarkPaidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get invMarkPaidConfirm;
+
+  /// No description provided for @invMarkedPaidSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as paid'**
+  String get invMarkedPaidSnack;
+
+  /// No description provided for @invUndoPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo paid'**
+  String get invUndoPaid;
+
+  /// No description provided for @invUndoPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo paid?'**
+  String get invUndoPaidTitle;
+
+  /// No description provided for @invUndoPaidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice goes back to Sent. The employer is not notified.'**
+  String get invUndoPaidBody;
+
+  /// No description provided for @invUndoPaidSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sent'**
+  String get invUndoPaidSnack;
+
+  /// No description provided for @invCancelInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invoice (credit note)'**
+  String get invCancelInvoice;
+
+  /// No description provided for @invCancelInvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this invoice?'**
+  String get invCancelInvTitle;
+
+  /// No description provided for @invCancelInvBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A credit note cancels the whole invoice. It gets its own number and is sent to the employer. To change an invoice, credit it and create a new one.'**
+  String get invCancelInvBody;
+
+  /// No description provided for @invCancelReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get invCancelReasonLabel;
+
+  /// No description provided for @invCancelReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Required. Shown on the credit note.'**
+  String get invCancelReasonHelper;
+
+  /// No description provided for @invCancelInvConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invoice'**
+  String get invCancelInvConfirm;
+
+  /// No description provided for @invCreditNoteSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number} created'**
+  String invCreditNoteSnack(String number);
+
+  /// No description provided for @invRefundOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund is arranged outside the app.'**
+  String get invRefundOutside;
+
+  /// No description provided for @invCreditedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Credited by credit note {number}'**
+  String invCreditedBy(String number);
+
+  /// No description provided for @invCreditFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note for invoice {number}'**
+  String invCreditFor(String number);
+
+  /// No description provided for @invOpenCreditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'View credit note'**
+  String get invOpenCreditNote;
+
+  /// No description provided for @invOpenOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'View invoice {number}'**
+  String invOpenOriginal(String number);
+
+  /// No description provided for @invReasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String invReasonLine(String reason);
+
+  /// No description provided for @invHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get invHistoryTitle;
+
+  /// No description provided for @invTlSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent on {date}'**
+  String invTlSent(String date);
+
+  /// No description provided for @invTlNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer says they paid ({date})'**
+  String invTlNotice(String date);
+
+  /// No description provided for @invTlCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled on {date}'**
+  String invTlCancelled(String date);
+
+  /// No description provided for @invSellerNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The employer says they paid'**
+  String get invSellerNoticeTitle;
+
+  /// No description provided for @invSellerNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your bank. Mark the invoice as paid when the money has arrived.'**
+  String get invSellerNoticeBody;
+
+  /// No description provided for @invPaymentStatusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment'**
+  String get invPaymentStatusSent;
+
+  /// No description provided for @invDetailLoadMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is not available.'**
+  String get invDetailLoadMissing;
+
+  /// No description provided for @invPayBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} directly'**
+  String invPayBlockTitle(String name);
+
+  /// No description provided for @invPayBlockTitleNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the freelancer directly'**
+  String get invPayBlockTitleNoName;
+
+  /// No description provided for @invAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get invAmountLabel;
+
+  /// No description provided for @invIbanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get invIbanLabel;
+
+  /// No description provided for @invBicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'BIC'**
+  String get invBicLabel;
+
+  /// No description provided for @invAccountHolderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'In the name of'**
+  String get invAccountHolderLabel;
+
+  /// No description provided for @invPayRefLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get invPayRefLabel;
+
+  /// No description provided for @invCopyIban.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy IBAN'**
+  String get invCopyIban;
+
+  /// No description provided for @invCopyRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reference'**
+  String get invCopyRef;
+
+  /// No description provided for @invCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get invCopied;
+
+  /// No description provided for @invIPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve paid, tell the freelancer'**
+  String get invIPaid;
+
+  /// No description provided for @invIPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the freelancer you paid?'**
+  String get invIPaidTitle;
+
+  /// No description provided for @invIPaidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only tap this after you paid the freelancer directly. They get a message and mark the invoice as paid when the money arrives. HupWorks does not process payments.'**
+  String get invIPaidBody;
+
+  /// No description provided for @invIPaidConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Send notice'**
+  String get invIPaidConfirm;
+
+  /// No description provided for @invIPaidSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'The freelancer has been notified'**
+  String get invIPaidSnack;
+
+  /// No description provided for @invIPaidDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You told the freelancer you paid on {date}.'**
+  String invIPaidDone(String date);
+
+  /// No description provided for @invPaidByFreelancer.
+  ///
+  /// In en, this message translates to:
+  /// **'The freelancer marked this invoice as paid on {date}.'**
+  String invPaidByFreelancer(String date);
+
+  /// No description provided for @invCancelledEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice was cancelled. You do not have to pay it.'**
+  String get invCancelledEmployer;
+
+  /// No description provided for @invCreditNoteEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note cancels an invoice. Nothing to pay.'**
+  String get invCreditNoteEmployer;
+
+  /// No description provided for @invSendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invoice to {name}?'**
+  String invSendTitle(String name);
+
+  /// No description provided for @invSendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot edit it after sending. Fix mistakes with a credit note. The invoice number is assigned now.'**
+  String get invSendBody;
+
+  /// No description provided for @invSendTotalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {amount}'**
+  String invSendTotalLine(String amount);
+
+  /// No description provided for @invSendDueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment term: {term}'**
+  String invSendDueLine(String term);
+
+  /// No description provided for @invSendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get invSendConfirm;
+
+  /// No description provided for @invSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Nothing was changed. Try again.'**
+  String get invSendFailed;
+
+  /// No description provided for @invSentSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} sent'**
+  String invSentSnack(String number);
+
+  /// No description provided for @invSentNoChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice sent. The chat message could not be posted, the employer was notified.'**
+  String get invSentNoChat;
+
+  /// No description provided for @invCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number}'**
+  String invCardTitle(String number);
+
+  /// No description provided for @invCardCreditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note {number}'**
+  String invCardCreditTitle(String number);
+
+  /// No description provided for @invCardDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String invCardDue(String date);
+
+  /// No description provided for @invCardView.
+  ///
+  /// In en, this message translates to:
+  /// **'View invoice'**
+  String get invCardView;
+
+  /// No description provided for @invCardViewCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'View credit note'**
+  String get invCardViewCredit;
+
+  /// No description provided for @invCardPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String invCardPaidOn(String date);
+
+  /// No description provided for @invClientEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice yet'**
+  String get invClientEmptyTitle;
+
+  /// No description provided for @invClientEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your freelancer can send an invoice here after the work is done.'**
+  String get invClientEmptyBody;
+
+  /// No description provided for @invFromSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String invFromSeller(String name);
+
+  /// No description provided for @invNotifTitleInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get invNotifTitleInvoice;
+
+  /// No description provided for @invNotifBodyInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you invoice {number} of {amount}.'**
+  String invNotifBodyInvoice(String name, String number, String amount);
+
+  /// No description provided for @invNotifTitlePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice marked as paid'**
+  String get invNotifTitlePaid;
+
+  /// No description provided for @invNotifBodyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} was marked as paid by the freelancer (payment happens outside the app).'**
+  String invNotifBodyPaid(String number);
+
+  /// No description provided for @invNotifTitleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer says they paid'**
+  String get invNotifTitleNotice;
+
+  /// No description provided for @invNotifBodyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says invoice {number} is paid. Check your bank and mark it as paid.'**
+  String invNotifBodyNotice(String name, String number);
+
+  /// No description provided for @invNotifTitleCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get invNotifTitleCredit;
+
+  /// No description provided for @invNotifBodyCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number} was cancelled. Credit note {creditNumber} of {amount}.'**
+  String invNotifBodyCredit(String number, String creditNumber, String amount);
+
+  /// No description provided for @pdfInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'INVOICE'**
+  String get pdfInvoiceTitle;
+
+  /// No description provided for @pdfCreditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CREDIT NOTE'**
+  String get pdfCreditTitle;
+
+  /// No description provided for @pdfInvoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number: {value}'**
+  String pdfInvoiceNumber(String value);
+
+  /// No description provided for @pdfCreditNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note number: {value}'**
+  String pdfCreditNumber(String value);
+
+  /// No description provided for @pdfInvoiceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice date: {value}'**
+  String pdfInvoiceDate(String value);
+
+  /// No description provided for @pdfPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery date/period: {value}'**
+  String pdfPeriod(String value);
+
+  /// No description provided for @pdfDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date: {value}'**
+  String pdfDueDate(String value);
+
+  /// No description provided for @pdfBillTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill to'**
+  String get pdfBillTo;
+
+  /// No description provided for @pdfColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get pdfColDescription;
+
+  /// No description provided for @pdfColQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pdfColQuantity;
+
+  /// No description provided for @pdfColPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pdfColPrice;
+
+  /// No description provided for @pdfColVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get pdfColVat;
+
+  /// No description provided for @pdfColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (excl.)'**
+  String get pdfColAmount;
+
+  /// No description provided for @pdfVatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}% over {net}'**
+  String pdfVatLine(String rate, String net);
+
+  /// No description provided for @pdfTaxLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {rate}% over {net}'**
+  String pdfTaxLine(String label, String rate, String net);
+
+  /// No description provided for @pdfTaxIdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax ID: {value}'**
+  String pdfTaxIdLine(String value);
+
+  /// No description provided for @pdfPaymentHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get pdfPaymentHeading;
+
+  /// No description provided for @pdfPayInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay within {days} days to IBAN {iban}, in the name of {name}, quoting invoice number {number}.'**
+  String pdfPayInstruction(
+      String days, String iban, String name, String number);
+
+  /// No description provided for @pdfBicLine.
+  ///
+  /// In en, this message translates to:
+  /// **'BIC: {value}'**
+  String pdfBicLine(String value);
+
+  /// No description provided for @pdfCreditRegards.
+  ///
+  /// In en, this message translates to:
+  /// **'Regarding invoice {number}'**
+  String pdfCreditRegards(String number);
+
+  /// No description provided for @pdfMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'This document was created with HupWorks. HupWorks does not process payments: pay the freelancer directly.'**
+  String get pdfMadeWith;
+
+  /// No description provided for @pdfFileInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice-{number}.pdf'**
+  String pdfFileInvoice(String number);
+
+  /// No description provided for @pdfFileCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit-note-{number}.pdf'**
+  String pdfFileCredit(String number);
+
+  /// No description provided for @pdfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get pdfTotal;
+
+  /// No description provided for @pdfReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {value}'**
+  String pdfReference(String value);
+
+  /// No description provided for @invSendUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not confirm whether the invoice was sent. Check your invoice list before trying again.'**
+  String get invSendUnknown;
+
+  /// No description provided for @invLocalNewInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new invoice'**
+  String get invLocalNewInvoice;
+
+  /// No description provided for @invLocalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice was marked as paid'**
+  String get invLocalPaid;
+
+  /// No description provided for @invLocalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'An employer says they paid'**
+  String get invLocalNotice;
+
+  /// No description provided for @invLocalCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new credit note'**
+  String get invLocalCredit;
+
+  /// No description provided for @invLocalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open HupWorks to view it.'**
+  String get invLocalBody;
+
+  /// No description provided for @pdfCreditRegardsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regarding invoice {number} of {date}'**
+  String pdfCreditRegardsDate(String number, String date);
+
+  /// No description provided for @pdfCreditDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note date: {value}'**
+  String pdfCreditDate(String value);
+
+  /// No description provided for @pdfPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get pdfPayAmount;
+
+  /// No description provided for @pdfPayIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get pdfPayIban;
+
+  /// No description provided for @pdfPayHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'In the name of'**
+  String get pdfPayHolder;
+
+  /// No description provided for @pdfPayBic.
+  ///
+  /// In en, this message translates to:
+  /// **'BIC'**
+  String get pdfPayBic;
+
+  /// No description provided for @pdfPayRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get pdfPayRef;
+
+  /// No description provided for @pdfPayDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get pdfPayDue;
+
+  /// No description provided for @pdfMadeWithCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'This document was created with HupWorks. HupWorks does not process payments.'**
+  String get pdfMadeWithCredit;
+
+  /// No description provided for @invOverdueWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get invOverdueWord;
+
+  /// No description provided for @reviewSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get reviewSkip;
+
+  /// No description provided for @reviewPublishedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your review is published.'**
+  String get reviewPublishedSnack;
+
+  /// No description provided for @deliveryNoteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery note (optional)'**
+  String get deliveryNoteOptional;
+
+  /// No description provided for @deliveryNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to send “Work finished.”'**
+  String get deliveryNoteHint;
+
+  /// No description provided for @deliveryDefaultMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Work finished.'**
+  String get deliveryDefaultMessage;
+
+  /// No description provided for @chatPreferredContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefers messages {label}'**
+  String chatPreferredContact(String label);
+
+  /// No description provided for @chatPreferredInWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in a preferred window.'**
+  String get chatPreferredInWindow;
+
+  /// No description provided for @chatPreferredOutsideWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside preferred hours. You can still message.'**
+  String get chatPreferredOutsideWindow;
+
+  /// No description provided for @contactBlockedByMe.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this person. Unblock them to send messages again.'**
+  String get contactBlockedByMe;
+
+  /// No description provided for @unblockSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'User unblocked'**
+  String get unblockSuccess;
+
+  /// No description provided for @unblockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock {name}?'**
+  String unblockConfirmTitle(String name);
+
+  /// No description provided for @unblockConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your block will be removed.'**
+  String get unblockConfirmBody;
+
+  /// No description provided for @chatPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhoto;
+
+  /// No description provided for @chatPhotoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open photo'**
+  String get chatPhotoOpen;
+
+  /// No description provided for @chatPhotoLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo could not be loaded.'**
+  String get chatPhotoLoadFailed;
+
+  /// No description provided for @attendanceShiftDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re done for this shift.'**
+  String get attendanceShiftDone;
+
+  /// No description provided for @attendanceNotClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not clocked in yet.'**
+  String get attendanceNotClockedIn;
+
+  /// No description provided for @attendanceAlreadyClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already clocked in. Clock out first.'**
+  String get attendanceAlreadyClockedIn;
+
+  /// No description provided for @guideApplyMessageOptionalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why you fit. Optional.'**
+  String get guideApplyMessageOptionalDesc;
+
+  /// No description provided for @chatPreviewApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Application for \"{title}\"'**
+  String chatPreviewApplication(String title);
+
+  /// No description provided for @chatPreviewBid.
+  ///
+  /// In en, this message translates to:
+  /// **'New bid for \"{title}\"'**
+  String chatPreviewBid(String title);
+
+  /// No description provided for @chatPreviewCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter offer for \"{title}\"'**
+  String chatPreviewCounter(String title);
 }
 
 class _AppLocalizationsDelegate

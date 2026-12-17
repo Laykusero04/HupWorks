@@ -223,7 +223,6 @@ void main() {
           accent: kPrimaryColor,
           now: today,
           onDone: () => done++,
-          onSkip: () async {},
           loader: () async {
             loads++;
             if (loads == 1) throw Exception('offline');
@@ -235,7 +234,7 @@ void main() {
       expect(find.text(en.pdLoadError), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
       expect(find.text(en.pdTryAgain), findsOneWidget);
-      expect(find.text(en.skipForNow), findsOneWidget); // skip stays possible
+      expect(find.text(en.skipForNow), findsNothing);
       expect(saves, 0);
 
       await t.tap(find.text(en.pdTryAgain));
@@ -265,7 +264,6 @@ void main() {
         PersonalDetailsScreen(
           accent: kSellerPrimary,
           onDone: () {},
-          onSkip: () async {},
           loader: () async => throw Exception('offline'),
           saver: ({dateOfBirth, consentVersion}) async {},
         ),
@@ -277,18 +275,15 @@ void main() {
     });
   });
 
-  group('prefill from the old freelancer DOB (first sign-in and trust screen)',
-      () {
-    for (final fromTrust in [false, true]) {
-      testWidgets('fromTrust=$fromTrust: old DOB prefilled when no new row',
-          (t) async {
+  group('prefill from the old freelancer DOB', () {
+    for (final _ in [true]) {
+      testWidgets('old DOB prefilled when no new row', (t) async {
         DateTime? saved;
         var done = 0;
         await pdPump(
           t,
           PersonalDetailsScreen(
             accent: kSellerPrimary,
-            fromTrust: fromTrust,
             now: today,
             onDone: () => done++,
             loader: () async => null,

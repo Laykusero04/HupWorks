@@ -199,6 +199,11 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
         return Icons.qr_code_2_outlined;
       case 'review':
         return Icons.star_outline;
+      case 'invoice':
+      case 'invoice_paid':
+      case 'invoice_paid_notice':
+      case 'credit_note':
+        return Icons.receipt_long_outlined;
       default:
         return FeatherIcons.bell;
     }
@@ -467,7 +472,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                   ),
                                 ),
                                 title: Text(
-                                  notif.title,
+                                  localizedNotificationTitle(l10n, notif),
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 2,
                                   style: kTextStyle.copyWith(

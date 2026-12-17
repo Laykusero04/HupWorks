@@ -34,6 +34,7 @@ class PrivacyConsentRow extends StatefulWidget {
     required this.accent,
     this.errorText,
     this.enabled = true,
+    this.showVersion = true,
     this.launcher = defaultTermsLauncher,
   });
 
@@ -42,6 +43,9 @@ class PrivacyConsentRow extends StatefulWidget {
   final Color accent;
   final String? errorText;
   final bool enabled;
+
+  /// Shows the "Consent text version" caption (hidden on sign-up to keep it short).
+  final bool showVersion;
   final TermsLauncher launcher;
 
   @override
@@ -153,14 +157,15 @@ class _PrivacyConsentRowState extends State<PrivacyConsentRow> {
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.only(left: 40),
-          child: Text(
-            l10n.pdConsentVersionCaption(AppInfo.privacyConsentVersion),
-            key: const ValueKey('consent-version'),
-            style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 12),
+        if (widget.showVersion)
+          Padding(
+            padding: const EdgeInsets.only(left: 40),
+            child: Text(
+              l10n.pdConsentVersionCaption(AppInfo.privacyConsentVersion),
+              key: const ValueKey('consent-version'),
+              style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 12),
+            ),
           ),
-        ),
         if (hasError)
           Padding(
             padding: const EdgeInsets.only(left: 40),

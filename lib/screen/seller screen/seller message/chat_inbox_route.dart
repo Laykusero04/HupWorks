@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/core/widgets/loading_widget.dart';
 import 'package:freelancer/core/utils/app_date_format.dart';
 import 'package:freelancer/core/utils/chat_thread_context.dart';
@@ -71,7 +72,7 @@ class _ChatInboxRouteState extends State<ChatInboxRoute> {
                 ? L10nLabels.clientOrderStatusForUi(l10n, status)
                 : L10nLabels.orderFilterTabLabel(l10n, status),
             deadlineLabel:
-                AppDateFormat.tryMmmDY(order['delivery_deadline'] as String?),
+                AppDateFormat.tryMmmDY(ContractText.deliveryDeadlineRaw(order)),
             preferredContactLabel: preferred.label,
             isWithinPreferredWindow: preferred.inWindow,
             isClientViewer: isClientViewer,

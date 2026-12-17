@@ -177,6 +177,10 @@ void main() {
             await t.pump();
             // typing clears the old error
             expect(find.text(en.pdDobErrorEmpty), findsNothing);
+            // Let the focus-scroll animation finish before aiming at the button.
+            await t.pumpAndSettle();
+            await t.ensureVisible(find.text(en.authSignUpButton));
+            await t.pumpAndSettle();
             await t.tap(find.text(en.authSignUpButton));
             await t.pump();
             expect(find.text(en.pdDobErrorInvalid), findsOneWidget);
@@ -184,6 +188,10 @@ void main() {
             await t.enterText(f.at(5), '01');
             await t.enterText(f.at(6), '01');
             await t.enterText(f.at(7), '2030');
+            // Let the focus-scroll animation finish before aiming at the button.
+            await t.pumpAndSettle();
+            await t.ensureVisible(find.text(en.authSignUpButton));
+            await t.pumpAndSettle();
             await t.tap(find.text(en.authSignUpButton));
             await t.pump();
             expect(find.text(en.pdDobErrorFuture), findsOneWidget);

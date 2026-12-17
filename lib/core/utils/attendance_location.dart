@@ -98,5 +98,11 @@ String attendanceRpcMessage(AppLocalizations l10n, Object error) {
   if (lower.contains('already clocked out for this shift')) {
     return l10n.attendanceAlreadyClockedOutThisShift;
   }
+  if (lower.contains('not clocked in')) {
+    return l10n.attendanceNotClockedIn;
+  }
+  if (lower.contains('already clocked in')) {
+    return l10n.attendanceAlreadyClockedIn;
+  }
   return l10n.errorWithDetail(raw);
 }

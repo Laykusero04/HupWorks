@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/utils/app_date_format.dart';
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/data/models/order_delivery_model.dart';
 import 'package:freelancer/l10n/l10n.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -139,7 +140,7 @@ class _DeliveryBlock extends StatelessWidget {
         if (message.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            message,
+            ContractText.localizeLegacy(context.l10n, message),
             style: kTextStyle.copyWith(
               color: kNeutralColor,
               fontSize: 14,

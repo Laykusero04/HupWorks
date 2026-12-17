@@ -5,7 +5,6 @@ import 'package:freelancer/screen/widgets/interactive_star_rating.dart';
 import 'package:freelancer/services/orders_service.dart';
 
 import '../../widgets/constant.dart';
-import '../seller popUp/seller_popup.dart';
 
 class SellerOrderReview extends StatefulWidget {
   final String orderId;
@@ -49,20 +48,14 @@ class _SellerOrderReviewState extends State<SellerOrderReview> {
     super.dispose();
   }
 
-  Future<void> _showSuccessThenExit() async {
-    await showDialog<void>(
-      barrierDismissible: false,
-      context: context,
-      builder: (BuildContext dialogContext) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.0),
-          ),
-          child: const ReviewSubmittedPopUp(),
-        );
-      },
-    );
-    if (!mounted) return;
+  /// Shows the thank-you as a snackbar on the root messenger (it stays
+  /// visible on the screen underneath) and closes the review screen.
+  void _showSuccessThenExit() {
+    final messenger = ScaffoldMessenger.of(context);
+    final text = context.l10n.reviewPublishedSnack;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(text)));
     Navigator.of(context).maybePop();
   }
 
@@ -96,6 +89,18 @@ class _SellerOrderReviewState extends State<SellerOrderReview> {
               color: kNeutralColor, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
+        actions: [
+          TextButton(
+            onPressed:
+                _isSubmitting ? null : () => Navigator.of(context).maybePop(),
+            child: Text(
+              l10n.reviewSkip,
+              style: kTextStyle.copyWith(
+                  color: kNeutralColor, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
       bottomNavigationBar: SafeArea(
         top: false,
@@ -132,7 +137,7 @@ class _SellerOrderReviewState extends State<SellerOrderReview> {
                           jobOfferId: widget.jobOfferId,
                         );
                         if (!context.mounted) return;
-                        await _showSuccessThenExit();
+                        _showSuccessThenExit();
                       } catch (e) {
                         if (!context.mounted) return;
                         final s = e.toString();

@@ -132,14 +132,14 @@ class ShiftSchedule {
     );
   }
 
-  /// e.g. `05:00–07:00 and 14:00–16:00`
+  /// e.g. `05:00–07:00 / 14:00–16:00` (locale neutral)
   String? get preferredContactWindowsLabel {
     final start = startChatWindow;
     final end = endChatWindow;
     if (start == null || end == null) return null;
     final a = '${formatTimeOfDay(start.open)}–${formatTimeOfDay(start.close)}';
     final b = '${formatTimeOfDay(end.open)}–${formatTimeOfDay(end.close)}';
-    return '$a and $b';
+    return '$a / $b';
   }
 
   /// Local device clock vs preferred ±1h windows. Messaging is never blocked.

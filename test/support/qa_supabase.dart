@@ -117,8 +117,12 @@ class _QaRouter extends http.BaseClient {
         headers: {'content-type': 'application/json'},
       );
     }
+    // rpc results are plain JSON (object stays an object).
+    if (request.url.path.contains('/rpc/') && body is Map) return _json(body);
     if (body is Map) return _json([body]);
     if (body is List) return _json(body);
+    // Scalar rpc results (e.g. `pair_contact_blocked` -> true).
+    if (body is bool || body is num || body is String) return _json(body);
     return _json(<Object?>[]);
   }
 }

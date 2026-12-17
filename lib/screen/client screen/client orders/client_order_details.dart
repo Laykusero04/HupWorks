@@ -1,5 +1,6 @@
 import 'package:freelancer/screen/widgets/label_value_row.dart';
 import 'package:freelancer/core/utils/contract_text.dart';
+import 'package:freelancer/screen/widgets/contract_deadline_countdown.dart';
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/guide/guide_anchor.dart';
 import 'package:freelancer/core/guide/guide_host.dart';
@@ -26,12 +27,13 @@ import 'package:freelancer/services/attendance_service.dart';
 import 'package:freelancer/services/hire_onboarding_service.dart';
 import 'package:freelancer/services/orders_service.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:slide_countdown/slide_countdown.dart';
 
 import '../../widgets/client_attendance_today_card.dart';
 import '../../widgets/client_site_setup_panel.dart';
 import '../../widgets/constant.dart';
 import '../../widgets/hour_reports_section.dart';
+import '../../widgets/invoice/client_invoices_section.dart';
+import '../../widgets/invoice/order_invoices_gate.dart';
 import '../../widgets/order_delivery_panel.dart';
 import '../../widgets/order_payment_received_card.dart';
 import '../client report/client_report.dart';
@@ -226,15 +228,6 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
         );
       }
     }
-  }
-
-  Duration _getTimeRemaining() {
-    final deadline = _order?['delivery_deadline'];
-    if (deadline == null) return Duration.zero;
-    final deadlineDate = DateTime.tryParse(deadline);
-    if (deadlineDate == null) return Duration.zero;
-    final remaining = deadlineDate.difference(DateTime.now());
-    return remaining.isNegative ? Duration.zero : remaining;
   }
 
   String _formatDate(String? dateStr) {
@@ -439,43 +432,14 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
       await OrdersService.completeOrder(widget.orderId);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.jobMarkedCompleteThanks)),
+        completionThanksSnackBar(context.l10n.jobMarkedCompleteThanks),
       );
       await _loadOrder();
       if (!mounted) return;
       if (!_clientHasReviewed) {
-        final review = await showDialog<bool>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            title: Text(
-              l10n.leaveReviewTitle,
-              style: kTextStyle.copyWith(
-                  color: kNeutralColor, fontWeight: FontWeight.bold),
-            ),
-            content: Text(
-              l10n.leaveReviewBody,
-              style: kTextStyle.copyWith(color: kSubTitleColor, height: 1.35),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: Text(l10n.later,
-                    style: kTextStyle.copyWith(color: kLightNeutralColor)),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.writeReviewAction,
-                    style: kTextStyle.copyWith(
-                        color: kPrimaryText, fontWeight: FontWeight.w700)),
-              ),
-            ],
-          ),
-        );
-        if (review == true && mounted) {
-          await _openClientReviewScreen();
-        }
+        // Straight to the (skippable) review. The order is now completed, so
+        // this cannot run a second time.
+        await _openClientReviewScreen();
       }
     } catch (e) {
       if (mounted) {
@@ -519,7 +483,7 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
       title: OrderContractDisplay.title(_order, _service),
       statusKey: _statusKey(),
       statusLabel: _statusLabelForUi(_statusKey()),
-      deadlineLabel: _formatDate(_order?['delivery_deadline']),
+      deadlineLabel: _formatDate(ContractText.deliveryDeadlineRaw(_order)),
       preferredContactLabel: preferred.label,
       isWithinPreferredWindow: preferred.inWindow,
       isClientViewer: isClientViewer,
@@ -842,8 +806,6 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
     final description = OrderContractDisplay.serviceInfo(_order, _service);
     final durationText = ContractText.localizeLegacy(
         l10n, OrderContractDisplay.durationLabel(_order, _service));
-    final revisionText = ContractText.localizeLegacy(
-        l10n, OrderContractDisplay.revisionsLabel(_order, _service));
     final price = ContractText.money(
         _order?['price'], Localizations.localeOf(context).toString());
     final sellerName = _seller?['name'] ?? l10n.roleSeller;
@@ -985,20 +947,28 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
                     ),
                     const SizedBox(height: 16),
                   ],
-                  if (isCompleted) ...[
-                    OrderPaymentReceivedCard(
+                  if (isCompleted)
+                    // Hidden once the contract has a non-draft invoice: the
+                    // invoice status is then the payment record (T-0208).
+                    HideWhenOrderHasInvoices(
                       orderId: widget.orderId,
-                      order: _order,
-                      isSellerView: false,
-                      onChanged: _loadOrder,
-                      guideAnchor: _anchor(
-                        _guidePaymentKey,
-                        l10n.guideContractDetailsPaymentTitle,
-                        l10n.guideContractDetailsPaymentDesc,
+                      child: Column(
+                        children: [
+                          OrderPaymentReceivedCard(
+                            orderId: widget.orderId,
+                            order: _order,
+                            isSellerView: false,
+                            onChanged: _loadOrder,
+                            guideAnchor: _anchor(
+                              _guidePaymentKey,
+                              l10n.guideContractDetailsPaymentTitle,
+                              l10n.guideContractDetailsPaymentDesc,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 16),
-                  ],
                   if (deliveries.isNotEmpty) ...[
                     OrderDeliveryPanel(
                       deliveries: deliveries,
@@ -1051,6 +1021,13 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
                         l10n.guideContractDetailsHoursDesc,
                       ),
                     ),
+                  if (status != 'pending')
+                    ClientInvoicesSection(
+                      orderId: widget.orderId,
+                      showEmptyState: status == 'active' ||
+                          status == 'delivered' ||
+                          status == 'completed',
+                    ),
                   _guide(
                     _guideSummaryKey,
                     l10n.guideContractDetailsSummaryTitle,
@@ -1089,21 +1066,7 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
                                   ),
                                 ),
                               ),
-                              const Spacer(),
-                              if (!isCancelled && !isCancellationRequested)
-                                SlideCountdownSeparated(
-                                  duration: _getTimeRemaining(),
-                                  separatorType: SeparatorType.symbol,
-                                  separatorStyle: kTextStyle.copyWith(
-                                    color: Colors.transparent,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: (isCompleted || isDelivered)
-                                        ? const Color(0xFFBFBFBF)
-                                        : kPrimaryColor,
-                                    borderRadius: BorderRadius.circular(3.0),
-                                  ),
-                                ),
+                              ...contractDeadlineCountdown(context, _order, kPrimaryColor),
                             ],
                           ),
                           const SizedBox(height: 10.0),
@@ -1151,28 +1114,12 @@ class _ClientOrderDetailsState extends State<ClientOrderDetails>
                           const SizedBox(height: 8.0),
                           _buildRow(
                               l10n.labelStatus, _statusLabelForUi(status)),
-                          const SizedBox(height: 15.0),
-                          Text(l10n.orderDetailsTitle,
-                              style: kTextStyle.copyWith(
-                                  color: kNeutralColor,
-                                  fontWeight: FontWeight.bold)),
-                          const SizedBox(height: 8.0),
-                          _buildRow(l10n.labelRevisions, revisionText),
-                          const SizedBox(height: 15.0),
-                          Text(l10n.orderSummary,
-                              style: kTextStyle.copyWith(
-                                  color: kNeutralColor,
-                                  fontWeight: FontWeight.bold)),
-                          const SizedBox(height: 8.0),
-                          _buildRow(l10n.subtotal, price),
-                          const SizedBox(height: 8.0),
-                          _buildRow(l10n.labelTotal, price),
-                          if (_formatDate(_order?['delivery_deadline'])
+                          if (_formatDate(ContractText.deliveryDeadlineRaw(_order))
                               .trim()
                               .isNotEmpty) ...[
                             const SizedBox(height: 8.0),
                             _buildRow(l10n.deliveryDate,
-                                _formatDate(_order?['delivery_deadline'])),
+                                _formatDate(ContractText.deliveryDeadlineRaw(_order))),
                           ],
                           if (ShiftSchedule.fromOrderMap(_order).displayLabel !=
                               null) ...[

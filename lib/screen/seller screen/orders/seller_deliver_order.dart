@@ -7,6 +7,7 @@ import 'package:freelancer/core/guide/guide_anchor.dart';
 import 'package:freelancer/core/guide/guide_host.dart';
 import 'package:freelancer/core/guide/guide_info_button.dart';
 import 'package:freelancer/core/guide/guide_step.dart';
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/screen/widgets/button_global.dart';
 import 'package:freelancer/services/seller_orders_service.dart';
@@ -237,13 +238,10 @@ class _SellerDeliverOrderState extends State<SellerDeliverOrder>
 
   Future<void> _handleSend() async {
     final l10n = context.l10n;
-    final message = _messageController.text.trim();
-    if (message.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.pleaseDescribeDelivery)),
-      );
-      return;
-    }
+    // The database needs a non-empty message, so an empty note sends a short
+    // default that the other side sees in their own language.
+    final typed = _messageController.text.trim();
+    final message = typed.isEmpty ? kDeliveryDefaultMessage : typed;
 
     setState(() => _isSubmitting = true);
 
@@ -409,9 +407,9 @@ class _SellerDeliverOrderState extends State<SellerDeliverOrder>
                         maxLines: 4,
                         onChanged: (_) => setState(() {}),
                         decoration: kInputDecoration.copyWith(
-                          labelText: l10n.describeDeliveryDetails,
+                          labelText: l10n.deliveryNoteOptional,
                           labelStyle: kTextStyle.copyWith(color: kNeutralColor),
-                          hintText: l10n.enterDeliveryDetailsHint,
+                          hintText: l10n.deliveryNoteHint,
                           hintStyle: kTextStyle.copyWith(color: kSubTitleColor),
                           floatingLabelBehavior: FloatingLabelBehavior.always,
                           border: const OutlineInputBorder(),

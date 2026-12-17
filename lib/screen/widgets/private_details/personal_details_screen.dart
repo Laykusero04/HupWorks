@@ -9,7 +9,6 @@ import 'package:freelancer/screen/widgets/constant.dart';
 import 'package:freelancer/screen/widgets/private_details/dob_field.dart';
 import 'package:freelancer/screen/widgets/private_details/private_details_errors.dart';
 import 'package:freelancer/screen/widgets/private_details/privacy_consent_row.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
 import 'package:freelancer/services/user_private_details_service.dart';
 
 typedef PrivateDetailsLoader = Future<UserPrivateDetails?> Function();
@@ -20,17 +19,14 @@ typedef PrivateDetailsSaver = Future<void> Function({
 
 /// Date of birth + versioned privacy consent (T-0172).
 ///
-/// Two uses: the first-sign-in step ([fromTrust] false, skippable, no back
-/// arrow) and the screen opened from the "Personal details" trust item
-/// ([fromTrust] true, back arrow, no skip). Nothing is saved when the user is
+/// Opened from the "Personal details" trust item (back arrow). It is no longer
+/// shown automatically after login (T-0228). Nothing is saved when the user is
 /// under 16.
 class PersonalDetailsScreen extends StatefulWidget {
   const PersonalDetailsScreen({
     super.key,
     required this.accent,
     required this.onDone,
-    this.fromTrust = false,
-    this.onSkip,
     this.onSignOut,
     this.loader = UserPrivateDetailsService.getMine,
     this.fallbackDobLoader,
@@ -41,12 +37,10 @@ class PersonalDetailsScreen extends StatefulWidget {
 
   /// Role colour: client orange or seller cyan (mapped to AA tokens inside).
   final Color accent;
-  final bool fromTrust;
 
-  /// Called after a successful save and after skip (navigation lives with the
-  /// caller so the screen stays testable).
+  /// Called after a successful save (navigation lives with the caller so the
+  /// screen stays testable).
   final VoidCallback onDone;
-  final Future<void> Function()? onSkip;
   final Future<void> Function()? onSignOut;
   final PrivateDetailsLoader loader;
 
@@ -137,7 +131,6 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
         dateOfBirth: result.date,
         consentVersion: AppInfo.privacyConsentVersion,
       );
-      PersonalDetailsGate.markSaved();
       if (!mounted) return;
       widget.onDone();
     } catch (e) {
@@ -154,169 +147,136 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
     }
   }
 
-  Future<void> _skip() async {
-    await (widget.onSkip ?? PersonalDetailsGate.markSkipped)();
-    if (mounted) widget.onDone();
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final accent = widget.accent;
     final accentText = authAccentText(accent);
 
-    return PopScope(
-      // First sign-in: back must not drop the user into the shell unprompted.
-      canPop: widget.fromTrust,
-      child: Scaffold(
+    return Scaffold(
+      backgroundColor: kWhite,
+      appBar: AppBar(
         backgroundColor: kWhite,
-        appBar: AppBar(
-          backgroundColor: kWhite,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          automaticallyImplyLeading: widget.fromTrust,
-          iconTheme: const IconThemeData(color: kNeutralColor),
-          centerTitle: true,
-          title: Image.asset(AppInfo.logo, height: 28),
-        ),
-        body: _loading
-            ? Center(child: CircularProgressIndicator(color: accentText))
-            : SafeArea(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 480),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.pdTitle,
-                            style: kTextStyle.copyWith(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: kNeutralColor,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l10n.pdLead,
-                            style: kTextStyle.copyWith(
-                              fontSize: 14,
-                              color: kSubTitleColor,
-                              height: 1.4,
-                            ),
-                          ),
-                          if (_saveError != null) ...[
-                            const SizedBox(height: 16),
-                            _ErrorBanner(
-                              text:
-                                  privateDetailsErrorMessage(l10n, _saveError!),
-                            ),
-                          ],
-                          const SizedBox(height: 20),
-                          if (_loadFailed)
-                            _ErrorBanner(text: l10n.pdLoadError)
-                          else ...[
-                            DobField(
-                              controller: _dob,
-                              accent: accent,
-                              enabled: !_saving,
-                              errorText: _dobError == null
-                                  ? null
-                                  : dobErrorText(l10n, _dobError!),
-                              onChanged: () {
-                                if (_dobError != null) {
-                                  setState(() => _dobError = null);
-                                }
-                              },
-                            ),
-                            if (_dobError == DobError.under16 &&
-                                widget.onSignOut != null)
-                              Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: TextButton(
-                                  onPressed: widget.onSignOut,
-                                  style: TextButton.styleFrom(
-                                    minimumSize: const Size(48, 48),
-                                    foregroundColor: accentText,
-                                  ),
-                                  child: Text(l10n.logOut),
-                                ),
-                              ),
-                            const SizedBox(height: 16),
-                            PrivacyConsentRow(
-                              checked: _consent,
-                              accent: accent,
-                              enabled: !_saving,
-                              launcher: widget.launcher,
-                              errorText:
-                                  _consentError ? l10n.pdConsentRequired : null,
-                              onChanged: (v) => setState(() {
-                                _consent = v;
-                                if (v) _consentError = false;
-                              }),
-                            ),
-                          ],
-                          if (!widget.fromTrust) ...[
-                            const SizedBox(height: 12),
-                            Text(
-                              l10n.pdSkipHint,
-                              style: kTextStyle.copyWith(
-                                fontSize: 12,
-                                color: kSubTitleColor,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-        bottomNavigationBar: _loading
-            ? null
-            : SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Center(
-                    heightFactor: 1,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 480),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _ActionButton(
-                            label: _saving
-                                ? l10n.saving
-                                : (_saveError != null || _loadFailed)
-                                    ? l10n.pdTryAgain
-                                    : l10n.continueLabel,
-                            busy: _saving,
-                            filled: true,
-                            accent: accent,
-                            onPressed: _saving
-                                ? null
-                                : (_loadFailed ? _load : _submit),
-                          ),
-                          if (!widget.fromTrust) ...[
-                            const SizedBox(height: 8),
-                            _ActionButton(
-                              label: l10n.skipForNow,
-                              filled: false,
-                              accent: accent,
-                              onPressed: _saving ? null : _skip,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: const IconThemeData(color: kNeutralColor),
+        centerTitle: true,
+        title: Image.asset(AppInfo.logo, height: 28),
       ),
+      body: _loading
+          ? Center(child: CircularProgressIndicator(color: accentText))
+          : SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.pdTitle,
+                          style: kTextStyle.copyWith(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: kNeutralColor,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.pdLead,
+                          style: kTextStyle.copyWith(
+                            fontSize: 14,
+                            color: kSubTitleColor,
+                            height: 1.4,
+                          ),
+                        ),
+                        if (_saveError != null) ...[
+                          const SizedBox(height: 16),
+                          _ErrorBanner(
+                            text: privateDetailsErrorMessage(l10n, _saveError!),
+                          ),
+                        ],
+                        const SizedBox(height: 20),
+                        if (_loadFailed)
+                          _ErrorBanner(text: l10n.pdLoadError)
+                        else ...[
+                          DobField(
+                            controller: _dob,
+                            accent: accent,
+                            enabled: !_saving,
+                            errorText: _dobError == null
+                                ? null
+                                : dobErrorText(l10n, _dobError!),
+                            onChanged: () {
+                              if (_dobError != null) {
+                                setState(() => _dobError = null);
+                              }
+                            },
+                          ),
+                          if (_dobError == DobError.under16 &&
+                              widget.onSignOut != null)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: TextButton(
+                                onPressed: widget.onSignOut,
+                                style: TextButton.styleFrom(
+                                  minimumSize: const Size(48, 48),
+                                  foregroundColor: accentText,
+                                ),
+                                child: Text(l10n.logOut),
+                              ),
+                            ),
+                          const SizedBox(height: 16),
+                          PrivacyConsentRow(
+                            checked: _consent,
+                            accent: accent,
+                            enabled: !_saving,
+                            launcher: widget.launcher,
+                            errorText:
+                                _consentError ? l10n.pdConsentRequired : null,
+                            onChanged: (v) => setState(() {
+                              _consent = v;
+                              if (v) _consentError = false;
+                            }),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+      bottomNavigationBar: _loading
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Center(
+                  heightFactor: 1,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _ActionButton(
+                          label: _saving
+                              ? l10n.saving
+                              : (_saveError != null || _loadFailed)
+                                  ? l10n.pdTryAgain
+                                  : l10n.continueLabel,
+                          busy: _saving,
+                          accent: accent,
+                          onPressed:
+                              _saving ? null : (_loadFailed ? _load : _submit),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
     );
   }
 }
@@ -324,14 +284,12 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
 class _ActionButton extends StatelessWidget {
   const _ActionButton({
     required this.label,
-    required this.filled,
     required this.accent,
     required this.onPressed,
     this.busy = false,
   });
 
   final String label;
-  final bool filled;
   final bool busy;
   final Color accent;
   final VoidCallback? onPressed;
@@ -339,7 +297,6 @@ class _ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fill = authAccentFill(accent);
-    final text = authAccentText(accent);
     // Label scale capped at 1.3, wraps to two lines, never ellipsised.
     final child = MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
@@ -366,7 +323,7 @@ class _ActionButton extends StatelessWidget {
               style: kTextStyle.copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: filled ? kWhite : text,
+                color: kWhite,
               ),
             ),
           ),
@@ -377,26 +334,16 @@ class _ActionButton extends StatelessWidget {
       borderRadius: BorderRadius.all(Radius.circular(14)),
     );
     const size = Size.fromHeight(48);
-    return filled
-        ? FilledButton(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(
-              minimumSize: size,
-              backgroundColor: busy ? kSubTitleColor : fill,
-              disabledBackgroundColor: kSubTitleColor,
-              shape: shape,
-            ),
-            child: child,
-          )
-        : OutlinedButton(
-            onPressed: onPressed,
-            style: OutlinedButton.styleFrom(
-              minimumSize: size,
-              side: BorderSide(color: text, width: 1.5),
-              shape: shape,
-            ),
-            child: child,
-          );
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        minimumSize: size,
+        backgroundColor: busy ? kSubTitleColor : fill,
+        disabledBackgroundColor: kSubTitleColor,
+        shape: shape,
+      ),
+      child: child,
+    );
   }
 }
 

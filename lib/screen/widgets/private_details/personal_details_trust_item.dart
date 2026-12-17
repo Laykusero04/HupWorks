@@ -6,6 +6,7 @@ import 'package:freelancer/screen/app_config/app_config.dart';
 import 'package:freelancer/screen/widgets/auth/auth_ui.dart';
 import 'package:freelancer/screen/widgets/constant.dart';
 import 'package:freelancer/screen/widgets/word_safe_text.dart';
+import 'package:freelancer/services/pending_signup_details.dart';
 import 'package:freelancer/services/user_private_details_service.dart';
 import 'package:go_router/go_router.dart';
 
@@ -43,6 +44,15 @@ class _PersonalDetailsTrustItemState extends State<PersonalDetailsTrustItem> {
   void initState() {
     super.initState();
     _load();
+    // A save that finishes after this screen was built (email confirmed, then
+    // the held date is written) refreshes the to-do.
+    PendingSignupDetails.saved.addListener(_load);
+  }
+
+  @override
+  void dispose() {
+    PendingSignupDetails.saved.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {

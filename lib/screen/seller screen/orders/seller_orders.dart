@@ -150,14 +150,8 @@ class _SellerOrderListState extends State<SellerOrderList>
     }
   }
 
-  Duration _getTimeRemaining(Map<String, dynamic> order) {
-    final deadline = order['delivery_deadline'];
-    if (deadline == null) return Duration.zero;
-    final d = DateTime.tryParse(deadline);
-    if (d == null) return Duration.zero;
-    final r = d.difference(DateTime.now());
-    return r.isNegative ? Duration.zero : r;
-  }
+  Duration _getTimeRemaining(Map<String, dynamic> order) =>
+      ContractText.deadlineRemaining(order) ?? Duration.zero;
 
   String _formatDate(String? s) {
     return AppDateFormat.tryDMmmY(s, AppDateFormat.localeOf(context)) ?? '';

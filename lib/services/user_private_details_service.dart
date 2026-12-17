@@ -166,4 +166,15 @@ class UserPrivateDetailsService {
 
     await _client.from(table).upsert(payload, onConflict: 'user_id');
   }
+
+  /// Saves [dateOfBirth] only when no date is stored yet (never overwrites).
+  /// No consent is recorded: the caller has none to give. Returns true when it
+  /// wrote. Throws on a failed read or write so the caller can tell the user.
+  static Future<bool> saveDateOfBirthIfMissing(DateTime dateOfBirth,
+      {DateTime? now}) async {
+    final current = await getMine();
+    if (current?.dateOfBirth != null) return false;
+    await upsertMine(dateOfBirth: dateOfBirth, now: now);
+    return true;
+  }
 }

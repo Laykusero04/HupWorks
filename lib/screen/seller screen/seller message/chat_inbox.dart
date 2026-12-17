@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +27,9 @@ import '../../client screen/client report/client_report.dart';
 import '../../client screen/client talent/client_public_profile.dart';
 import '../../client screen/client talent/freelancer_public_profile.dart';
 import '../../widgets/chat_job_offer_card.dart';
-import '../../widgets/chat_preferred_contact_banner.dart';
+import '../../widgets/invoice/chat_invoice_card.dart';
+import '../../widgets/chat_blocked_banner.dart';
+import '../../widgets/profile_photo_viewer.dart';
 import '../../widgets/chat_thread_context_header.dart';
 import '../report/seller_report.dart';
 import '../seller popUp/seller_popup.dart';
@@ -70,6 +73,10 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
   bool _isClientViewer = true;
   bool _contactBlocked = false;
   bool _pairBlocked = false;
+
+  /// True when the signed-in user placed the block (only they can unblock).
+  bool _iBlocked = false;
+  bool _unblocking = false;
   String? _otherUserRole;
   bool? _otherIsSellerOnThread;
 
@@ -325,13 +332,69 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
     try {
       final contactBlocked = await BlockService.isContactBlocked(otherId);
       final pairBlocked = await BlockService.isBlockedWith(otherId);
+      var iBlocked = false;
+      if (contactBlocked || pairBlocked) {
+        try {
+          iBlocked = await BlockService.iBlocked(otherId);
+        } catch (e) {
+          // No Unblock button if we cannot tell who blocked.
+          if (kDebugMode) debugPrint('iBlocked failed: $e');
+        }
+      }
       if (!mounted) return;
       setState(() {
         _contactBlocked = contactBlocked;
         _pairBlocked = pairBlocked;
+        _iBlocked = iBlocked;
       });
     } catch (_) {
       // Soft-fail: composer stays enabled if RPCs are not migrated yet.
+    }
+  }
+
+  Future<void> _confirmAndUnblock() async {
+    final otherId = widget.otherUserId?.trim();
+    if (otherId == null || otherId.isEmpty || _unblocking) return;
+    final l10n = context.l10n;
+    // Blocking asks for confirmation, so unblocking does too.
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(l10n.unblockConfirmTitle(widget.otherUserName)),
+        content: Text(l10n.unblockConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.unblock),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _unblocking = true);
+    try {
+      await BlockService.unblockUser(otherId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.unblockSuccess)));
+      await _loadBlockState();
+    } catch (e) {
+      if (kDebugMode) {
+        final code = e is PostgrestException ? e.code : e.runtimeType;
+        final msg = e is PostgrestException ? e.message : '$e';
+        debugPrint('unblock failed: $code $msg');
+      }
+      if (!mounted) return;
+      // Stay in the blocked state; nothing changed.
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong)));
+    } finally {
+      if (mounted) setState(() => _unblocking = false);
     }
   }
 
@@ -599,27 +662,23 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
     return guideBackScope(Scaffold(
       backgroundColor: kDarkWhite,
       appBar: _buildAppBar(),
-      body: Column(
-        children: [
-          ChatThreadContextHeader(
-            items: _threadItems,
-            isClientViewer: _isClientViewer,
-            highlightedOrderId: widget.orderContext?.orderId,
-            isLoading: _threadLoading,
-          ),
-          ChatPreferredContactBanner(
-            items: _threadItems,
-            highlightedOrderId: widget.orderContext?.orderId,
-          ),
-          Expanded(
-            child: _isLoading
-                ? _buildSkeleton()
-                : (_messages.isEmpty && _pendingMessages.isEmpty)
-                    ? _buildEmptyState()
-                    : _buildMessageList(),
-          ),
-          _buildMessageInput(),
-        ],
+      body: ChatBodyLayout(
+        header: ChatThreadContextHeader(
+          items: _threadItems,
+          isClientViewer: _isClientViewer,
+          highlightedOrderId: widget.orderContext?.orderId,
+          isLoading: _threadLoading,
+          guideAnchor: _anchor(
+              _guideRelatedKey,
+              context.l10n.guideChatRelatedTitle,
+              context.l10n.guideChatRelatedDesc),
+        ),
+        list: _isLoading
+            ? _buildSkeleton()
+            : (_messages.isEmpty && _pendingMessages.isEmpty)
+                ? _buildEmptyState()
+                : _buildMessageList(),
+        bottomBuilder: _buildMessageInput,
       ),
     ));
   }
@@ -675,32 +734,6 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
                     ),
                   ),
                 ),
-                if (_threadItems.isNotEmpty)
-                  InkWell(
-                    onTap: () => showChatThreadContextSheet(
-                      context,
-                      items: _threadItems,
-                      isClientViewer: _isClientViewer,
-                      highlightedOrderId: widget.orderContext?.orderId,
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 48, top: 1),
-                      child: Text(
-                        _threadItems.length == 1
-                            ? _threadItems.first.title
-                            : context.l10n
-                                .threadContextRelatedCount(_threadItems.length),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: kTextStyle.copyWith(
-                          color: kPrimaryText,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),
@@ -708,30 +741,6 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
       ),
       actions: [
         GuideInfoButton(host: this),
-        if (_threadItems.isNotEmpty)
-          GuideAnchor.wrap(
-            _anchor(_guideRelatedKey, l10n.guideChatRelatedTitle,
-                l10n.guideChatRelatedDesc,
-                radius: BorderRadius.circular(24)),
-            IconButton(
-              tooltip: context.l10n.threadContextTitle,
-              onPressed: () => showChatThreadContextSheet(
-                context,
-                items: _threadItems,
-                isClientViewer: _isClientViewer,
-                highlightedOrderId: widget.orderContext?.orderId,
-              ),
-              icon: Badge(
-                isLabelVisible: _threadItems.length > 1,
-                label: Text(
-                  '${_threadItems.length}',
-                  style: const TextStyle(fontSize: 10),
-                ),
-                child: const Icon(Icons.work_outline_rounded,
-                    color: kNeutralColor),
-              ),
-            ),
-          ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: GuideAnchor.wrap(
@@ -1040,6 +1049,14 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
     bool guideOffer = false,
   }) {
     final l10n = context.l10n;
+    if (message.isInvoiceMessage) {
+      return ChatInvoiceCard(
+        message: message,
+        isMine: isMine,
+        formatTime: (dt) => _formatMessageTime(context, dt),
+        smallAvatar: _smallAvatar(),
+      );
+    }
     final bidInfo = _parseBidMessage(message.content);
     if (message.isJobOfferMessage ||
         message.jobOfferId != null ||
@@ -1183,31 +1200,44 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
       children: [
         if (message.attachmentUrl != null) ...[
           if (message.attachmentType == 'image')
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                message.attachmentUrl!,
-                width: 220,
-                height: 220,
-                fit: BoxFit.cover,
-                loadingBuilder: (_, child, progress) {
-                  if (progress == null) return child;
-                  return Container(
+            Semantics(
+              button: true,
+              image: true,
+              label: l10n.chatPhotoOpen,
+              excludeSemantics: true,
+              child: GestureDetector(
+                onTap: () => showProfilePhoto(
+                  context,
+                  imageUrl: message.attachmentUrl,
+                  isProfile: false,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(
+                    message.attachmentUrl!,
                     width: 220,
                     height: 220,
-                    color: kDarkWhite,
-                    child: const Center(
-                      child: CircularProgressIndicator(
-                          color: kPrimaryColor, strokeWidth: 2),
+                    fit: BoxFit.cover,
+                    loadingBuilder: (_, child, progress) {
+                      if (progress == null) return child;
+                      return Container(
+                        width: 220,
+                        height: 220,
+                        color: kDarkWhite,
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                              color: kPrimaryColor, strokeWidth: 2),
+                        ),
+                      );
+                    },
+                    errorBuilder: (_, __, ___) => Container(
+                      width: 220,
+                      height: 220,
+                      color: kDarkWhite,
+                      child: const Icon(Icons.broken_image_outlined,
+                          color: kLightNeutralColor, size: 32),
                     ),
-                  );
-                },
-                errorBuilder: (_, __, ___) => Container(
-                  width: 220,
-                  height: 220,
-                  color: kDarkWhite,
-                  child: const Icon(Icons.broken_image_outlined,
-                      color: kLightNeutralColor, size: 32),
+                  ),
                 ),
               ),
             )
@@ -1286,7 +1316,14 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
   }
 
   // ---------------------------------------------------------------- Input
-  Widget _buildMessageInput() {
+  Widget _buildMessageInput(double maxHeight) {
+    return ChatBottomBar(
+      maxHeight: maxHeight,
+      child: _buildMessageInputContent(),
+    );
+  }
+
+  Widget _buildMessageInputContent() {
     final l10n = context.l10n;
     // When the keyboard is open, Scaffold already resized — keep SafeArea
     // bottom off so we don't get a second empty strip above the keyboard.
@@ -1297,17 +1334,11 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
         bottom: padBottom,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: kDarkWhite,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              l10n.contactBlocked,
-              style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 13),
-            ),
+          child: ChatBlockedBanner(
+            message: _iBlocked ? l10n.contactBlockedByMe : l10n.contactBlocked,
+            showUnblock: _iBlocked,
+            busy: _unblocking,
+            onUnblock: _confirmAndUnblock,
           ),
         ),
       );
@@ -1321,15 +1352,12 @@ class _ChatInboxState extends State<ChatInbox> with GuideHost<ChatInbox> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (_pairBlocked)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  l10n.blockUserBodyOpenObligation,
-                  style: kTextStyle.copyWith(
-                    color: kSubTitleColor,
-                    fontSize: 12,
-                  ),
-                ),
+              ChatBlockedBanner(
+                boxed: false,
+                message: l10n.blockUserBodyOpenObligation,
+                showUnblock: _iBlocked,
+                busy: _unblocking,
+                onUnblock: _confirmAndUnblock,
               ),
             Container(
               padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),

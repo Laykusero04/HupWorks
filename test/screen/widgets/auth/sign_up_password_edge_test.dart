@@ -134,7 +134,7 @@ void main() {
         onSignedUp: () => signedUp = true);
     await fill(t, 'abcdef1!', 'abcdef1!');
     await submit(t, en.authSignUpButton);
-    expect(find.text(en.authMustAgreeTerms), findsOneWidget);
+    expect(find.text(en.pdConsentRequired), findsOneWidget);
     expect(signedUp, isFalse);
   });
 
@@ -173,7 +173,7 @@ void main() {
     await submit(t, en.authSignUpButton);
     // Length and match checks pass for six spaces; only the terms gate stops
     // it here. Client-side code does not reject whitespace-only passwords.
-    expect(find.text(en.authMustAgreeTerms), findsOneWidget);
+    expect(find.text(en.pdConsentRequired), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -187,7 +187,7 @@ void main() {
     expect(find.text(en.authPasswordsDoNotMatch), findsNothing);
     expect(find.text(en.authPasswordStrengthStrong), findsOneWidget);
     await submit(t, en.authSignUpButton);
-    expect(find.text(en.authMustAgreeTerms), findsOneWidget);
+    expect(find.text(en.pdConsentRequired), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

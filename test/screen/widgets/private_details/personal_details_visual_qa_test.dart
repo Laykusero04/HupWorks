@@ -80,20 +80,19 @@ void main() {
               expect(t.takeException(), isNull);
             }));
 
-        testWidgets('first sign-in screen $tag: renders, no overflow', (t) => guarded(t, () async {
+        testWidgets('personal details screen $tag: renders, no overflow', (t) => guarded(t, () async {
               await pdPump(
                 t,
                 PersonalDetailsScreen(
                   accent: accent,
                   onDone: () {},
                   loader: () async => null,
-                  onSkip: () async {},
                 ),
                 locale: Locale(lang),
                 scale: scale,
               );
               expect(find.text(l10n.pdTitle), findsOneWidget);
-              expect(find.text(l10n.skipForNow), findsOneWidget);
+              expect(find.text(l10n.continueLabel), findsOneWidget);
               expect(t.takeException(), isNull);
             }));
 

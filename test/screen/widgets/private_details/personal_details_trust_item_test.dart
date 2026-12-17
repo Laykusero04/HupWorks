@@ -4,7 +4,7 @@ import 'package:freelancer/core/constants/colors.dart';
 import 'package:freelancer/data/models/user_private_details.dart';
 import 'package:freelancer/l10n/app_localizations.dart';
 import 'package:freelancer/screen/widgets/private_details/personal_details_trust_item.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
+import 'package:freelancer/services/pending_signup_details.dart';
 
 import '../../../support/pd_harness.dart';
 
@@ -68,6 +68,25 @@ void main() {
     expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
   });
 
+  testWidgets('late save from sign-up refreshes the to-do (T-0228)', (t) async {
+    UserPrivateDetails? stored; // nothing saved yet when the screen is built
+    await pdPump(t, item(() async => stored));
+    expect(find.text(en.pdTrustMissing), findsOneWidget);
+
+    // The email is confirmed later and the held entry is written.
+    stored = complete();
+    PendingSignupDetails.saved.value++;
+    await t.pump();
+    await t.pump();
+    expect(find.text(en.pdTrustDone), findsOneWidget);
+    expect(find.text(en.pdTrustMissing), findsNothing);
+
+    // Removed from the tree: no listener left behind.
+    await t.pumpWidget(const SizedBox());
+    PendingSignupDetails.saved.value++;
+    await t.pump();
+  });
+
   testWidgets('read failure shows nothing (does not claim "missing")',
       (t) async {
     await pdPump(t, item(() async => throw Exception('offline')));
@@ -113,14 +132,4 @@ void main() {
       });
     }
   }
-
-  test('pending signup DOB is never flushed for a different email', () async {
-    PendingSignupDob.hold('a@example.invalid', DateTime(1990, 1, 1));
-    expect(PendingSignupDob.hasPending, isTrue);
-    expect(await PendingSignupDob.flushFor(null), isFalse);
-    expect(await PendingSignupDob.flushFor('b@example.invalid'), isFalse);
-    expect(PendingSignupDob.hasPending, isTrue);
-    PendingSignupDob.clear();
-    expect(PendingSignupDob.hasPending, isFalse);
-  });
 }

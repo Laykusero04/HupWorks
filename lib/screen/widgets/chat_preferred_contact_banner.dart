@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/core/utils/shift_schedule.dart';
 import 'package:freelancer/data/models/chat_thread_context.dart';
 import 'package:freelancer/screen/widgets/constant.dart';
@@ -74,7 +75,7 @@ class ChatPreferredContactBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Preferred contact: $label',
+                    context.l10n.chatPreferredContact(label),
                     style: kTextStyle.copyWith(
                       color: kNeutralColor,
                       fontWeight: FontWeight.w600,
@@ -85,8 +86,8 @@ class ChatPreferredContactBanner extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     inWindow
-                        ? 'You are in a preferred window.'
-                        : 'Outside preferred hours — you can still message.',
+                        ? context.l10n.chatPreferredInWindow
+                        : context.l10n.chatPreferredOutsideWindow,
                     style: kTextStyle.copyWith(
                       color: kSubTitleColor,
                       fontSize: 11,

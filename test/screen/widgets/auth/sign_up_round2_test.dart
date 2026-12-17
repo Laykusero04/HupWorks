@@ -62,7 +62,7 @@ void main() {
     await tapSignUp(t, en);
     expect(find.text(en.pleaseFillAllFields), findsOneWidget);
     expect(find.text(en.pdDobErrorEmpty), findsOneWidget);
-    expect(find.text(en.authMustAgreeTerms), findsOneWidget);
+    expect(find.text(en.pdConsentRequired), findsOneWidget);
   });
 
   testWidgets(
@@ -81,12 +81,12 @@ void main() {
     await t.pump();
     await tapSignUp(t, en);
     expect(find.text(en.pdDobErrorUnder16), findsOneWidget);
-    expect(find.text(en.authMustAgreeTerms), findsOneWidget);
+    expect(find.text(en.pdConsentRequired), findsOneWidget);
     // Ticking Terms clears only the Terms error.
     await t.ensureVisible(find.byType(Checkbox));
     await t.tap(find.byType(Checkbox));
     await t.pump();
-    expect(find.text(en.authMustAgreeTerms), findsNothing);
+    expect(find.text(en.pdConsentRequired), findsNothing);
     expect(find.text(en.pdDobErrorUnder16), findsOneWidget);
   });
 
@@ -127,7 +127,7 @@ void main() {
         (t) async {
       await pdPump(t, screen(role), locale: const Locale('nl'), scale: 2.0);
       await tapSignUp(t, nl);
-      expect(find.text(nl.authMustAgreeTerms), findsOneWidget);
+      expect(find.text(nl.pdConsentRequired), findsOneWidget);
       expect(find.text(nl.pdDobErrorEmpty), findsOneWidget);
       expect(t.takeException(), isNull);
     });

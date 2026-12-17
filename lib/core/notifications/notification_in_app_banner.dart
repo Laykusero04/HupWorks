@@ -101,7 +101,8 @@ class _NotificationInAppBannerState extends State<NotificationInAppBanner>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.notification.title,
+                            localizedNotificationTitle(
+                                context.l10n, widget.notification),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

@@ -7,7 +7,9 @@ import 'package:freelancer/screen/widgets/auth/auth_ui.dart';
 import 'package:freelancer/screen/widgets/constant.dart';
 import 'package:freelancer/screen/widgets/private_details/dob_field.dart';
 import 'package:freelancer/services/auth_service.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
+import 'package:freelancer/screen/app_config/app_config.dart';
+import 'package:freelancer/screen/widgets/private_details/privacy_consent_row.dart';
+import 'package:freelancer/services/pending_signup_details.dart';
 import 'package:go_router/go_router.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -108,12 +110,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
         role: widget.role,
       );
 
-      // Keep the date of birth in memory and store it as soon as the account
-      // has a session (immediately, or after email confirmation). Failure to
-      // store never blocks signup; the first-sign-in step asks again.
-      PendingSignupDob.hold(email, dob.date!);
-      if (response.session != null) {
-        await PendingSignupDob.flushFor(email);
+      // The box was ticked (checked above), so consent is recorded together
+      // with the date of birth. Held in secure storage until the account has a
+      // session (right away, or after email confirmation, even across an app
+      // restart). A failed save never blocks signup; it is retried at the next
+      // sign-in, and the profile "Personal details" to-do covers the rest.
+      // An already registered email comes back as a user with no identities
+      // and no session. Nothing may be held then: the typed date and consent
+      // must never be saved on the real owner's account later. The screen
+      // behaves the same in both cases, so it does not reveal the email.
+      final alreadyRegistered = response.session == null &&
+          (response.user?.identities?.isEmpty ?? false);
+      if (!alreadyRegistered) {
+        await PendingSignupDetails.hold(
+          email: email,
+          dateOfBirth: dob.date!,
+          consentVersion: AppInfo.privacyConsentVersion,
+        );
+        if (response.session != null) {
+          await PendingSignupDetails.flushFor(email);
+        }
       }
 
       if (mounted) {
@@ -219,13 +235,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
             style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 12),
           ),
           const SizedBox(height: 16),
-          AuthTermsRow(
+          PrivacyConsentRow(
             checked: _isCheck,
-            accentColor: accent,
-            errorText: _termsError ? l10n.authMustAgreeTerms : null,
+            accent: accent,
+            enabled: !_isLoading,
+            showVersion: false,
+            errorText: _termsError ? l10n.pdConsentRequired : null,
             onChanged: (v) => setState(() {
-              _isCheck = v ?? false;
-              if (_isCheck) _termsError = false;
+              _isCheck = v;
+              if (v) _termsError = false;
             }),
           ),
           const SizedBox(height: 20),

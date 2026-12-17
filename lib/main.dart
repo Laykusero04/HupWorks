@@ -1,3 +1,4 @@
+import 'package:freelancer/core/invoice/invoice_font_license.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:freelancer/core/auth/secure_session_storage.dart';
@@ -11,6 +12,7 @@ import 'package:freelancer/core/notifications/notification_tap_handler.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerInvoiceFontLicense();
   await dotenv.load(fileName: ".env");
 
   final supabaseUrl = dotenv.env['SUPABASE_URL']!;

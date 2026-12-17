@@ -70,6 +70,7 @@ dependencies:
   qr_flutter: ^4.1.0
   qr: ^3.0.2
   share_plus: ^11.0.0
+  pdf: ^3.12.0
   url_launcher: ^6.3.2
   flutter_tawkto: ^0.0.5
   flutter_local_notifications: ^22.2.0
@@ -124,6 +125,9 @@ flutter:
    - images/rubik_tiles/
    - images/verification/
    - images/standings/
+   - assets/fonts/Roboto-Regular.ttf
+   - assets/fonts/Roboto-Bold.ttf
+   - assets/fonts/Roboto_LICENSE.txt
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

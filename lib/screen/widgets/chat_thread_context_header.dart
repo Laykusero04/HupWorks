@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:freelancer/core/guide/guide_anchor.dart';
 import 'package:freelancer/core/utils/chat_thread_context.dart';
 import 'package:freelancer/data/models/chat_thread_context.dart';
 import 'package:freelancer/l10n/l10n.dart';
+import 'package:freelancer/screen/widgets/chat_preferred_contact_banner.dart';
 import 'package:freelancer/screen/widgets/constant.dart';
 
 /// Compact strip under the chat app bar summarizing related work.
@@ -12,12 +14,16 @@ class ChatThreadContextHeader extends StatelessWidget {
     required this.isClientViewer,
     this.highlightedOrderId,
     this.isLoading = false,
+    this.guideAnchor,
   });
 
   final List<ChatThreadContextItem> items;
   final bool isClientViewer;
   final String? highlightedOrderId;
   final bool isLoading;
+
+  /// Optional guide target around the whole strip; see [GuideAnchor].
+  final GuideAnchor? guideAnchor;
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +73,22 @@ class ChatThreadContextHeader extends StatelessWidget {
             ? localizedThreadStatusLabel(l10n, focus,
                 isClientViewer: isClientViewer)
             : l10n.threadContextRelatedCount(count);
+    // One short extra line, only while the current time is outside the
+    // preferred contact window (inside it, nothing is added).
+    final preferred = ChatPreferredContactBanner.resolveFocus(
+      items: items,
+      highlightedOrderId: highlightedOrderId,
+    );
+    final preferredLabel = preferred?.preferredContactLabel;
+    final showPreferred = preferred != null &&
+        preferredLabel != null &&
+        preferredLabel.isNotEmpty &&
+        !preferred.isWithinPreferredWindow;
+    final secondLine = showPreferred
+        ? '$subtitle · ${l10n.chatPreferredContact(preferredLabel)}'
+        : subtitle;
 
-    return Material(
+    return GuideAnchor.wrap(guideAnchor, Material(
       color: kWhite,
       child: InkWell(
         onTap: () => showChatThreadContextSheet(
@@ -120,8 +140,8 @@ class ChatThreadContextHeader extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      subtitle,
-                      maxLines: 1,
+                      secondLine,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: kTextStyle.copyWith(
                         color: kSubTitleColor,
@@ -157,7 +177,7 @@ class ChatThreadContextHeader extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 
   ChatThreadContextItem _focusItem() {
@@ -373,7 +393,7 @@ class _ThreadContextTile extends StatelessWidget {
                         item.preferredContactLabel!.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
-                        'Preferred: ${item.preferredContactLabel}',
+                        l10n.chatPreferredContact(item.preferredContactLabel!),
                         style: kTextStyle.copyWith(
                           color: kSubTitleColor,
                           fontSize: 11,

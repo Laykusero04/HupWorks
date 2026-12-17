@@ -479,11 +479,12 @@ class ProfileService {
       final street = streetAddress ?? address;
       await _client.from('seller_private_details').upsert({
         'user_id': user.id,
-        'date_of_birth': dateOfBirth != null
-            ? '${dateOfBirth.year.toString().padLeft(4, '0')}-'
-                '${dateOfBirth.month.toString().padLeft(2, '0')}-'
-                '${dateOfBirth.day.toString().padLeft(2, '0')}'
-            : null,
+        // Only sent when given: an upsert without the column leaves an existing
+        // old date untouched (a null here used to erase it, T-0228).
+        if (dateOfBirth != null)
+          'date_of_birth': '${dateOfBirth.year.toString().padLeft(4, '0')}-'
+              '${dateOfBirth.month.toString().padLeft(2, '0')}-'
+              '${dateOfBirth.day.toString().padLeft(2, '0')}',
         if (street != null)
           'street_address': street.trim().isEmpty ? null : street.trim(),
         if (state != null) 'state': state.trim().isEmpty ? null : state.trim(),

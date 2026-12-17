@@ -39,7 +39,6 @@ class CreateCustomerOffer extends StatefulWidget {
 
 class _CreateCustomerOfferState extends State<CreateCustomerOffer>
     with GuideHost<CreateCustomerOffer> {
-  static const _coverLetterMinChars = 40;
 
   final GlobalKey _guideRateKey = GlobalKey();
   final GlobalKey _guidePostedKey = GlobalKey();
@@ -119,7 +118,7 @@ class _CreateCustomerOfferState extends State<CreateCustomerOffer>
       GuideStep(
           key: _guideMessageKey,
           title: l10n.guideApplyMessageTitle,
-          description: l10n.guideApplyMessageDesc(_coverLetterMinChars),
+          description: l10n.guideApplyMessageOptionalDesc,
           enableAutoScroll: true),
       GuideStep(
           key: _guideSendKey,
@@ -152,9 +151,6 @@ class _CreateCustomerOfferState extends State<CreateCustomerOffer>
         ? _OfferSubmitMode.agreePosted
         : _OfferSubmitMode.customBid;
     final agreed = JobPostsService.agreedOfferFromJobPost(_jobPostBudgetMap);
-    _coverLetterController.addListener(() {
-      if (mounted) setState(() {});
-    });
     if (agreed != null) {
       _priceBasis = agreed.basis;
     }
@@ -258,13 +254,6 @@ class _CreateCustomerOfferState extends State<CreateCustomerOffer>
     }
 
     final cover = _coverLetterController.text.trim();
-    if (cover.isNotEmpty && cover.length < _coverLetterMinChars) {
-      _showMessage(
-        context.l10n.offerMessageMinChars(_coverLetterMinChars),
-        type: _MessageType.warning,
-      );
-      return;
-    }
 
     setState(() => _isSubmitting = true);
 
@@ -643,7 +632,7 @@ class _CreateCustomerOfferState extends State<CreateCustomerOffer>
                 const SizedBox(height: 20.0),
                 GuideAnchor.wrap(
                   _anchor(_guideMessageKey, l10n.guideApplyMessageTitle,
-                      l10n.guideApplyMessageDesc(_coverLetterMinChars)),
+                      l10n.guideApplyMessageOptionalDesc),
                   TextFormField(
                     controller: _coverLetterController,
                     keyboardType: TextInputType.multiline,
@@ -655,29 +644,8 @@ class _CreateCustomerOfferState extends State<CreateCustomerOffer>
                       labelStyle: kTextStyle.copyWith(color: kNeutralColor),
                       hintText: l10n.offerMessageHint,
                       hintStyle: kTextStyle.copyWith(color: kSubTitleColor),
-                      helperText:
-                          l10n.offerMessageMinHint(_coverLetterMinChars),
-                      helperMaxLines: 2,
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                       border: const OutlineInputBorder(),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    l10n.offerMessageCharCount(
-                      _coverLetterController.text.trim().length,
-                      _coverLetterMinChars,
-                    ),
-                    style: kTextStyle.copyWith(
-                      color: _coverLetterController.text.trim().isEmpty ||
-                              _coverLetterController.text.trim().length >=
-                                  _coverLetterMinChars
-                          ? kLightNeutralColor
-                          : const Color(0xFFF59E0B),
-                      fontSize: 12,
                     ),
                   ),
                 ),

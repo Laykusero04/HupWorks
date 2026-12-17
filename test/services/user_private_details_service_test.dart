@@ -287,7 +287,9 @@ void main() {
           RegExp(r'''(?:columns|Columns)\s*=\s*(?:'([^']*)'|"([^"]*)")''');
       for (final f in files) {
         if (f.path.endsWith('user_private_details_service.dart') ||
-            f.path.endsWith('user_private_details.dart')) {
+            f.path.endsWith('user_private_details.dart') ||
+            // T-0206: a different owner-only table that also has `legal_name`.
+            f.path.endsWith('seller_invoice_details.dart')) {
           continue;
         }
         final src = f.readAsStringSync();

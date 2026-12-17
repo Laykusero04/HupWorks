@@ -1,18 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freelancer/l10n/app_localizations.dart';
 import 'package:freelancer/router/app_router.dart';
 import 'package:freelancer/router/route_names.dart';
 import 'package:freelancer/services/auth_service.dart';
-import 'package:freelancer/services/personal_details_gate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/qa_supabase.dart';
 
-/// T-0172 QA: GoRouter redirects for the first-sign-in personal details step,
+/// T-0172 / T-0228 QA: GoRouter never sends anyone to a personal details step,
 /// through the real [createRouter] with a Router attached. The initial location
 /// is set before the first pump so the splash screen never builds (its own
 /// timers would race with the test). Fake signed-in user only.
@@ -76,9 +76,9 @@ void main() {
     role = 'client';
     onboardingDone = true;
     detailsRow = null;
+    FlutterSecureStorage.setMockInitialValues({});
     await (await SharedPreferences.getInstance()).clear();
     AuthService.clearRoleCache();
-    PersonalDetailsGate.reset();
   });
 
   Future<void> settle(WidgetTester t) async {
@@ -114,60 +114,45 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   }
 
-  guardedTest('client, first sign-in: shell redirects to personal details',
+  guardedTest('existing client without details goes straight to the app',
       (t) async {
     final router = await mount(t, AppRoutes.clientHome);
-    expect(router.routeInformationProvider.value.uri.path,
-        AppRoutes.personalDetails);
-    await unmount(t);
-  });
-
-  guardedTest('no loop: staying on personal details keeps it there',
-      (t) async {
-    final router = await mount(t, AppRoutes.personalDetails);
-    for (var i = 0; i < 3; i++) {
-      expect(await go(t, router, AppRoutes.personalDetails),
-          AppRoutes.personalDetails,
-          reason: 'round $i');
-    }
-    await unmount(t);
-  });
-
-  guardedTest('after skip: shell opens, personal details bounces home',
-      (t) async {
-    final router = await mount(t, AppRoutes.personalDetails);
-    expect(PersonalDetailsGate.needsPrompt, isTrue);
-    await PersonalDetailsGate.markSkipped();
-
+    expect(router.routeInformationProvider.value.uri.path, AppRoutes.clientHome);
     expect(await go(t, router, AppRoutes.clientHome), AppRoutes.clientHome);
-    expect(await go(t, router, AppRoutes.personalDetails), AppRoutes.clientHome,
-        reason: 'a skipped user is not forced back into the step');
     await unmount(t);
   });
 
-  guardedTest('trust route stays reachable after skip', (t) async {
+  guardedTest('the old first-sign-in route no longer exists as a gate',
+      (t) async {
     final router = await mount(t, AppRoutes.clientHome);
-    await PersonalDetailsGate.markSkipped();
+    expect(AppRoutes.personalDetailsEdit, '/profile/personal-details');
+    // Nobody is pushed to a details route by the redirect.
+    expect(await go(t, router, AppRoutes.clientHome), AppRoutes.clientHome);
+    await unmount(t);
+  });
+
+  guardedTest('profile route to the details screen stays reachable',
+      (t) async {
+    final router = await mount(t, AppRoutes.clientHome);
     expect(await go(t, router, AppRoutes.personalDetailsEdit),
         AppRoutes.personalDetailsEdit);
     await unmount(t);
   });
 
-  guardedTest('freelancer: wizard first, personal details only after it',
+  guardedTest('freelancer: wizard first, then straight to the app',
       (t) async {
     role = 'seller';
     onboardingDone = false;
     final router = await mount(t, '/seller');
     expect(router.routeInformationProvider.value.uri.path,
-        AppRoutes.sellerSetupProfile,
-        reason: 'wizard has priority over the personal details step');
+        AppRoutes.sellerSetupProfile);
 
     AuthService.markSellerOnboardingCompleted();
-    expect(await go(t, router, '/seller'), AppRoutes.personalDetails);
+    expect(await go(t, router, '/seller'), '/seller');
     await unmount(t);
   });
 
-  guardedTest('saved consent for the current text: no prompt', (t) async {
+  guardedTest('details with consent saved: straight to the app', (t) async {
     detailsRow = {
       'user_id': qaSignedInUserId,
       'date_of_birth': '1990-05-07',

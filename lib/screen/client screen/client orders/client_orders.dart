@@ -147,14 +147,8 @@ class _ClientOrderListState extends State<ClientOrderList>
     }
   }
 
-  Duration _getTimeRemaining(Map<String, dynamic> order) {
-    final deadline = order['delivery_deadline'];
-    if (deadline == null) return Duration.zero;
-    final deadlineDate = DateTime.tryParse(deadline);
-    if (deadlineDate == null) return Duration.zero;
-    final remaining = deadlineDate.difference(DateTime.now());
-    return remaining.isNegative ? Duration.zero : remaining;
-  }
+  Duration _getTimeRemaining(Map<String, dynamic> order) =>
+      ContractText.deadlineRemaining(order) ?? Duration.zero;
 
   String _formatDate(String? dateStr) {
     return AppDateFormat.tryDMmmY(

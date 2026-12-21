@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/screen/attendance/attendance_punch_log_section.dart';
 
 import 'constant.dart';
@@ -34,7 +35,7 @@ class ClientAttendanceTodayCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Today',
+            context.l10n.calendarToday,
             style: kTextStyle.copyWith(
               color: kNeutralColor,
               fontWeight: FontWeight.w700,

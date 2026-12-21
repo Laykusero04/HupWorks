@@ -8,15 +8,20 @@ import 'package:freelancer/core/guide/guide_host.dart';
 import 'package:freelancer/core/guide/guide_info_button.dart';
 import 'package:freelancer/core/guide/guide_service.dart';
 import 'package:freelancer/core/guide/guide_step.dart';
+import 'package:freelancer/core/utils/app_logger.dart';
 import 'package:freelancer/core/utils/profile_avatar_picker.dart';
 import 'package:freelancer/core/utils/seller_skills_validation.dart';
 import 'package:freelancer/data/models/seller_skill_model.dart';
 import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/l10n/l10n_labels.dart';
+import 'package:freelancer/screen/widgets/auth/auth_ui.dart';
 import 'package:freelancer/screen/widgets/button_global.dart';
+import 'package:freelancer/screen/widgets/private_details/dob_field.dart';
 import 'package:freelancer/screen/widgets/seller_skills_editor.dart';
 import 'package:freelancer/services/auth_service.dart';
+import 'package:freelancer/services/pending_signup_details.dart';
 import 'package:freelancer/services/profile_service.dart';
+import 'package:freelancer/services/user_private_details_service.dart';
 import 'package:freelancer/services/verification_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -25,8 +30,19 @@ import '../../widgets/constant.dart';
 import '../../widgets/profile_location_fields.dart';
 import '../seller popUp/seller_popup.dart';
 
+/// Whether the freelancer already has a date of birth (T-0228).
+enum _DobStatus { checking, stored, missing, failed }
+
 class SetupSellerProfile extends StatefulWidget {
-  const SetupSellerProfile({Key? key}) : super(key: key);
+  const SetupSellerProfile({Key? key, this.pickDate, this.pickIdSelfie})
+      : super(key: key);
+
+  /// Test hook: replaces the system date picker.
+  final Future<DateTime?> Function(BuildContext context, DateTime initial)?
+      pickDate;
+
+  /// Test hook: replaces the camera/gallery picker for the ID selfie.
+  final Future<File?> Function(BuildContext context)? pickIdSelfie;
 
   @override
   State<SetupSellerProfile> createState() => _SetupSellerProfileState();
@@ -78,6 +94,7 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
   @override
   void initState() {
     super.initState();
+    _checkStoredDob();
     WidgetsBinding.instance.addPostFrameCallback((_) => _awaitRouteSettled());
   }
 
@@ -229,6 +246,7 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
   double? _latitude;
   double? _longitude;
   DateTime? _dateOfBirth;
+  _DobStatus _dobStatus = _DobStatus.checking;
 
   String _selectedGender = L10nLabels.genderMale;
   List<String> _languages = [];
@@ -263,20 +281,74 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
   }
 
   Future<void> _pickIdSelfie() async {
-    final file = await ProfileAvatarPicker.pickImage(context);
+    final file =
+        await (widget.pickIdSelfie ?? ProfileAvatarPicker.pickImage)(context);
     if (file == null || !mounted) return;
     setState(() => _idSelfie = file);
+  }
+
+  /// The date of birth is asked once, at sign-up. Here it is only asked when
+  /// none is stored. A date still waiting to be saved from sign-up is flushed
+  /// (or counts as given), and an old freelancer date counts too. A failed
+  /// lookup never skips the age check: the step cannot continue until the
+  /// lookup works.
+  Future<void> _checkStoredDob() async {
+    if (mounted) setState(() => _dobStatus = _DobStatus.checking);
+    final status = await _lookUpDob(countHeld: true);
+    if (mounted) setState(() => _dobStatus = status);
+  }
+
+  /// [countHeld]: a sign-up date that is still waiting to be saved counts as
+  /// stored. Without it such a date counts as a failed save.
+  Future<_DobStatus> _lookUpDob({required bool countHeld}) async {
+    try {
+      final email = AuthService.currentUser?.email;
+      await PendingSignupDetails.flushFor(email);
+      final row = await UserPrivateDetailsService.getMine();
+      if (row?.dateOfBirth != null) return _DobStatus.stored;
+      if (await PendingSignupDetails.hasPendingFor(email)) {
+        return countHeld ? _DobStatus.stored : _DobStatus.failed;
+      }
+      return await ProfileService.getOwnOldSellerDateOfBirth() != null
+          ? _DobStatus.stored
+          : _DobStatus.missing;
+    } catch (e, st) {
+      AppLogger.error('SetupProfile.lookUpDob', e.runtimeType, st);
+      return _DobStatus.failed;
+    }
+  }
+
+  /// Last check before setup is completed: the date counted as stored on step
+  /// 1 may only have been waiting, and its save can have failed or expired.
+  /// Setup never finishes without a saved date of birth.
+  Future<bool> _confirmDobSaved() async {
+    if (_dobStatus == _DobStatus.missing && _dateOfBirth != null) {
+      return true; // asked here, saved by _handleFinish
+    }
+    final status = await _lookUpDob(countHeld: false);
+    if (!mounted) return false;
+    if (status == _DobStatus.stored) return true;
+    if (status == _DobStatus.missing) {
+      setState(() => _dobStatus = _DobStatus.missing);
+      pageController.jumpToPage(0);
+      _snack(context.l10n.pleaseSetDateOfBirth);
+    } else {
+      _snack(context.l10n.pdSaveError);
+    }
+    return false;
   }
 
   Future<void> _pickDateOfBirth() async {
     final now = DateTime.now();
     final initial = _dateOfBirth ?? DateTime(now.year - 25);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime(1920),
-      lastDate: now,
-    );
+    final picked = widget.pickDate != null
+        ? await widget.pickDate!(context, initial)
+        : await showDatePicker(
+            context: context,
+            initialDate: initial,
+            firstDate: DateTime(1920),
+            lastDate: now,
+          );
     if (picked != null && mounted) {
       setState(() => _dateOfBirth = picked);
     }
@@ -361,14 +433,13 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
       _snack(l10n.pleaseEnterJobTitle);
       return false;
     }
+    if (_dobStatus != _DobStatus.missing) return true; // stored: not asked
     if (_dateOfBirth == null) {
       _snack(l10n.pleaseSetDateOfBirth);
       return false;
     }
-    final age =
-        ProfileService.ageFromDateOfBirth(_dateOfBirth!.toIso8601String());
-    if (age == null || age < 18) {
-      _snack(l10n.mustBeAtLeast18);
+    if (!UserPrivateDetailsService.isOldEnough(_dateOfBirth!)) {
+      _snack(l10n.pdDobErrorUnder16); // shared 16+ rule (age_check.dart)
       return false;
     }
     return true;
@@ -405,6 +476,8 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
     setState(() => _isSaving = true);
     final l10n = context.l10n;
     try {
+      if (!await _confirmDobSaved()) return;
+
       if (_pickedImage != null && _uploadedImageUrl == null) {
         _uploadedImageUrl =
             await ProfileService.uploadProfileImage(_pickedImage!);
@@ -423,11 +496,17 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
         if (_longitude != null) 'longitude': _longitude,
       });
 
+      // Asked here only because none was stored. Saved to the new table with
+      // no consent (the user gave none on this screen); never over an existing
+      // date. The old seller_private_details date is no longer written.
+      if (_dobStatus == _DobStatus.missing && _dateOfBirth != null) {
+        await UserPrivateDetailsService.saveDateOfBirthIfMissing(_dateOfBirth!);
+      }
+
       await ProfileService.updateSellerProfile(
         jobTitle: _jobTitleController.text.trim(),
         about: _aboutController.text.trim(),
         skills: _skills,
-        dateOfBirth: _dateOfBirth,
         address: _publicAddress(),
         languages: _languages,
         streetAddress: _streetController.text.trim(),
@@ -450,7 +529,17 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
     }
   }
 
-  void _onContinue() {
+  Future<void> _onContinue() async {
+    if (currentIndexPage == 0 &&
+        (_dobStatus == _DobStatus.failed ||
+            _dobStatus == _DobStatus.checking)) {
+      await _checkStoredDob();
+      if (!mounted) return;
+      if (_dobStatus != _DobStatus.stored && _dobStatus != _DobStatus.missing) {
+        _snack(context.l10n.pdLoadError);
+        return;
+      }
+    }
     if (currentIndexPage == 0 && !_validateStep0()) return;
     if (currentIndexPage == 1 && !_validateStep1()) return;
     if (currentIndexPage == 2 && !_validateStep2()) return;
@@ -597,7 +686,8 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
                 ? l10n.continueLabel
                 : l10n.saveProfile,
         buttonDecoration: kButtonDecoration.copyWith(
-          color: _isSaving ? kLightNeutralColor : kPrimaryFill,
+          color:
+              _isSaving ? kLightNeutralColor : authAccentFill(kSellerPrimary),
           borderRadius: BorderRadius.circular(30.0),
         ),
         onPressed: _isSaving ? null : _onContinue,
@@ -629,8 +719,8 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
                     currentStep: currentIndexPage + 1,
                     size: 8,
                     padding: 0,
-                    selectedColor: kPrimaryColor,
-                    unselectedColor: kPrimaryColor.withValues(alpha: 0.2),
+                    selectedColor: kSellerPrimary,
+                    unselectedColor: kSellerPrimary.withValues(alpha: 0.2),
                     roundedEdges: const Radius.circular(10),
                   ),
                 ),
@@ -642,6 +732,63 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
         ),
       ),
     );
+  }
+
+  /// The date of birth field, only when none is stored (T-0228).
+  List<Widget> _dobSection(AppLocalizations l10n) {
+    switch (_dobStatus) {
+      case _DobStatus.stored:
+        return const [];
+      case _DobStatus.checking:
+        return const [
+          SizedBox(height: 20.0),
+          LinearProgressIndicator(minHeight: 2),
+        ];
+      case _DobStatus.failed:
+        return [
+          const SizedBox(height: 20.0),
+          Text(l10n.pdLoadError,
+              style: kTextStyle.copyWith(color: kPdErrorColor, fontSize: 13)),
+          TextButton(
+            onPressed: _checkStoredDob,
+            child: Text(l10n.pdTryAgain),
+          ),
+          const SizedBox(height: 20.0),
+        ];
+      case _DobStatus.missing:
+        return [
+          const SizedBox(height: 20.0),
+          Text(
+            l10n.ageDateOfBirth,
+            style: kTextStyle.copyWith(
+                color: kNeutralColor, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.ageShownBirthPrivate,
+            style: kTextStyle.copyWith(color: kLightNeutralColor, fontSize: 12),
+          ),
+          const SizedBox(height: 8),
+          InkWell(
+            onTap: _pickDateOfBirth,
+            borderRadius: BorderRadius.circular(8),
+            child: InputDecorator(
+              decoration: kInputDecoration.copyWith(
+                border: const OutlineInputBorder(),
+                labelText: l10n.dateOfBirth,
+              ),
+              child: Text(
+                _dobLabel(l10n),
+                style: kTextStyle.copyWith(
+                  color: _dateOfBirth == null ? kSubTitleColor : kNeutralColor,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20.0),
+          const SizedBox(height: 20.0),
+        ];
+    }
   }
 
   Widget _buildStepRequired(AppLocalizations l10n) {
@@ -665,37 +812,7 @@ class _SetupSellerProfileState extends State<SetupSellerProfile>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _field(_jobTitleController, l10n.jobTitle, l10n.jobTitle),
-              const SizedBox(height: 20.0),
-              Text(
-                l10n.ageDateOfBirth,
-                style: kTextStyle.copyWith(
-                    color: kNeutralColor, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                l10n.ageShownBirthPrivate,
-                style: kTextStyle.copyWith(
-                    color: kLightNeutralColor, fontSize: 12),
-              ),
-              const SizedBox(height: 8),
-              InkWell(
-                onTap: _pickDateOfBirth,
-                borderRadius: BorderRadius.circular(8),
-                child: InputDecorator(
-                  decoration: kInputDecoration.copyWith(
-                    border: const OutlineInputBorder(),
-                    labelText: l10n.dateOfBirth,
-                  ),
-                  child: Text(
-                    _dobLabel(l10n),
-                    style: kTextStyle.copyWith(
-                      color:
-                          _dateOfBirth == null ? kSubTitleColor : kNeutralColor,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20.0),
+              ..._dobSection(l10n),
               _field(_phoneController, l10n.phone, l10n.phone,
                   type: TextInputType.phone),
             ],

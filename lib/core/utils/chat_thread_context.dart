@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/utils/app_date_format.dart';
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/core/utils/order_chat_navigation.dart';
 import 'package:freelancer/core/utils/order_contract_display.dart';
 import 'package:freelancer/data/models/chat_order_context.dart';
@@ -39,7 +40,7 @@ Future<List<ChatThreadContextItem>> loadThreadContext({
         statusLabel: isClientViewer
             ? L10nLabels.clientOrderStatusForUi(l10n, status)
             : L10nLabels.orderFilterTabLabel(l10n, status),
-        deadlineLabel: _formatDeadline(order['delivery_deadline'] as String?),
+        deadlineLabel: _formatDeadline(ContractText.deliveryDeadlineRaw(order)),
         jobPostId: OrderContractDisplay.jobPostIdFromOrder(order),
         preferredContactLabel: preferred.label,
         isWithinPreferredWindow: preferred.inWindow,
@@ -64,6 +65,20 @@ Future<List<ChatThreadContextItem>> loadThreadContext({
   }
 
   return items;
+}
+
+/// Status text for [item] in the current locale. Derived from
+/// [ChatThreadContextItem.statusKey] at build time so a locale switch while
+/// the chat is open does not leave a stale (e.g. English) label.
+String localizedThreadStatusLabel(
+  AppLocalizations l10n,
+  ChatThreadContextItem item, {
+  required bool isClientViewer,
+}) {
+  if (!item.isOrder) return _offerStatusLabel(l10n, item.statusKey);
+  return isClientViewer
+      ? L10nLabels.clientOrderStatusForUi(l10n, item.statusKey)
+      : L10nLabels.orderFilterTabLabel(l10n, item.statusKey);
 }
 
 String _offerStatusLabel(AppLocalizations l10n, String status) {
@@ -93,6 +108,7 @@ Future<void> openThreadContextItem(
         orderId: item.id,
         title: item.title,
         statusLabel: item.statusLabel,
+        statusKey: item.statusKey,
         deadlineLabel: item.deadlineLabel,
         preferredContactLabel: item.preferredContactLabel,
         isWithinPreferredWindow: item.isWithinPreferredWindow,

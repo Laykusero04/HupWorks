@@ -152,9 +152,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get favorite => 'Opslaan';
 
   @override
-  String get transaction => 'Transactie';
-
-  @override
   String get saving => 'Opslaan...';
 
   @override
@@ -424,7 +421,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aboutHupWorksBody =>
-      'HupWorks is een marktplaats die werkgevers verbindt met freelancers en lokale werknemers voor jobs en diensten. We helpen mensen werk te plaatsen, freelancers in te huren, aanwezigheid op locatie te volgen en orders van begin tot eind te beheren.\n\nOns doel is huren en gehuurd worden eenvoudiger, duidelijker en betrouwbaarder te makenâ€”of je nu geschoolde hulp nodig hebt of je freelancebedrijf wilt laten groeien.';
+      'HupWorks is een marktplaats die werkgevers verbindt met freelancers en lokale werknemers voor jobs en diensten. We helpen mensen werk te plaatsen, freelancers in te huren, aanwezigheid op locatie te volgen en orders van begin tot eind te beheren.\n\nOns doel is huren en gehuurd worden eenvoudiger, duidelijker en betrouwbaarder te maken—of je nu geschoolde hulp nodig hebt of je freelancebedrijf wilt laten groeien.';
 
   @override
   String get aboutOwnershipTitle => 'Word aandeelhouder van het platform';
@@ -521,11 +518,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Rond je dienst af en laat een review achter.';
 
   @override
-  String get appOnboardPage6Title => 'Krijg betaald';
+  String get appOnboardPage6Title => 'Uren & betaling';
 
   @override
   String get appOnboardPage6Body =>
-      'Vul je uren in en stuur je factuur naar de werkgever. Zodra de werkgever deze goedkeurt a.d.h.v. je in- en uitkloktijd, krijg je betaald a.d.h.v. je voorkeuren!';
+      'Je uren komen uit je in- en uitkloktijden. Zodra de werkgever ze goedkeurt, regel je de betaling rechtstreeks met de werkgever. De betaling gebeurt buiten de app.';
 
   @override
   String get appOnboardPage7Title => 'Huppakee, administratie bijwerken';
@@ -546,14 +543,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appOnboardPage9Body =>
-      'Lever sterk werk, huur eerlijk in en doe mee aan goede doelen — jouw bijdrage helpt je ranking en groeit op onze roadmap toe naar ownership in het platformverhaal. Nog geen live aandelen — een visie die we samen opbouwen.';
+      'Lever sterk werk, huur eerlijk in en doe mee aan goede doelen — jouw bijdrage helpt je ranking en groeit op onze roadmap toe naar eigenaarschap in het platformverhaal. Nog geen live aandelen — een visie die we samen opbouwen.';
 
   @override
   String get platformRulesTitle => 'Spelregels van het platform';
 
   @override
   String get platformRulesSubtitle =>
-      'Van aanmelden tot ownership in 9 stappen';
+      'Van aanmelden tot eigenaarschap in 9 stappen';
 
   @override
   String platformRulesStepLabel(int step) {
@@ -618,12 +615,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get authOrContinueWith => 'Of ga verder met';
 
   @override
-  String get authAgreeToThe => 'Ik ga akkoord met de ';
-
-  @override
-  String get authTermsOfService => 'Servicevoorwaarden';
-
-  @override
   String get authFirstName => 'Voornaam';
 
   @override
@@ -661,9 +652,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get authPasswordMinLength => 'Wachtwoord moet minstens 6 tekens zijn';
-
-  @override
-  String get authMustAgreeTerms => 'Ga akkoord met de Servicevoorwaarden';
 
   @override
   String get authForgotPasswordTitle => 'Wachtwoord vergeten?';
@@ -960,9 +948,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get activeContracts => 'Actieve overeenkomsten';
 
   @override
-  String get wallet => 'Portemonnee';
-
-  @override
   String get needsAttention => 'Aandacht nodig';
 
   @override
@@ -1048,6 +1033,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ook een betalings- of contractgeschil melden';
 
   @override
+  String get blockReportFailed =>
+      'De gebruiker is geblokkeerd, maar je melding is niet verzonden. Probeer het opnieuw.';
+
+  @override
   String get blockSuccess => 'Gebruiker geblokkeerd';
 
   @override
@@ -1056,7 +1045,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get contactBlocked =>
-      'Berichten zijn niet beschikbaar terwijl jullie geblokkeerd zijn. Rond eerst een open klus af of deblokkeer om verder te gaan.';
+      'Berichten zijn niet beschikbaar zolang een blokkade actief is. Rond eerst een open klus af.';
 
   @override
   String get contactBlockedShort => 'Contact geblokkeerd';
@@ -1141,7 +1130,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get favourites => 'Opgeslagen';
 
   @override
-  String get reviews => 'Reviews';
+  String get reviews => 'Beoordelingen';
 
   @override
   String get noFavouritesYet => 'Nog geen opgeslagen jobs';
@@ -1178,19 +1167,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get deposit => 'Storten';
 
   @override
-  String get withdraw => 'Opnemen';
-
-  @override
-  String get addPaymentMethod => 'Betaalmethode toevoegen';
-
-  @override
   String get amount => 'Bedrag';
 
   @override
   String get history => 'Geschiedenis';
-
-  @override
-  String get noTransactionsYet => 'Nog geen transacties';
 
   @override
   String get supportChat => 'Supportchat';
@@ -1350,7 +1330,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String reviewCount(int count) {
-    return '$count beoordelingen';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beoordelingen',
+      one: '1 beoordeling',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1359,7 +1345,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get periodLive => 'Live';
+  String get periodLive => 'Actueel';
 
   @override
   String get periodThisMonth => 'Deze maand';
@@ -1369,11 +1355,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get attentionContractDeliveredOne =>
-      '1 overeenkomst geleverd â€” wacht op goedkeuring werkgever';
+      '1 overeenkomst geleverd — wacht op goedkeuring werkgever';
 
   @override
   String attentionContractDeliveredMany(int count) {
-    return '$count overeenkomsten geleverd â€” wacht op goedkeuring werkgever';
+    return '$count overeenkomsten geleverd — wacht op goedkeuring werkgever';
   }
 
   @override
@@ -1430,7 +1416,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get attendanceQrOnceDailyHint =>
-      'Deze job gebruikt Ã©Ã©n check-in scan per dag (geen uitklok-scan).';
+      'Deze job gebruikt één check-in scan per dag (geen uitklok-scan).';
 
   @override
   String get checkInForToday => 'Vandaag inchecken';
@@ -1531,7 +1517,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String attendancePunchTodaySummary(String punch, String duration) {
-    return '$punch â€¢ $duration vandaag';
+    return '$punch • $duration vandaag';
   }
 
   @override
@@ -1566,7 +1552,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get noSectionDetails => 'Geen sectiedetails opgegeven.';
 
   @override
-  String get pleaseWaitEllipsis => 'Even geduldâ€¦';
+  String get pleaseWaitEllipsis => 'Even geduld…';
 
   @override
   String get onboardingAcknowledgedLabel =>
@@ -1577,14 +1563,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onboardingEditorLead =>
-      'Deel locatiegegevens, toegang en contacten zodat je hire weet wat te doen op dag Ã©Ã©n.';
+      'Deel locatiegegevens, toegang en contacten zodat je hire weet wat te doen op dag één.';
 
   @override
   String get onboardingResendNotice =>
       'Al verzonden. Opnieuw opslaan en publiceren stuurt een melding naar de freelancer.';
 
   @override
-  String get addDetailsHint => 'Details toevoegenâ€¦';
+  String get addDetailsHint => 'Details toevoegen…';
 
   @override
   String get draftSaved => 'Concept opgeslagen';
@@ -1607,7 +1593,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get chatSendFailed => 'Bericht kon niet worden verzonden';
 
   @override
-  String get failedTapToRetry => 'Mislukt â€” tik om opnieuw te proberen';
+  String get failedTapToRetry => 'Mislukt — tik om opnieuw te proberen';
 
   @override
   String get chatAttachment => 'Bijlage';
@@ -1648,18 +1634,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get depositHistory => 'Stortingsgeschiedenis';
-
-  @override
-  String get paymentMethods => 'Betaalmethoden';
-
-  @override
-  String get withdrawals => 'Opnames';
-
-  @override
-  String get withdrawMoney => 'Geld opnemen';
-
-  @override
-  String get withdrawHistory => 'Opnamegeschiedenis';
 
   @override
   String balanceWithAmount(String amount) {
@@ -1711,7 +1685,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String ageHiddenOnProfile(int age) {
-    return 'Leeftijd $age (geboortedatum verborgen op profiel)';
+    return 'Leeftijd $age';
   }
 
   @override
@@ -1722,7 +1696,24 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get agePrivacyHint =>
-      'Je leeftijd wordt op je profiel getoond. Je geboortedatum wordt nooit weergegeven.';
+      'Je geboortedatum wordt nooit weergegeven. Je leeftijd staat alleen op je openbare profiel als je de schakelaar hieronder aanzet.';
+
+  @override
+  String get showAgeOnProfile => 'Toon mijn leeftijd op mijn profiel';
+
+  @override
+  String get showAgeOnProfileHint =>
+      'Standaard uit. Als dit aan staat, zien werkgevers alleen je leeftijd in hele jaren, nooit je geboortedatum. Die wordt berekend uit je privé geboortedatum hieronder.';
+
+  @override
+  String get updateRequiredTitle => 'Update vereist';
+
+  @override
+  String get updateRequiredBody =>
+      'Deze versie van HupWorks wordt niet meer ondersteund. Werk de app bij om verder te gaan.';
+
+  @override
+  String get updateRequiredButton => 'App bijwerken';
 
   @override
   String get dateOfBirth => 'Geboortedatum';
@@ -2003,28 +1994,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get noDepositHistory => 'Geen stortingsgeschiedenis';
 
   @override
-  String get withdrawalRequestSubmitted => 'Opnameverzoek ingediend!';
-
-  @override
-  String get withdrawMethod => 'Opnamemethode';
-
-  @override
   String get enterAmount => 'Voer bedrag in';
 
   @override
   String get creditOrDebitCard => 'Credit- of debetkaart';
-
-  @override
-  String get txnTypeDeposit => 'Storting';
-
-  @override
-  String get txnTypeWithdrawal => 'Opname';
-
-  @override
-  String get txnTypeEarning => 'Verdienste';
-
-  @override
-  String get txnTypePayment => 'Betaling';
 
   @override
   String get processingOrder => 'We verwerken\nje bestelling';
@@ -2077,19 +2050,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gotIt => 'Begrepen!';
 
   @override
-  String get withdrawAmount => 'Opnamebedrag';
-
-  @override
-  String get reviewWithdrawalDetails => 'Controleer je opnamegegevens';
-
-  @override
   String get transferTo => 'Overmaken naar';
 
   @override
   String get account => 'Account';
-
-  @override
-  String get withdrawalCompleted => 'Opname voltooid';
 
   @override
   String get orderCompleted => 'Order voltooid';
@@ -2953,18 +2917,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get noWithdrawalHistory => 'Geen opnamegeschiedenis';
-
-  @override
-  String get paymentPayPal => 'PayPal';
-
-  @override
-  String get paymentCreditCard => 'Creditcard';
-
-  @override
-  String get paymentBkash => 'Bkash';
-
-  @override
   String get bidOfferLabel => 'Prijs van aanmelding';
 
   @override
@@ -3183,9 +3135,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pleaseSetDateOfBirth => 'Stel je geboortedatum in';
-
-  @override
-  String get mustBeAtLeast18 => 'Je moet minstens 18 jaar oud zijn';
 
   @override
   String get pleaseUploadClearProfilePhoto =>
@@ -3500,7 +3449,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get employerVerifyUpgradeHint =>
-      'Vul je profiel in om jobs te plaatsen. Optioneel verifiëren met persoonlijke ID of bedrijfsdocumenten voor een geverifieerde badge.';
+      'Werkgeversverificatie is verplicht om jobs te plaatsen. Verifieer met persoonlijke ID of bedrijfsdocumenten; zodra een beheerder goedkeurt, kun je jobs plaatsen en krijg je een geverifieerde badge.';
 
   @override
   String get chooseVerificationPath => 'Kies verificatiemethode';
@@ -3821,7 +3770,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Deze persoon ontvangt alleen berichten van mensen met wie die al werkt.';
 
   @override
-  String get platformShareTitle => 'Jouw aandeel';
+  String get platformShareTitle => 'Jouw aandelen';
 
   @override
   String get platformShareMenuSubtitle => 'Zie het werk dat via jou loopt';
@@ -4766,7 +4715,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideSetupReqDesc =>
-      'Vul je jobtitel en geboortedatum in. Je leeftijd is zichtbaar; je geboortedatum blijft privé.';
+      'Vul je functietitel en telefoonnummer in. Hebben we je geboortedatum nog nodig, vul die dan ook hier in; hij blijft privé.';
 
   @override
   String get guideSetupContinueTitle => 'Doorgaan';
@@ -4888,7 +4837,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideEmpVerifScoreDesc =>
-      'Verificatie is optioneel. Zodra een beheerder je Selfie met ID accepteert, krijg je punten en een Geverifieerd-badge.';
+      'Verificatie is verplicht om jobs te plaatsen. Zodra een beheerder je ID-selfie of bedrijfsdocumenten accepteert, kun je plaatsen en krijg je een Geverifieerd-badge.';
 
   @override
   String get guideEmpVerifHistoryTitle => 'Aannamegeschiedenis';
@@ -5396,7 +5345,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideDeliverMessageDesc =>
-      'Vertel de opdrachtgever wat je hebt gedaan. Dit is verplicht.';
+      'Vertel de opdrachtgever wat je hebt gedaan. Optioneel: laat je dit leeg, dan sturen we “Werk afgerond.”';
 
   @override
   String get guideDeliverSendTitle => 'Versturen';
@@ -5555,5 +5504,1615 @@ class AppLocalizationsNl extends AppLocalizations {
       one: '1 revisie',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get authErrorServer =>
+      'Er is aan onze kant iets misgegaan bij het aanmaken van je account. Probeer het over een paar minuten opnieuw.';
+
+  @override
+  String get authErrorRateLimit =>
+      'Er zijn te veel e-mails aangevraagd. Wacht een paar minuten en probeer het opnieuw.';
+
+  @override
+  String get authErrorEmailSend =>
+      'We konden de bevestigingsmail niet versturen. Controleer het adres en probeer het later opnieuw.';
+
+  @override
+  String get authErrorAlreadyRegistered =>
+      'Er bestaat al een account met dit e-mailadres. Probeer in te loggen.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Dit wachtwoord is te zwak. Kies een langer, minder gebruikelijk wachtwoord.';
+
+  @override
+  String get authErrorInvalidEmail => 'Voer een geldig e-mailadres in.';
+
+  @override
+  String get authErrorNetwork =>
+      'Geen internetverbinding. Controleer je netwerk en probeer het opnieuw.';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'Onjuist e-mailadres of wachtwoord.';
+
+  @override
+  String get authErrorEmailNotConfirmed =>
+      'Bevestig eerst je e-mailadres. Kijk in je inbox voor de link.';
+
+  @override
+  String get authErrorGeneric => 'Er is iets misgegaan. Probeer het opnieuw.';
+
+  @override
+  String get authErrorSamePassword =>
+      'Het nieuwe wachtwoord moet anders zijn dan je huidige wachtwoord.';
+
+  @override
+  String get authErrorLinkExpired =>
+      'Deze link of code is verlopen. Vraag een nieuwe aan.';
+
+  @override
+  String get authErrorSignupDisabled =>
+      'Registreren is momenteel niet mogelijk. Probeer het later opnieuw.';
+
+  @override
+  String get authErrorUserBanned =>
+      'Dit account is geblokkeerd. Neem contact op met support als je denkt dat dit een vergissing is.';
+
+  @override
+  String get authPasswordStrengthWeak => 'Sterkte: zwak';
+
+  @override
+  String get authPasswordStrengthMedium => 'Sterkte: gemiddeld';
+
+  @override
+  String get authPasswordStrengthStrong => 'Sterkte: sterk';
+
+  @override
+  String get authPasswordStrengthHint =>
+      'Tip: gebruik 8+ tekens met een cijfer en een symbool.';
+
+  @override
+  String recentJobPostedOn(String date) {
+    return 'Geplaatst op $date';
+  }
+
+  @override
+  String get notificationDeleteAction => 'Verwijderen';
+
+  @override
+  String get notificationDeleteConfirmTitle => 'Deze melding verwijderen?';
+
+  @override
+  String get notificationDeleteConfirmBody =>
+      'Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get notificationDeleted => 'Melding verwijderd';
+
+  @override
+  String get deleteAllNotifications => 'Alles verwijderen';
+
+  @override
+  String get deleteAllNotificationsTitle => 'Alle meldingen verwijderen?';
+
+  @override
+  String get deleteAllNotificationsBody =>
+      'Weet je zeker dat je alle meldingen wilt verwijderen? Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get allNotificationsDeleted => 'Alle meldingen verwijderd';
+
+  @override
+  String get attendanceStatusCheckedInShift => 'Ingecheckt voor deze dienst';
+
+  @override
+  String get attendanceStatusNotCheckedIn => 'Nog niet ingecheckt';
+
+  @override
+  String get attendanceStatusClockedIn => 'Ingeklokt';
+
+  @override
+  String get attendanceStatusClockedOut => 'Uitgeklokt';
+
+  @override
+  String get attendanceStatusNotClockedIn => 'Niet ingeklokt';
+
+  @override
+  String drawerRatingReviews(String rating, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beoordelingen',
+      one: '1 beoordeling',
+    );
+    return '$rating · $_temp0';
+  }
+
+  @override
+  String get notificationNewMessage => 'Je hebt een nieuw bericht.';
+
+  @override
+  String notificationNewMessageAbout(String context) {
+    return 'Je hebt een nieuw bericht over \"$context\".';
+  }
+
+  @override
+  String get notificationSentAttachment => 'Bijlage verstuurd';
+
+  @override
+  String get budgetLongPerHour => 'per uur';
+
+  @override
+  String get budgetLongPerDay => 'per dag';
+
+  @override
+  String get budgetLongPerMonth => 'per maand';
+
+  @override
+  String get budgetLongFixedProject => '(vast project)';
+
+  @override
+  String get budgetLongFixedTotal => '(vast totaal)';
+
+  @override
+  String get skillsTierTop => 'Topvaardigheden (5★)';
+
+  @override
+  String get skillsTierFour => '4★-vaardigheden';
+
+  @override
+  String get skillsTierLow => '1–3★-vaardigheden';
+
+  @override
+  String get authTermsOpenFailed =>
+      'Kon de Servicevoorwaarden niet openen. Probeer het later opnieuw.';
+
+  @override
+  String get employerVerifyRequiredTitle =>
+      'Verifieer je werkgeversaccount om jobs te plaatsen';
+
+  @override
+  String get employerVerifyRequiredBody =>
+      'Werkgeversverificatie is verplicht. Je kunt jobs plaatsen zodra een beheerder je persoonlijke ID of bedrijfsdocumenten heeft goedgekeurd.';
+
+  @override
+  String get employerVerifyRejectedBody =>
+      'Je laatste verificatie is afgewezen. Dien opnieuw in om jobs te plaatsen. Werkgeversverificatie is verplicht.';
+
+  @override
+  String get employerVerifyPendingTitle => 'Verificatie wordt beoordeeld';
+
+  @override
+  String get employerVerifyPendingBody =>
+      'Je werkgeversverificatie wordt beoordeeld. Je kunt jobs plaatsen zodra een beheerder deze goedkeurt.';
+
+  @override
+  String get employerVerifyStartButton => 'Nu verifiëren';
+
+  @override
+  String get employerVerifyViewStatusButton => 'Verificatiestatus bekijken';
+
+  @override
+  String get employerVerifyRequiredPostError =>
+      'Plaatsen is geblokkeerd totdat je werkgeversverificatie is goedgekeurd.';
+
+  @override
+  String get employerVerifyCheckFailedTitle =>
+      'Je verificatie kon niet worden gecontroleerd';
+
+  @override
+  String get employerVerifyCheckFailedBody =>
+      'We konden je werkgeversverificatie niet controleren. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get pdTitle => 'Nog een paar gegevens';
+
+  @override
+  String get pdLead =>
+      'We vragen je geboortedatum om te checken of je 16 of ouder bent. Die blijft privé en wordt nooit aan andere gebruikers getoond.';
+
+  @override
+  String get pdDobLabel => 'Geboortedatum';
+
+  @override
+  String get pdDobDay => 'Dag';
+
+  @override
+  String get pdDobMonth => 'Maand';
+
+  @override
+  String get pdDobYear => 'Jaar';
+
+  @override
+  String get pdDobErrorEmpty => 'Vul je geboortedatum in.';
+
+  @override
+  String get pdDobErrorInvalid =>
+      'Deze datum bestaat niet. Controleer dag, maand en jaar.';
+
+  @override
+  String get pdDobErrorFuture =>
+      'Je geboortedatum kan niet in de toekomst liggen.';
+
+  @override
+  String get pdDobErrorUnder16 =>
+      'Je moet 16 jaar of ouder zijn om je aan te melden bij HupWorks.';
+
+  @override
+  String get pdConsentIntro => 'Ik ga akkoord met het ';
+
+  @override
+  String get pdConsentPrivacy => 'Privacybeleid';
+
+  @override
+  String get pdConsentAnd => ' en de ';
+
+  @override
+  String get pdConsentTerms => 'Algemene voorwaarden';
+
+  @override
+  String get pdConsentOutro =>
+      '. Ik begrijp dat HupWorks mijn geboortedatum, naam en adres privé opslaat en alleen gebruikt voor leeftijdscontrole, contracten en facturen.';
+
+  @override
+  String get pdConsentRequired => 'Vink het vakje aan om door te gaan.';
+
+  @override
+  String get pdSaveError =>
+      'Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get pdTryAgain => 'Opnieuw proberen';
+
+  @override
+  String get pdInvalidValue =>
+      'Een van de gegevens wordt niet geaccepteerd. Controleer ze en probeer het opnieuw.';
+
+  @override
+  String get pdLinkOpenFailed =>
+      'Kan de link niet openen. Probeer het later opnieuw.';
+
+  @override
+  String get pdSaved => 'Persoonlijke gegevens opgeslagen';
+
+  @override
+  String get pdSectionTitle => 'Persoonlijke gegevens (privé)';
+
+  @override
+  String get pdSectionCallout =>
+      'Alleen jij ziet deze gegevens. Ze staan nooit op je openbare profiel.';
+
+  @override
+  String get pdLegalName => 'Wettelijke naam';
+
+  @override
+  String get pdLegalNameHint => 'Zoals op je ID. Dit is niet je openbare naam.';
+
+  @override
+  String get pdStreet => 'Straat en huisnummer';
+
+  @override
+  String get pdPostal => 'Postcode';
+
+  @override
+  String get pdErrLegalName =>
+      'Vul je wettelijke naam in, of laat het veld leeg.';
+
+  @override
+  String get pdErrStreet =>
+      'Vul je straat en huisnummer in, of laat het veld leeg.';
+
+  @override
+  String get pdErrPostal => 'Gebruik de notatie 1234 AB.';
+
+  @override
+  String get pdNotAddedYet =>
+      'Nog niet ingevuld. Wettelijke naam en adres zijn optioneel. Je geboortedatum vragen we wel.';
+
+  @override
+  String get pdConsentRowTitle => 'Toestemming';
+
+  @override
+  String pdConsentRowValue(String version, String date) {
+    return 'Versie $version, akkoord op $date';
+  }
+
+  @override
+  String get pdTrustTitle => 'Persoonlijke gegevens';
+
+  @override
+  String get pdTrustMissing =>
+      'Rond je persoonlijke gegevens af. Ze blijven privé.';
+
+  @override
+  String get pdTrustDone => 'Toegevoegd. Alleen jij ziet ze.';
+
+  @override
+  String get pdTrustAdd => 'Persoonlijke gegevens toevoegen';
+
+  @override
+  String pdConsentVersionCaption(String version) {
+    return 'Versie toestemmingstekst: $version';
+  }
+
+  @override
+  String get pdSignupDobHelper =>
+      'Je moet 16 of ouder zijn. We houden dit privé.';
+
+  @override
+  String get pdLoadError =>
+      'Je gegevens konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get pdPublicSavedPrivateFailed =>
+      'Je profiel is opgeslagen, maar je privégegevens niet. Controleer ze en probeer het opnieuw.';
+
+  @override
+  String get invDetailsTitle => 'Factuurgegevens';
+
+  @override
+  String get invDetailsSettingsSubtitle =>
+      'Je naam, adres, belasting- en bankgegevens voor facturen';
+
+  @override
+  String get invDetailsMissingChip => 'Ontbreekt';
+
+  @override
+  String get invDetailsCompleteChip => 'Volledig';
+
+  @override
+  String get invPrivacyNote =>
+      'Je IBAN is privé. Het staat alleen op facturen die je verstuurt, voor die werkgever.';
+
+  @override
+  String get invAddressPrivacyNote =>
+      'Je adres komt op je facturen te staan. Gebruik eventueel een zakelijk adres.';
+
+  @override
+  String get invAccountantNote =>
+      'Controleer je belastinggegevens met je boekhouder. HupWorks is een hulpmiddel, geen belastingadvies.';
+
+  @override
+  String get invChangesNewOnly =>
+      'Wijzigingen gelden alleen voor nieuwe facturen.';
+
+  @override
+  String get invCountry => 'Land';
+
+  @override
+  String get invCountryNl => 'Nederland';
+
+  @override
+  String get invCountryOther => 'Ander land';
+
+  @override
+  String get invFieldCountryCode => 'Landcode (2 letters, bijvoorbeeld BE)';
+
+  @override
+  String get invFieldLegalName => 'Volledige naam of bedrijfsnaam';
+
+  @override
+  String get invFieldStreet => 'Straat en huisnummer';
+
+  @override
+  String get invFieldPostal => 'Postcode';
+
+  @override
+  String get invFieldCity => 'Plaats';
+
+  @override
+  String get invFieldKvk => 'KvK-nummer';
+
+  @override
+  String get invKvkHelper => '8 cijfers, staat op je KvK-uittreksel';
+
+  @override
+  String get invFieldVatId => 'Btw-id';
+
+  @override
+  String get invVatIdHelper =>
+      'Bijvoorbeeld NL123456789B01. Dit is niet je BSN.';
+
+  @override
+  String get invFieldIban => 'IBAN';
+
+  @override
+  String get invIbanHelper =>
+      'Werkgevers betalen rechtstreeks naar deze rekening.';
+
+  @override
+  String get invFieldBic => 'BIC (optioneel)';
+
+  @override
+  String get invVatSectionTitle => 'Btw';
+
+  @override
+  String get invRegimeStandard => 'Btw berekenen (21% of 9%)';
+
+  @override
+  String get invRegimeStandardHelper => 'Je kiest 21% of 9% per factuurregel.';
+
+  @override
+  String get invRegimeKor => 'Geen btw, KOR (kleineondernemersregeling)';
+
+  @override
+  String get invRegimeKorHelper =>
+      'Op de factuur komt te staan dat geen btw wordt berekend (KOR).';
+
+  @override
+  String get invPaymentTerm => 'Betaaltermijn';
+
+  @override
+  String get invFieldOtherTaxId => 'Btw-nummer of bedrijfsnummer (optioneel)';
+
+  @override
+  String get invFieldOtherTaxLabel =>
+      'Naam van de belasting (bijvoorbeeld btw of GST)';
+
+  @override
+  String get invFieldOtherTaxRate => 'Belastingtarief in %';
+
+  @override
+  String get invOtherTaxRateHelper =>
+      'Vul 0 in als je geen belasting berekent.';
+
+  @override
+  String get invOtherCountryInfo =>
+      'Facturen zijn voorlopig in euro. Voor bankgegevens kan alleen een IBAN worden gebruikt.';
+
+  @override
+  String get invErrRequired => 'Verplicht';
+
+  @override
+  String get invErrKvk => 'Vul 8 cijfers in';
+
+  @override
+  String get invErrVatId => 'Formaat: NL123456789B01';
+
+  @override
+  String get invErrIban => 'Controleer het IBAN';
+
+  @override
+  String get invErrBic => 'Controleer de BIC';
+
+  @override
+  String get invErrCountry => 'Vul 2 letters in, bijvoorbeeld BE';
+
+  @override
+  String get invErrRate => 'Vul een getal van 0 tot 100 in';
+
+  @override
+  String get invErrLabelLong => 'Gebruik maximaal 30 tekens';
+
+  @override
+  String get invErrTooLong => 'Te lang';
+
+  @override
+  String get invSave => 'Opslaan';
+
+  @override
+  String get invSavedSnack => 'Factuurgegevens opgeslagen';
+
+  @override
+  String get invFixErrors => 'Controleer de rood gemarkeerde velden.';
+
+  @override
+  String get invDiscardTitle => 'Wijzigingen weggooien?';
+
+  @override
+  String get invDiscardBody =>
+      'Je wijzigingen in de factuurgegevens zijn niet opgeslagen.';
+
+  @override
+  String get invDiscard => 'Weggooien';
+
+  @override
+  String get invKeepEditing => 'Verder bewerken';
+
+  @override
+  String get invLoadError =>
+      'Kon je factuurgegevens niet laden. Controleer je verbinding en probeer opnieuw.';
+
+  @override
+  String get invTryAgain => 'Opnieuw proberen';
+
+  @override
+  String get invPaymentNotice =>
+      'HupWorks verwerkt geen betalingen. De werkgever betaalt de freelancer rechtstreeks, bijvoorbeeld naar het IBAN op de factuur.';
+
+  @override
+  String get invPaymentNoticeShort =>
+      'Betaal rechtstreeks aan de freelancer. Niet via HupWorks.';
+
+  @override
+  String get invPaymentNoticeEmployer =>
+      'Je betaalt buiten de app. HupWorks ontvangt of beheert nooit geld.';
+
+  @override
+  String get invGateTitle => 'Vul eerst je factuurgegevens in';
+
+  @override
+  String get invGateBodyNl =>
+      'We hebben je naam, adres, KvK, btw-id en IBAN nodig voor op de factuur.';
+
+  @override
+  String get invGateBodyOther =>
+      'We hebben je naam, adres en bankgegevens nodig voor op de factuur.';
+
+  @override
+  String get invGateAdd => 'Gegevens invullen';
+
+  @override
+  String get invGateNotNow => 'Nu niet';
+
+  @override
+  String get invErrGeneric => 'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get invErrOffline =>
+      'Geen verbinding. Controleer je internet en probeer opnieuw.';
+
+  @override
+  String get invErrPermission => 'Je hebt hier geen toegang toe.';
+
+  @override
+  String get invErrNotFound => 'Deze factuur is niet gevonden.';
+
+  @override
+  String get invErrOrderNotInvoiceable =>
+      'Facturen kun je alleen maken voor lopende of afgeronde contracten.';
+
+  @override
+  String get invErrTooManyDrafts =>
+      'Je hebt te veel concepten. Verwijder er eerst een paar.';
+
+  @override
+  String get invErrHoursNotInvoiceable =>
+      'Sommige uren kunnen niet worden gefactureerd. Alleen goedgekeurde uren kunnen dat.';
+
+  @override
+  String get invErrHoursAlready =>
+      'Sommige uren staan al op een andere factuur.';
+
+  @override
+  String get invErrWrongStatus =>
+      'Deze factuur kan niet meer worden gewijzigd. Ververs en probeer opnieuw.';
+
+  @override
+  String get invErrInvalidContent => 'Controleer de factuurgegevens en regels.';
+
+  @override
+  String get invErrTooManyLines => 'Een factuur kan maximaal 50 regels hebben.';
+
+  @override
+  String get invErrContactBlocked =>
+      'Je kunt aan deze persoon geen factuur sturen.';
+
+  @override
+  String get invErrDetailsMissing => 'Vul eerst je factuurgegevens in.';
+
+  @override
+  String get invErrIncomplete =>
+      'Er ontbreken gegevens. Controleer je factuurgegevens en de gegevens van de klant.';
+
+  @override
+  String get invErrTotalNotPositive => 'Het totaal moet meer dan nul zijn.';
+
+  @override
+  String get invErrTotalTooLarge => 'Het totaal is te groot.';
+
+  @override
+  String get invErrPaidOnFuture =>
+      'De betaaldatum mag niet in de toekomst liggen.';
+
+  @override
+  String get invErrPaidOnBeforeIssue =>
+      'De betaaldatum mag niet voor de factuurdatum liggen.';
+
+  @override
+  String get invErrNoticeAlready =>
+      'Je hebt de freelancer al laten weten dat je hebt betaald.';
+
+  @override
+  String get invErrReasonRequired => 'Vul een reden in.';
+
+  @override
+  String get invErrOrderHasInvoices =>
+      'De betaling voor dit contract volg je via de facturen.';
+
+  @override
+  String get invErrDetailsRejected =>
+      'Een van de gegevens wordt niet geaccepteerd. Controleer ze en probeer opnieuw.';
+
+  @override
+  String get invErrRegimeCountry =>
+      'De Nederlandse btw-opties vragen om het land Nederland.';
+
+  @override
+  String invDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invListTitle => 'Facturen';
+
+  @override
+  String get invListSubtitle => 'Je concepten en verstuurde facturen';
+
+  @override
+  String get invFilterAll => 'Alle';
+
+  @override
+  String get invStatusDraft => 'Concept';
+
+  @override
+  String get invStatusSent => 'Verstuurd';
+
+  @override
+  String get invStatusPaid => 'Betaald';
+
+  @override
+  String get invStatusCancelled => 'Geannuleerd';
+
+  @override
+  String get invStatusCreditNote => 'Creditnota';
+
+  @override
+  String get invStatusOverdue => 'Te laat';
+
+  @override
+  String get invSubAwaiting => 'Wacht op betaling';
+
+  @override
+  String get invSubCredited => 'Gecrediteerd';
+
+  @override
+  String get invEmptyTitle => 'Nog geen facturen';
+
+  @override
+  String get invEmptyBody =>
+      'Maak een factuur vanuit een contract met goedgekeurde uren.';
+
+  @override
+  String get invListLoadError => 'Kon facturen niet laden.';
+
+  @override
+  String invRowDue(String date) {
+    return 'Te betalen vóór $date';
+  }
+
+  @override
+  String get invNoCustomerName => 'Nog geen klantnaam';
+
+  @override
+  String get invSecTitle => 'Facturen';
+
+  @override
+  String invSecHoursSummary(String hours) {
+    return '$hours goedgekeurd, nog niet gefactureerd';
+  }
+
+  @override
+  String get invSecNoHours =>
+      'Nog geen goedgekeurde uren. Je kunt ook zelf regels toevoegen.';
+
+  @override
+  String get invSecAllInvoiced =>
+      'Alle goedgekeurde uren staan op een factuur.';
+
+  @override
+  String get invCreateInvoice => 'Factuur maken';
+
+  @override
+  String get invCreateOwnLines => 'Factuur maken met eigen regels';
+
+  @override
+  String get invSeeAll => 'Alle facturen bekijken';
+
+  @override
+  String invHoursAbbrev(String qty) {
+    return '$qty u';
+  }
+
+  @override
+  String get invPickerTitle => 'Uren kiezen';
+
+  @override
+  String get invPickerIntro =>
+      'Kies de goedgekeurde uren voor deze factuur. Uren die al op een andere factuur staan, zie je hier niet.';
+
+  @override
+  String get invPickerNone =>
+      'Geen goedgekeurde uren om te factureren. Je kunt beginnen met eigen regels.';
+
+  @override
+  String get invPickerSelectAll => 'Alles selecteren';
+
+  @override
+  String get invPickerClear => 'Selectie wissen';
+
+  @override
+  String invPickerSelected(int count) {
+    return '$count geselecteerd';
+  }
+
+  @override
+  String invPickerPerHour(String price) {
+    return '$price per uur';
+  }
+
+  @override
+  String get invPickerNoRate => 'Geen uurtarief, je vult de prijs zelf in';
+
+  @override
+  String get invPickerCreate => 'Concept maken';
+
+  @override
+  String get invEditorTitle => 'Factuurconcept';
+
+  @override
+  String get invDeleteDraft => 'Concept verwijderen';
+
+  @override
+  String get invDeleteTitle => 'Dit concept verwijderen?';
+
+  @override
+  String get invDeleteBody =>
+      'De uren kunnen opnieuw gefactureerd worden. Een concept heeft nog geen factuurnummer, dus er gaat niets verloren.';
+
+  @override
+  String get invDelete => 'Verwijderen';
+
+  @override
+  String get invCancel => 'Annuleren';
+
+  @override
+  String get invDraftDeletedSnack => 'Concept verwijderd';
+
+  @override
+  String get invNumberLater => 'Het nummer wordt toegekend bij het versturen.';
+
+  @override
+  String get invSecBillTo => 'Aan';
+
+  @override
+  String get invBillToHint =>
+      'Je vult deze gegevens zelf in. HupWorks deelt de privégegevens van de werkgever niet met jou.';
+
+  @override
+  String get invBillToName => 'Naam klant';
+
+  @override
+  String get invBillToLine2 => 'Adresregel 2';
+
+  @override
+  String get invBillToCountry => 'Land (2 letters)';
+
+  @override
+  String get invBillToVatId => 'Btw-id klant';
+
+  @override
+  String get invSecLines => 'Regels';
+
+  @override
+  String get invLinesEmpty =>
+      'Nog geen regels. Voeg een regel toe om door te gaan.';
+
+  @override
+  String get invAddLine => 'Regel toevoegen';
+
+  @override
+  String get invRemoveLine => 'Regel verwijderen';
+
+  @override
+  String invLineNumber(int n) {
+    return 'Regel $n';
+  }
+
+  @override
+  String get invLineFromHours => 'Uit goedgekeurde uren';
+
+  @override
+  String invLineHoursQty(String qty) {
+    return 'Uren: $qty';
+  }
+
+  @override
+  String get invLineDescription => 'Omschrijving';
+
+  @override
+  String get invLineDescriptionOpt => 'Omschrijving (optioneel)';
+
+  @override
+  String get invLineQty => 'Aantal';
+
+  @override
+  String get invLineUnit => 'Eenheid';
+
+  @override
+  String get invUnitHour => 'Uur';
+
+  @override
+  String get invUnitDay => 'Dag';
+
+  @override
+  String get invUnitPiece => 'Stuk';
+
+  @override
+  String get invUnitFixed => 'Vast bedrag';
+
+  @override
+  String get invLinePrice => 'Prijs excl. btw';
+
+  @override
+  String get invLineVat => 'Btw';
+
+  @override
+  String get invVat21 => '21% btw';
+
+  @override
+  String get invVat9 => '9% btw';
+
+  @override
+  String get invVat0 => '0% btw';
+
+  @override
+  String get invVatKor => 'Geen btw (KOR)';
+
+  @override
+  String get invVatOther => 'Je belastingtarief';
+
+  @override
+  String get invErrNumber => 'Vul een geldig getal in';
+
+  @override
+  String get invErrQty => 'Vul een aantal boven 0 in, maximaal 2 decimalen';
+
+  @override
+  String get invErrPrice =>
+      'Vul een bedrag in zoals 12,50. Gebruik geen duizendtalscheiding.';
+
+  @override
+  String get invSecExtra => 'Kenmerk en opmerking';
+
+  @override
+  String get invReference => 'Jouw kenmerk';
+
+  @override
+  String get invNotes => 'Opmerking op de factuur';
+
+  @override
+  String get invTotalsTitle => 'Totalen (laatst opgeslagen)';
+
+  @override
+  String get invSubtotal => 'Subtotaal excl. btw';
+
+  @override
+  String invVatRow(String rate) {
+    return 'Btw $rate%';
+  }
+
+  @override
+  String get invTotal => 'Totaal';
+
+  @override
+  String get invTotalInclVat => 'Totaal incl. btw';
+
+  @override
+  String get invKorNoVat => 'Geen btw berekend (KOR)';
+
+  @override
+  String get invTotalsFromServer => 'Berekend door HupWorks bij het opslaan.';
+
+  @override
+  String get invTotalsUnsavedNote =>
+      'Je hebt niet-opgeslagen wijzigingen. Deze totalen komen van je laatste keer opslaan.';
+
+  @override
+  String get invTotalsStale =>
+      'De totalen konden niet worden vernieuwd. Open het concept opnieuw.';
+
+  @override
+  String invEstimate(String amount) {
+    return 'Schatting vóór opslaan, niet definitief: $amount excl. btw';
+  }
+
+  @override
+  String invPayTo(String iban) {
+    return 'Werkgever betaalt aan: $iban';
+  }
+
+  @override
+  String get invEditDetailsLink => 'Factuurgegevens wijzigen';
+
+  @override
+  String get invBlockersTitle => 'Voordat je kunt versturen';
+
+  @override
+  String get invBlkNoLines => 'Voeg minstens één regel toe';
+
+  @override
+  String get invBlkName => 'Vul de naam van de klant in';
+
+  @override
+  String get invBlkAddress => 'Vul straat en huisnummer van de klant in';
+
+  @override
+  String get invBlkPostal => 'Vul de postcode van de klant in';
+
+  @override
+  String get invBlkCity => 'Vul de plaats van de klant in';
+
+  @override
+  String get invBlkCountry => 'Vul de landcode van de klant in';
+
+  @override
+  String get invBlkLines => 'Corrigeer de rood gemarkeerde regels';
+
+  @override
+  String get invBlkDetails => 'Vul je factuurgegevens aan';
+
+  @override
+  String get invSaveDraft => 'Concept opslaan';
+
+  @override
+  String get invDraftSaved => 'Concept opgeslagen';
+
+  @override
+  String get invUnsaved => 'Niet-opgeslagen wijzigingen';
+
+  @override
+  String get invPreview => 'Voorbeeld';
+
+  @override
+  String get invEditorDiscardBody =>
+      'Je wijzigingen aan dit concept zijn niet opgeslagen.';
+
+  @override
+  String get invDraftLoadError =>
+      'Kon deze factuur niet laden. Controleer je verbinding en probeer opnieuw.';
+
+  @override
+  String get invPreviewTitle => 'Factuurvoorbeeld';
+
+  @override
+  String get invPreviewChip => 'Voorbeeld, nummer volgt bij versturen';
+
+  @override
+  String get invPreviewBack => 'Terug naar bewerken';
+
+  @override
+  String get invNumberLabel => 'Factuurnummer';
+
+  @override
+  String get invIssueDate => 'Factuurdatum';
+
+  @override
+  String get invDueDate => 'Vervaldatum';
+
+  @override
+  String invDueAfterSend(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dagen na versturen',
+      one: '1 dag na versturen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invFromLabel => 'Van';
+
+  @override
+  String get invToLabel => 'Aan';
+
+  @override
+  String invKvkLine(String value) {
+    return 'KvK: $value';
+  }
+
+  @override
+  String invVatIdLine(String value) {
+    return 'Btw-id: $value';
+  }
+
+  @override
+  String invIbanLine(String value) {
+    return 'IBAN: $value';
+  }
+
+  @override
+  String invLineCalc(String qty, String unit, String price) {
+    return '$qty $unit × $price';
+  }
+
+  @override
+  String invReferenceLine(String value) {
+    return 'Jouw kenmerk: $value';
+  }
+
+  @override
+  String get invPreviewNeedsSave => 'Eerst je concept opslaan...';
+
+  @override
+  String get invSendInvoiceHook => 'Factuur versturen';
+
+  @override
+  String get invOptional => 'Optioneel';
+
+  @override
+  String get invBack => 'Terug';
+
+  @override
+  String invHourLineDesc(String date) {
+    return 'Uren $date';
+  }
+
+  @override
+  String invVatSchemeRow(String scheme) {
+    return 'Btw-regeling: $scheme';
+  }
+
+  @override
+  String get invRegimeOtherShort => 'Ander land, eigen belastingtarief';
+
+  @override
+  String get invVatLocked => 'Vast door je regeling';
+
+  @override
+  String get invNumberWhenSent => 'Nummer volgt bij versturen';
+
+  @override
+  String invOverdueSince(String date) {
+    return 'Te laat sinds $date';
+  }
+
+  @override
+  String get invDetailTitle => 'Factuur';
+
+  @override
+  String get invDetailTitleCredit => 'Creditnota';
+
+  @override
+  String get invSharePdf => 'PDF delen';
+
+  @override
+  String get invPdfFailed => 'PDF maken is mislukt. Probeer opnieuw.';
+
+  @override
+  String get invMarkPaid => 'Markeer als betaald';
+
+  @override
+  String get invMarkPaidTitle => 'Markeren als betaald?';
+
+  @override
+  String get invMarkPaidBody =>
+      'Markeer deze factuur pas als betaald als het geld buiten de app op je rekening staat. HupWorks verwerkt geen betalingen. Je kunt dit ongedaan maken.';
+
+  @override
+  String invPaidOnLabel(String date) {
+    return 'Betaald op $date';
+  }
+
+  @override
+  String get invPaidOnChange => 'Datum wijzigen';
+
+  @override
+  String get invMarkPaidConfirm => 'Markeer als betaald';
+
+  @override
+  String get invMarkedPaidSnack => 'Gemarkeerd als betaald';
+
+  @override
+  String get invUndoPaid => 'Betaald ongedaan maken';
+
+  @override
+  String get invUndoPaidTitle => 'Betaald ongedaan maken?';
+
+  @override
+  String get invUndoPaidBody =>
+      'De factuur gaat terug naar Verstuurd. De werkgever krijgt hier geen melding van.';
+
+  @override
+  String get invUndoPaidSnack => 'Terug naar verstuurd';
+
+  @override
+  String get invCancelInvoice => 'Factuur annuleren (creditnota)';
+
+  @override
+  String get invCancelInvTitle => 'Deze factuur annuleren?';
+
+  @override
+  String get invCancelInvBody =>
+      'Een creditnota heft de hele factuur op. Hij krijgt een eigen nummer en gaat naar de werkgever. Wil je iets wijzigen, crediteer dan en maak een nieuwe factuur.';
+
+  @override
+  String get invCancelReasonLabel => 'Reden';
+
+  @override
+  String get invCancelReasonHelper => 'Verplicht. Staat op de creditnota.';
+
+  @override
+  String get invCancelInvConfirm => 'Factuur annuleren';
+
+  @override
+  String invCreditNoteSnack(String number) {
+    return 'Creditnota $number gemaakt';
+  }
+
+  @override
+  String get invRefundOutside => 'Terugbetaling regel je buiten de app.';
+
+  @override
+  String invCreditedBy(String number) {
+    return 'Gecrediteerd met creditnota $number';
+  }
+
+  @override
+  String invCreditFor(String number) {
+    return 'Creditnota voor factuur $number';
+  }
+
+  @override
+  String get invOpenCreditNote => 'Creditnota bekijken';
+
+  @override
+  String invOpenOriginal(String number) {
+    return 'Factuur $number bekijken';
+  }
+
+  @override
+  String invReasonLine(String reason) {
+    return 'Reden: $reason';
+  }
+
+  @override
+  String get invHistoryTitle => 'Verloop';
+
+  @override
+  String invTlSent(String date) {
+    return 'Verstuurd op $date';
+  }
+
+  @override
+  String invTlNotice(String date) {
+    return 'Werkgever zegt te hebben betaald ($date)';
+  }
+
+  @override
+  String invTlCancelled(String date) {
+    return 'Geannuleerd op $date';
+  }
+
+  @override
+  String get invSellerNoticeTitle => 'De werkgever zegt te hebben betaald';
+
+  @override
+  String get invSellerNoticeBody =>
+      'Controleer je bank. Markeer de factuur als betaald zodra het geld binnen is.';
+
+  @override
+  String get invPaymentStatusSent => 'Wacht op betaling';
+
+  @override
+  String get invDetailLoadMissing => 'Deze factuur is niet beschikbaar.';
+
+  @override
+  String invPayBlockTitle(String name) {
+    return 'Betaal $name rechtstreeks';
+  }
+
+  @override
+  String get invPayBlockTitleNoName => 'Betaal de freelancer rechtstreeks';
+
+  @override
+  String get invAmountLabel => 'Bedrag';
+
+  @override
+  String get invIbanLabel => 'IBAN';
+
+  @override
+  String get invBicLabel => 'BIC';
+
+  @override
+  String get invAccountHolderLabel => 'Ten name van';
+
+  @override
+  String get invPayRefLabel => 'Betalingskenmerk';
+
+  @override
+  String get invCopyIban => 'IBAN kopiëren';
+
+  @override
+  String get invCopyRef => 'Kenmerk kopiëren';
+
+  @override
+  String get invCopied => 'Gekopieerd';
+
+  @override
+  String get invIPaid => 'Ik heb betaald, laat het weten';
+
+  @override
+  String get invIPaidTitle => 'Melden dat je hebt betaald?';
+
+  @override
+  String get invIPaidBody =>
+      'Tik hier pas nadat je de freelancer rechtstreeks hebt betaald. Hij of zij krijgt een melding en markeert de factuur als betaald zodra het geld binnen is. HupWorks verwerkt geen betalingen.';
+
+  @override
+  String get invIPaidConfirm => 'Melding sturen';
+
+  @override
+  String get invIPaidSnack => 'De freelancer is op de hoogte gebracht';
+
+  @override
+  String invIPaidDone(String date) {
+    return 'Je hebt de freelancer op $date laten weten dat je hebt betaald.';
+  }
+
+  @override
+  String invPaidByFreelancer(String date) {
+    return 'De freelancer heeft deze factuur op $date als betaald gemarkeerd.';
+  }
+
+  @override
+  String get invCancelledEmployer =>
+      'Deze factuur is geannuleerd. Je hoeft hem niet te betalen.';
+
+  @override
+  String get invCreditNoteEmployer =>
+      'Deze creditnota heft een factuur op. Er is niets te betalen.';
+
+  @override
+  String invSendTitle(String name) {
+    return 'Factuur versturen aan $name?';
+  }
+
+  @override
+  String get invSendBody =>
+      'Na het versturen kun je niets meer wijzigen. Fouten herstel je met een creditnota. Het factuurnummer wordt nu toegekend.';
+
+  @override
+  String invSendTotalLine(String amount) {
+    return 'Totaal: $amount';
+  }
+
+  @override
+  String invSendDueLine(String term) {
+    return 'Betalingstermijn: $term';
+  }
+
+  @override
+  String get invSendConfirm => 'Versturen';
+
+  @override
+  String get invSendFailed =>
+      'Niet verstuurd. Er is niets gewijzigd. Probeer opnieuw.';
+
+  @override
+  String invSentSnack(String number) {
+    return 'Factuur $number verstuurd';
+  }
+
+  @override
+  String get invSentNoChat =>
+      'Factuur verstuurd. Het chatbericht kon niet worden geplaatst, de werkgever heeft wel een melding gekregen.';
+
+  @override
+  String invCardTitle(String number) {
+    return 'Factuur $number';
+  }
+
+  @override
+  String invCardCreditTitle(String number) {
+    return 'Creditnota $number';
+  }
+
+  @override
+  String invCardDue(String date) {
+    return 'Te betalen vóór $date';
+  }
+
+  @override
+  String get invCardView => 'Factuur bekijken';
+
+  @override
+  String get invCardViewCredit => 'Creditnota bekijken';
+
+  @override
+  String invCardPaidOn(String date) {
+    return 'Betaald op $date';
+  }
+
+  @override
+  String get invClientEmptyTitle => 'Nog geen factuur';
+
+  @override
+  String get invClientEmptyBody =>
+      'Je freelancer kan hier een factuur sturen als het werk klaar is.';
+
+  @override
+  String invFromSeller(String name) {
+    return 'Van $name';
+  }
+
+  @override
+  String get invNotifTitleInvoice => 'Nieuwe factuur';
+
+  @override
+  String invNotifBodyInvoice(String name, String number, String amount) {
+    return '$name heeft je factuur $number van $amount gestuurd.';
+  }
+
+  @override
+  String get invNotifTitlePaid => 'Factuur als betaald gemarkeerd';
+
+  @override
+  String invNotifBodyPaid(String number) {
+    return 'Factuur $number is door de freelancer als betaald gemarkeerd (de betaling gebeurt buiten de app).';
+  }
+
+  @override
+  String get invNotifTitleNotice => 'Werkgever zegt te hebben betaald';
+
+  @override
+  String invNotifBodyNotice(String name, String number) {
+    return '$name zegt dat factuur $number is betaald. Controleer je bank en markeer hem als betaald.';
+  }
+
+  @override
+  String get invNotifTitleCredit => 'Creditnota';
+
+  @override
+  String invNotifBodyCredit(String number, String creditNumber, String amount) {
+    return 'Factuur $number is geannuleerd. Creditnota $creditNumber van $amount.';
+  }
+
+  @override
+  String get pdfInvoiceTitle => 'FACTUUR';
+
+  @override
+  String get pdfCreditTitle => 'CREDITNOTA';
+
+  @override
+  String pdfInvoiceNumber(String value) {
+    return 'Factuurnummer: $value';
+  }
+
+  @override
+  String pdfCreditNumber(String value) {
+    return 'Creditnotanummer: $value';
+  }
+
+  @override
+  String pdfInvoiceDate(String value) {
+    return 'Factuurdatum: $value';
+  }
+
+  @override
+  String pdfPeriod(String value) {
+    return 'Leveringsdatum/periode: $value';
+  }
+
+  @override
+  String pdfDueDate(String value) {
+    return 'Vervaldatum: $value';
+  }
+
+  @override
+  String get pdfBillTo => 'Aan';
+
+  @override
+  String get pdfColDescription => 'Omschrijving';
+
+  @override
+  String get pdfColQuantity => 'Aantal';
+
+  @override
+  String get pdfColPrice => 'Prijs';
+
+  @override
+  String get pdfColVat => 'Btw';
+
+  @override
+  String get pdfColAmount => 'Bedrag (excl.)';
+
+  @override
+  String pdfVatLine(String rate, String net) {
+    return 'Btw $rate% over $net';
+  }
+
+  @override
+  String pdfTaxLine(String label, String rate, String net) {
+    return '$label $rate% over $net';
+  }
+
+  @override
+  String pdfTaxIdLine(String value) {
+    return 'Belasting-id: $value';
+  }
+
+  @override
+  String get pdfPaymentHeading => 'Betaling';
+
+  @override
+  String pdfPayInstruction(
+      String days, String iban, String name, String number) {
+    return 'Betaal binnen $days dagen naar IBAN $iban t.n.v. $name onder vermelding van factuurnummer $number.';
+  }
+
+  @override
+  String pdfBicLine(String value) {
+    return 'BIC: $value';
+  }
+
+  @override
+  String pdfCreditRegards(String number) {
+    return 'Betreft factuur $number';
+  }
+
+  @override
+  String get pdfMadeWith =>
+      'Dit document is opgesteld met HupWorks. HupWorks verwerkt geen betalingen: betaal rechtstreeks aan de freelancer.';
+
+  @override
+  String pdfFileInvoice(String number) {
+    return 'Factuur-$number.pdf';
+  }
+
+  @override
+  String pdfFileCredit(String number) {
+    return 'Creditnota-$number.pdf';
+  }
+
+  @override
+  String get pdfTotal => 'Totaal';
+
+  @override
+  String pdfReference(String value) {
+    return 'Kenmerk: $value';
+  }
+
+  @override
+  String get invSendUnknown =>
+      'We konden niet bevestigen of de factuur is verstuurd. Controleer je facturenlijst voordat je opnieuw probeert.';
+
+  @override
+  String get invLocalNewInvoice => 'Je hebt een nieuwe factuur';
+
+  @override
+  String get invLocalPaid => 'Een factuur is als betaald gemarkeerd';
+
+  @override
+  String get invLocalNotice => 'Een werkgever zegt te hebben betaald';
+
+  @override
+  String get invLocalCredit => 'Je hebt een nieuwe creditnota';
+
+  @override
+  String get invLocalBody => 'Open HupWorks om te bekijken.';
+
+  @override
+  String pdfCreditRegardsDate(String number, String date) {
+    return 'Betreft factuur $number van $date';
+  }
+
+  @override
+  String pdfCreditDate(String value) {
+    return 'Datum creditnota: $value';
+  }
+
+  @override
+  String get pdfPayAmount => 'Bedrag';
+
+  @override
+  String get pdfPayIban => 'IBAN';
+
+  @override
+  String get pdfPayHolder => 'T.n.v.';
+
+  @override
+  String get pdfPayBic => 'BIC';
+
+  @override
+  String get pdfPayRef => 'Betalingskenmerk';
+
+  @override
+  String get pdfPayDue => 'Vervaldatum';
+
+  @override
+  String get pdfMadeWithCredit =>
+      'Dit document is opgesteld met HupWorks. HupWorks verwerkt geen betalingen.';
+
+  @override
+  String get invOverdueWord => 'Te laat';
+
+  @override
+  String get reviewSkip => 'Overslaan';
+
+  @override
+  String get reviewPublishedSnack => 'Bedankt! Je review is gepubliceerd.';
+
+  @override
+  String get deliveryNoteOptional => 'Opmerking bij de levering (optioneel)';
+
+  @override
+  String get deliveryNoteHint => 'Laat leeg om “Werk afgerond.” te sturen';
+
+  @override
+  String get deliveryDefaultMessage => 'Werk afgerond.';
+
+  @override
+  String chatPreferredContact(String label) {
+    return 'Voorkeur voor berichten: $label';
+  }
+
+  @override
+  String get chatPreferredInWindow => 'Je zit in een voorkeursperiode.';
+
+  @override
+  String get chatPreferredOutsideWindow =>
+      'Buiten de voorkeurstijden. Je kunt nog steeds berichten sturen.';
+
+  @override
+  String get contactBlockedByMe =>
+      'Je hebt deze persoon geblokkeerd. Deblokkeer om weer berichten te sturen.';
+
+  @override
+  String get unblockSuccess => 'Gebruiker gedeblokkeerd';
+
+  @override
+  String unblockConfirmTitle(String name) {
+    return '$name deblokkeren?';
+  }
+
+  @override
+  String get unblockConfirmBody => 'Je blokkade wordt opgeheven.';
+
+  @override
+  String get chatPhoto => 'Foto';
+
+  @override
+  String get chatPhotoOpen => 'Foto openen';
+
+  @override
+  String get chatPhotoLoadFailed => 'Deze foto kan niet worden geladen.';
+
+  @override
+  String get attendanceShiftDone => 'Je dienst zit erop.';
+
+  @override
+  String get attendanceNotClockedIn => 'Je bent nog niet ingeklokt.';
+
+  @override
+  String get attendanceAlreadyClockedIn =>
+      'Je bent al ingeklokt. Klok eerst uit.';
+
+  @override
+  String get guideApplyMessageOptionalDesc =>
+      'Vertel waarom je past. Optioneel.';
+
+  @override
+  String chatPreviewApplication(String title) {
+    return 'Sollicitatie voor \"$title\"';
+  }
+
+  @override
+  String chatPreviewBid(String title) {
+    return 'Nieuw bod voor \"$title\"';
+  }
+
+  @override
+  String chatPreviewCounter(String title) {
+    return 'Tegenbod voor \"$title\"';
   }
 }

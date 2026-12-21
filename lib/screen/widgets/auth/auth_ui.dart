@@ -39,107 +39,164 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Small phone or very large text: drop the illustration, and let the header
+    // scroll together with the form so the focused field stays visible with the
+    // keyboard open (T-0228, about 320x569dp at text scale 2.0). Normal sizes
+    // keep the pinned header.
+    final media = MediaQuery.of(context);
+    final compact = media.size.height < 600 || media.textScaler.scale(1) > 1.5;
+
+    final header = SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 16, 0),
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconButton(
+                onPressed: onBack,
+                icon: const Icon(Icons.arrow_back_rounded),
+                color: kNeutralColor,
+              ),
+            ),
+            if (roleLabel != null) ...[
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  roleLabel!,
+                  style: kTextStyle.copyWith(
+                    color: authAccentOnTint(accentColor),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (!compact)
+              Image.asset(
+                heroImage,
+                height: 140,
+                fit: BoxFit.contain,
+              ),
+          ],
+        ),
+      ),
+    );
+
+    final titleBlock = Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: kTextStyle.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: kNeutralColor,
+            ),
+          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              subtitle!,
+              style: kTextStyle.copyWith(
+                fontSize: 14,
+                color: kSubTitleColor,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+
+    final formPadding = EdgeInsets.fromLTRB(
+      24,
+      20,
+      24,
+      24 + MediaQuery.paddingOf(context).bottom,
+    );
+
+    Widget sheet(Widget content) => Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: kWhite,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0x14000000),
+                blurRadius: 20,
+                offset: Offset(0, -4),
+              ),
+            ],
+          ),
+          child: content,
+        );
+
+    if (compact) {
+      // One scroll for header + form. A short page ends in white, so the sheet
+      // needs no fixed height (SliverFillRemaining cannot hold the date fields,
+      // which use a LayoutBuilder).
+      return Scaffold(
+        backgroundColor: kWhite,
+        body: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ColoredBox(color: kDarkWhite, child: header),
+              Stack(
+                children: [
+                  // Behind the rounded top corners of the sheet.
+                  const Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: 28,
+                    child: ColoredBox(color: kDarkWhite),
+                  ),
+                  sheet(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        titleBlock,
+                        Padding(padding: formPadding, child: child),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: kDarkWhite,
       body: Column(
         children: [
-          SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 16, 0),
-              child: Column(
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      onPressed: onBack,
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      color: kNeutralColor,
-                    ),
-                  ),
-                  if (roleLabel != null) ...[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: accentColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        roleLabel!,
-                        style: kTextStyle.copyWith(
-                          color: authAccentOnTint(accentColor),
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
-                  Image.asset(
-                    heroImage,
-                    height: 140,
-                    fit: BoxFit.contain,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          header,
           Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                color: kWhite,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x14000000),
-                    blurRadius: 20,
-                    offset: Offset(0, -4),
-                  ),
-                ],
-              ),
-              child: Column(
+            child: sheet(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: kTextStyle.copyWith(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: kNeutralColor,
-                          ),
-                        ),
-                        if (subtitle != null) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            subtitle!,
-                            style: kTextStyle.copyWith(
-                              fontSize: 14,
-                              color: kSubTitleColor,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                  titleBlock,
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(
-                        24,
-                        20,
-                        24,
-                        24 + MediaQuery.paddingOf(context).bottom,
-                      ),
+                      padding: formPadding,
                       child: child,
                     ),
                   ),
@@ -191,8 +248,12 @@ class AuthTextField extends StatelessWidget {
     this.autofillHints,
     this.suffixIcon,
     this.focusedBorderColor = kPrimaryColor,
+    this.onChanged,
+    this.errorText,
   });
 
+  final ValueChanged<String>? onChanged;
+  final String? errorText;
   final TextEditingController controller;
   final String label;
   final String hint;
@@ -212,6 +273,7 @@ class AuthTextField extends StatelessWidget {
       obscureText: obscureText,
       textInputAction: textInputAction,
       onFieldSubmitted: onFieldSubmitted,
+      onChanged: onChanged,
       autofillHints: autofillHints,
       cursorColor: focusedBorderColor,
       style: kTextStyle.copyWith(fontSize: 15),
@@ -220,6 +282,8 @@ class AuthTextField extends StatelessWidget {
         hint: hint,
         suffixIcon: suffixIcon,
       ).copyWith(
+        errorText: errorText,
+        errorMaxLines: 3,
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: focusedBorderColor, width: 1.5),
@@ -316,68 +380,6 @@ class AuthFooterLink extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class AuthTermsRow extends StatelessWidget {
-  const AuthTermsRow({
-    super.key,
-    required this.checked,
-    required this.onChanged,
-    required this.accentColor,
-  });
-
-  final bool checked;
-  final ValueChanged<bool?> onChanged;
-  final Color accentColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 24,
-          width: 24,
-          child: Checkbox(
-            value: checked,
-            onChanged: onChanged,
-            activeColor: accentColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
-            ),
-            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: RichText(
-              text: TextSpan(
-                text: l10n.authAgreeToThe,
-                style: kTextStyle.copyWith(
-                  color: kSubTitleColor,
-                  fontSize: 13,
-                  height: 1.4,
-                ),
-                children: [
-                  TextSpan(
-                    text: l10n.authTermsOfService,
-                    style: kTextStyle.copyWith(
-                      color: authAccentText(accentColor),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

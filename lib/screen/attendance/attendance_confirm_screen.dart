@@ -23,7 +23,11 @@ class AttendanceConfirmScreen extends StatefulWidget {
     super.key,
     required this.token,
     required this.resolve,
+    this.readPosition,
   });
+
+  /// Test seam: where the device position comes from (defaults to GPS).
+  final Future<({double latitude, double longitude})> Function()? readPosition;
 
   @override
   State<AttendanceConfirmScreen> createState() =>
@@ -32,11 +36,10 @@ class AttendanceConfirmScreen extends StatefulWidget {
 
 class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
     with GuideHost<AttendanceConfirmScreen> {
-  late String _selectedPunchType;
   bool _isSubmitting = false;
 
   final GlobalKey _guideSummaryKey = GlobalKey();
-  final GlobalKey _guideTypeKey = GlobalKey(); // chips OR the QR-once hint
+  final GlobalKey _guideTypeKey = GlobalKey(); // the QR-once hint only
   final GlobalKey _guideLocationKey = GlobalKey();
   final GlobalKey _guideConfirmKey = GlobalKey();
 
@@ -61,9 +64,20 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
   @override
   String get guideDoneLabel => context.l10n.guideDone;
 
-  /// In QR-once mode with today's check-in done the button is a no-op
-  /// (`onPressed: () {}`): it is not highlighted and has no step.
-  bool get _confirmIsNoop => _isQrOnceMode && widget.resolve.checkedInToday;
+  /// The only punch this screen may send: the one the server suggested.
+  /// (The other punch is refused by the server in every state.)
+  String get _punchType => _isQrOnceMode
+      ? 'in' // QR-once only ever records the check-in
+      : (widget.resolve.suggestedAction == 'out' ? 'out' : 'in');
+
+  /// Nothing left to record: QR-once already checked in today, or the shift
+  /// is complete. The screen then offers only "Done" (no punch).
+  bool get _isDone => _isQrOnceMode
+      ? widget.resolve.checkedInToday
+      : widget.resolve.shiftComplete;
+
+  /// "Done" has no punch to explain, so it is not highlighted and has no step.
+  bool get _confirmIsNoop => _isDone;
 
   @override
   List<GuideStep> buildGuideSteps(BuildContext context) {
@@ -77,12 +91,7 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
         GuideStep(
             key: _guideTypeKey,
             title: l10n.guideAttConfirmOnceTitle,
-            description: l10n.guideAttConfirmOnceDesc)
-      else
-        GuideStep(
-            key: _guideTypeKey,
-            title: l10n.guideAttConfirmTypeTitle,
-            description: l10n.guideAttConfirmTypeDesc),
+            description: l10n.guideAttConfirmOnceDesc),
       GuideStep(
           key: _guideLocationKey,
           title: l10n.guideAttConfirmLocationTitle,
@@ -134,13 +143,13 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
   @override
   void initState() {
     super.initState();
-    _selectedPunchType = widget.resolve.suggestedAction;
     WidgetsBinding.instance.addPostFrameCallback((_) => _awaitRouteSettled());
   }
 
   Future<void> _submit() async {
     final l10n = context.l10n;
     final site = widget.resolve;
+    if (_isDone) return; // never punch on a screen that only offers Done
     if (site.latitude == null || site.longitude == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.attendanceNoSitePin)),
@@ -150,10 +159,11 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
 
     setState(() => _isSubmitting = true);
     try {
-      final position = await readAttendancePosition();
+      final position =
+          await (widget.readPosition ?? readAttendancePosition)();
       final result = await AttendanceService.recordAttendancePunch(
         token: widget.token,
-        punchType: _selectedPunchType,
+        punchType: _punchType,
         latitude: position.latitude,
         longitude: position.longitude,
       );
@@ -209,6 +219,7 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
       if (r.checkedInToday) return l10n.alreadyCheckedInToday;
       return l10n.readyForDailyCheckIn;
     }
+    if (r.shiftComplete) return l10n.attendanceShiftDone;
     if (r.isClockedIn && r.lastPunchedAt != null) {
       return l10n.clockedInAt(
         AttendanceFormat.timeOfDay(r.lastPunchedAt!, locale),
@@ -221,12 +232,60 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
       AttendanceMode.normalize(widget.resolve.attendanceMode) ==
       AttendanceMode.qrOnce;
 
+  /// The one action (punch or Done), pinned at the bottom so it is visible
+  /// at large text sizes on small phones.
+  Widget _buildActionBar(AppLocalizations l10n) {
+    final primaryIsIn = _punchType == 'in';
+    return SafeArea(
+      top: false,
+      child: Material(
+        color: kWhite,
+        elevation: 8,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_isSubmitting)
+                const LoadingWidget()
+              else if (_isDone)
+                ButtonGlobalWithoutIcon(
+                  buttontext: l10n.done,
+                  buttonDecoration: kButtonDecoration.copyWith(
+                    color: kPrimaryFill,
+                  ),
+                  buttonTextColor: kWhite,
+                  onPressed: () => Navigator.of(context).pop(true),
+                )
+              else
+                ButtonGlobalWithoutIcon(
+                  guideAnchor: _anchor(
+                      _guideConfirmKey,
+                      l10n.guideAttConfirmButtonTitle,
+                      l10n.guideAttConfirmButtonDesc,
+                      radius: BorderRadius.circular(8)),
+                  buttontext: _isQrOnceMode
+                      ? l10n.checkInForToday
+                      : AttendanceFormat.punchLabel(_punchType, l10n),
+                  buttonDecoration: kButtonDecoration.copyWith(
+                    color:
+                        primaryIsIn ? const Color(0xFF2E7D32) : Colors.orange,
+                  ),
+                  buttonTextColor: kWhite,
+                  onPressed: _submit,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
     final r = widget.resolve;
-    final primaryIsIn = _selectedPunchType == 'in';
 
     return guideBackScope(Scaffold(
       backgroundColor: kDarkWhite,
@@ -244,6 +303,7 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
         centerTitle: true,
         actions: [GuideInfoButton(host: this)],
       ),
+      bottomNavigationBar: _buildActionBar(l10n),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -338,11 +398,13 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
                               : Colors.orange,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          '${AttendanceFormat.punchLabel(p.punchType, l10n)} • ${AttendanceFormat.timeOfDay(p.punchedAt, locale)}',
-                          style: kTextStyle.copyWith(
-                            color: kSubTitleColor,
-                            fontSize: 13,
+                        Expanded(
+                          child: Text(
+                            '${AttendanceFormat.punchLabel(p.punchType, l10n)} • ${AttendanceFormat.timeOfDay(p.punchedAt, locale)}',
+                            style: kTextStyle.copyWith(
+                              color: kSubTitleColor,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ],
@@ -350,14 +412,6 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
                   )),
             ],
             const SizedBox(height: 24),
-            Text(
-              l10n.recordLabel,
-              style: kTextStyle.copyWith(
-                fontWeight: FontWeight.bold,
-                color: kNeutralColor,
-              ),
-            ),
-            const SizedBox(height: 12),
             if (_isQrOnceMode) ...[
               // One Text is built at a time, so one key serves both.
               GuideAnchor.wrap(
@@ -375,32 +429,6 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
                             color: kSubTitleColor, height: 1.35),
                       ),
               ),
-            ] else ...[
-              GuideAnchor.wrap(
-                _anchor(_guideTypeKey, l10n.guideAttConfirmTypeTitle,
-                    l10n.guideAttConfirmTypeDesc),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _PunchTypeChip(
-                        label: l10n.clockIn,
-                        selected: primaryIsIn,
-                        color: const Color(0xFF2E7D32),
-                        onTap: () => setState(() => _selectedPunchType = 'in'),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _PunchTypeChip(
-                        label: l10n.clockOut,
-                        selected: !primaryIsIn,
-                        color: Colors.orange,
-                        onTap: () => setState(() => _selectedPunchType = 'out'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ],
             const SizedBox(height: 24),
             GuideAnchor.wrap(
@@ -411,91 +439,9 @@ class _AttendanceConfirmScreenState extends State<AttendanceConfirmScreen>
                 style: kTextStyle.copyWith(color: kSubTitleColor, height: 1.35),
               ),
             ),
-            const SizedBox(height: 12),
-            if (_isSubmitting)
-              const LoadingWidget()
-            else
-              ButtonGlobalWithoutIcon(
-                guideAnchor: _confirmIsNoop
-                    ? null
-                    : _anchor(_guideConfirmKey, l10n.guideAttConfirmButtonTitle,
-                        l10n.guideAttConfirmButtonDesc,
-                        radius: BorderRadius.circular(8)),
-                buttontext: _isQrOnceMode
-                    ? l10n.checkInForToday
-                    : AttendanceFormat.punchLabel(_selectedPunchType, l10n),
-                buttonDecoration: kButtonDecoration.copyWith(
-                  color: primaryIsIn ? const Color(0xFF2E7D32) : Colors.orange,
-                ),
-                buttonTextColor: kWhite,
-                onPressed:
-                    (r.checkedInToday && _isQrOnceMode) ? () {} : _submit,
-              ),
-            if (!_isQrOnceMode &&
-                r.suggestClockIn != (_selectedPunchType == 'in')) ...[
-              const SizedBox(height: 12),
-              Center(
-                child: TextButton(
-                  onPressed: () => setState(() {
-                    _selectedPunchType = r.suggestedAction;
-                  }),
-                  child: Text(
-                    l10n.useSuggestedPunch(
-                      AttendanceFormat.punchLabel(r.suggestedAction, l10n),
-                    ),
-                    style: kTextStyle.copyWith(color: kPrimaryText),
-                  ),
-                ),
-              ),
-            ],
           ],
         ),
       ),
     ));
-  }
-}
-
-class _PunchTypeChip extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _PunchTypeChip({
-    required this.label,
-    required this.selected,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? color.withOpacity(0.15) : kWhite,
-      borderRadius: BorderRadius.circular(8),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: selected ? color : kBorderColorTextField,
-              width: selected ? 2 : 1,
-            ),
-          ),
-          child: Center(
-            child: Text(
-              label,
-              style: kTextStyle.copyWith(
-                color: selected ? color : kSubTitleColor,
-                fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }

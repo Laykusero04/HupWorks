@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:freelancer/core/utils/chat_preview_text.dart';
 import 'package:freelancer/core/widgets/rubik_refresh_indicator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:freelancer/core/chat/chat_unread_scope.dart';
@@ -592,7 +593,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       ],
                       const SizedBox(height: 4),
                       Text(
-                        hasLast ? lastMessage : l10n.noMessagesYet,
+                        hasLast ? localizeChatPreview(l10n, lastMessage) : l10n.noMessagesYet,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: kTextStyle.copyWith(

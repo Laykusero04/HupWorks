@@ -1,3 +1,5 @@
+import 'package:freelancer/core/utils/contract_text.dart';
+import 'package:freelancer/l10n/l10n_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/utils/attendance_mode.dart';
 import 'package:freelancer/core/utils/job_offer_delivery.dart';
@@ -72,7 +74,8 @@ class JobOfferChatActions {
     final seller = offer['profiles'] as Map<String, dynamic>?;
     final l10n = context.l10n;
     final sellerName = seller?['name'] ?? l10n.thisFreelancer;
-    final priceLabel = JobPostsService.formatOfferAmountShort(
+    final priceLabel = L10nLabels.offerAmountShort(
+      l10n,
       offer['price'],
       offer['price_basis'],
     );
@@ -364,14 +367,19 @@ class JobOfferChatActions {
     }
   }
 
-  static String formatOfferDisplay(Map<String, dynamic> offer) {
-    final amount = JobPostsService.formatOfferAmountShort(
+  static String formatOfferDisplay(
+      AppLocalizations l10n, Map<String, dynamic> offer) {
+    final amount = L10nLabels.offerAmountShort(
+      l10n,
       offer['price'],
       offer['price_basis'],
     );
-    final delivery = JobOfferDelivery.formatLabel(
-      offer['delivery_time'],
-      offer['delivery_time_unit'],
+    final delivery = ContractText.localizeLegacy(
+      l10n,
+      JobOfferDelivery.formatLabel(
+        offer['delivery_time'],
+        offer['delivery_time_unit'],
+      ),
     );
     return '$amount · $delivery';
   }

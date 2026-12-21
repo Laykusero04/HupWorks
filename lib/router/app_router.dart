@@ -18,6 +18,8 @@ import '../core/guide/guide_step.dart';
 import '../core/onboarding/onboarding_prefs.dart';
 import '../core/utils/app_logger.dart';
 import '../services/auth_service.dart';
+import '../services/pending_signup_details.dart';
+import '../services/profile_service.dart';
 
 // Old screens — used during incremental migration
 import '../screen/splash screen/mt_splash_screen.dart';
@@ -62,6 +64,10 @@ import '../screen/seller screen/setup seller profile/setup_profile.dart';
 import '../screen/attendance/attendance_scan_screen.dart';
 import '../screen/attendance/seller_attendance_hub_screen.dart';
 import '../screen/widgets/auth/update_password_screen.dart';
+import '../screen/widgets/invoice/invoice_detail_screen.dart';
+import '../screen/widgets/invoice/invoice_details_screen.dart';
+import '../screen/widgets/invoice/invoice_list_screen.dart';
+import '../screen/widgets/private_details/personal_details_screen.dart';
 import '../screen/widgets/platform_contribution_screen.dart';
 import '../screen/widgets/shell_tab_header.dart';
 import 'route_names.dart';
@@ -246,6 +252,12 @@ GoRouter createRouter() {
       GoRoute(
         path: AppRoutes.updatePassword,
         builder: (context, state) => const UpdatePasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.personalDetailsEdit,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            const _PersonalDetailsRoute(),
       ),
 
       // Client shell with bottom nav
@@ -483,6 +495,37 @@ GoRouter createRouter() {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) =>
             withSellerTheme(context, const SellerSetting()),
+      ),
+      GoRoute(
+        path: AppRoutes.sellerInvoiceDetails,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            withSellerTheme(context, const InvoiceDetailsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.sellerInvoices,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            withSellerTheme(context, const InvoiceListScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.sellerInvoice,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => withSellerTheme(
+          context,
+          InvoiceDetailScreen(
+            invoiceId: state.pathParameters['id']!,
+            isSellerHint: true,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.clientInvoice,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => InvoiceDetailScreen(
+          invoiceId: state.pathParameters['id']!,
+          isSellerHint: false,
+        ),
       ),
       GoRoute(
         path: AppRoutes.sellerDashboard,
@@ -1017,6 +1060,10 @@ class _ShellBottomNavTile extends StatelessWidget {
       height: 1.1,
     );
 
+    // The pill is as wide as the bold label when that is wider than the icon
+    // (IntrinsicWidth + stretch), so a long NL label such as "Overeenkomsten"
+    // never sticks out past the selected pill. The parent's tile width caps
+    // the pill; the FittedBox below then scales the label to the pill.
     final icon = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
@@ -1025,9 +1072,27 @@ class _ShellBottomNavTile extends StatelessWidget {
         color: selected ? accent.withValues(alpha: 0.12) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: IconTheme(
-        data: IconThemeData(color: color, size: 22),
-        child: selected ? item.activeIcon : item.icon,
+      // heightFactor: 1 centres the icon horizontally without letting the pill
+      // grow to the full height on offer (a Container `alignment` would, and
+      // that ballooned the whole bottom bar).
+      child: Align(
+        heightFactor: 1,
+        child: IconTheme(
+          data: IconThemeData(color: color, size: 22),
+          child: selected ? item.activeIcon : item.icon,
+        ),
+      ),
+    );
+
+    final label = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        item.label,
+        maxLines: 1,
+        softWrap: false,
+        textAlign: TextAlign.center,
+        textScaler: TextScaler.linear(labelScale),
+        style: labelStyle,
       ),
     );
 
@@ -1036,25 +1101,21 @@ class _ShellBottomNavTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            icon,
-            const SizedBox(height: 2),
-            // Same scaler for every tab; the FittedBox only acts when even the
-            // 0.8 floor does not fit (very narrow bars): never ellipsis/hidden.
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                item.label,
-                maxLines: 1,
-                softWrap: false,
-                textAlign: TextAlign.center,
-                textScaler: TextScaler.linear(labelScale),
-                style: labelStyle,
-              ),
+        // heightFactor: 1 — a plain Center takes all the height the bottom-nav
+        // slot offers and hid the page body (T-0170 round 2 device check).
+        child: Align(
+          heightFactor: 1,
+          child: IntrinsicWidth(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                icon,
+                const SizedBox(height: 2),
+                label,
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -1065,6 +1126,28 @@ class _ShellBottomNavTile extends StatelessWidget {
       label: item.label,
       onTap: onTap,
       child: ExcludeSemantics(child: tile),
+    );
+  }
+}
+
+/// Builds [PersonalDetailsScreen] with the role colour and navigation (T-0172).
+class _PersonalDetailsRoute extends StatelessWidget {
+  const _PersonalDetailsRoute();
+
+  @override
+  Widget build(BuildContext context) {
+    final role = AuthService.cachedRole;
+    final accent = role == 'seller' ? kSellerPrimary : kPrimaryColor;
+    void done() {
+      if (context.canPop()) context.pop();
+    }
+
+    return PersonalDetailsScreen(
+      accent: accent,
+      onDone: done,
+      onSignOut: AuthService.signOut,
+      fallbackDobLoader:
+          role == 'seller' ? ProfileService.getOwnOldSellerDateOfBirth : null,
     );
   }
 }
@@ -1092,6 +1175,7 @@ class _SupabaseAuthRefreshStream extends ChangeNotifier {
     if (session == null) {
       RoleCache.clear();
       AuthService.passwordRecoveryPending = false;
+      unawaited(PendingSignupDetails.purgeIfStale());
       notifyListeners();
       return;
     }
@@ -1106,6 +1190,11 @@ class _SupabaseAuthRefreshStream extends ChangeNotifier {
       // Keep previous cache if refresh fails; redirect will wait or use last value.
     }
     notifyListeners();
+    // Save the date of birth and consent typed at sign-up (kept in secure
+    // storage until the email was confirmed). Never throws, never blocks the
+    // router: it runs after the redirect was released.
+    await PendingSignupDetails.flushFor(
+        Supabase.instance.client.auth.currentUser?.email);
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:freelancer/l10n/l10n_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/core/guide/guide_anchor.dart';
@@ -6,7 +7,6 @@ import 'package:freelancer/core/utils/job_offer_delivery.dart';
 import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/screen/seller%20screen/seller%20message/model/chat_model.dart';
 import 'package:freelancer/services/chat_service.dart';
-import 'package:freelancer/services/job_posts_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'constant.dart';
@@ -95,13 +95,17 @@ class _ChatJobOfferCardState extends State<ChatJobOfferCard> {
       final jobPost = _offer!['job_posts'] as Map<String, dynamic>? ?? {};
       return LegacyBidInfo(
         jobTitle: jobPost['title'] as String? ?? 'Job',
-        amount: JobPostsService.formatOfferAmountShort(
+        amount: L10nLabels.offerAmountShort(
+          context.l10n,
           _offer!['price'],
           _offer!['price_basis'],
         ),
-        delivery: JobOfferDelivery.formatLabel(
-          _offer!['delivery_time'],
-          _offer!['delivery_time_unit'],
+        delivery: ContractText.localizeLegacy(
+          context.l10n,
+          JobOfferDelivery.formatLabel(
+            _offer!['delivery_time'],
+            _offer!['delivery_time_unit'],
+          ),
         ),
         proposal:
             (_offer!['cover_letter'] as String?)?.trim().isNotEmpty == true

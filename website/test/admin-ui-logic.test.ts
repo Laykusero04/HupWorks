@@ -3,6 +3,7 @@ import { describe, it, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHolder } from '../src/lib/heldAction.ts'
 import { ago, isBlocked, money, roleLabel } from '../src/lib/format.ts'
+import { automaticAdvice, contractStatus, isAutomatic } from '../src/lib/reports.ts'
 import { byWait, fromEmployer, fromFreelancer, personTab } from '../src/lib/people.ts'
 
 function setup() {
@@ -97,5 +98,30 @@ describe('wording', () => {
   it('blocked only while the date is in the future', () => {
     assert.equal(isBlocked('2126-01-01T00:00:00Z'), true)
     assert.equal(isBlocked('2020-01-01T00:00:00Z'), false)
+  })
+})
+
+describe('automatic reports (sent by the app when someone blocks a user)', () => {
+  const reason = 'Payment or contract dispute'
+  const text = (who: string) =>
+    `Blocked ${who} while an open or unpaid job may still exist. Please review payment status.`
+  it('recognises both app texts, with and without a name', () => {
+    assert.equal(isAutomatic({ reason, details: text('Demo Dina') }), true)
+    assert.equal(isAutomatic({ reason, details: text('user') }), true)
+  })
+  it('leaves reports people wrote alone', () => {
+    assert.equal(isAutomatic({ reason, details: 'I was not paid.' }), false)
+    assert.equal(isAutomatic({ reason, details: `${text('Demo Dina')} He also shouted at me.` }), false)
+    assert.equal(isAutomatic({ reason: 'Spam or scam', details: text('Demo Dina') }), false)
+    assert.equal(isAutomatic({ reason, details: null }), false)
+  })
+  it('status and advice follow the contract as it is now', () => {
+    const c = (status: string, paid = false) => ({ status, payment_received_at: paid ? '2026-12-01' : null })
+    assert.equal(contractStatus(c('completed', true))[0], 'Finished and paid')
+    assert.match(automaticAdvice(c('completed', true)), /finished and paid/)
+    assert.match(automaticAdvice(c('completed')), /whether the job was paid/)
+    assert.match(automaticAdvice(c('cancelled')), /cancelled/)
+    assert.match(automaticAdvice(c('active')), /still open/)
+    assert.match(automaticAdvice(null), /No contract is linked/)
   })
 })

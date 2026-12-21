@@ -65,7 +65,7 @@ class OrdersService {
         .from('orders')
         .select(
           '*, services!service_id(title, images), seller:profiles!seller_id(id, name), '
-          'job_offers!job_offer_id(job_posts(title)), '
+          'job_offers!job_offer_id(job_posts(title, work_date, shift_start, shift_end)), '
           'reviews(id, reviewer_id, rating, comment, created_at)',
         )
         .eq('client_id', user.id);

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:freelancer/core/utils/app_logger.dart';
 import 'package:freelancer/data/models/notification_model.dart';
 import 'package:freelancer/data/repositories/notification_repository.dart';
+import 'package:freelancer/services/invoice_service.dart';
 import 'package:freelancer/services/local_notification_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -97,6 +98,12 @@ class AppNotificationController extends ChangeNotifier {
     }
 
     scheduleUnreadCountRefresh();
+
+    // The invoice views are not realtime: a new invoice notification makes
+    // open invoice screens, chat cards and the contract blocks refetch.
+    if (InvoiceService.isInvoiceNotificationType(notification.type)) {
+      InvoiceService.notifyChanged();
+    }
 
     final lifecycle = _appLifecycleState();
     if (lifecycle == AppLifecycleState.resumed) {

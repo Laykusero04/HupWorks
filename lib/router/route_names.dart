@@ -12,6 +12,11 @@ class AppRoutes {
   static const updatePassword = '/auth/update-password';
   static const sellerSetupProfile = '/auth/seller/setup-profile';
 
+  /// Date of birth + consent screen, opened from the "Personal details" trust
+  /// item and the profile (back arrow). Both roles. Nobody is sent here
+  /// automatically after login (T-0228).
+  static const personalDetailsEdit = '/profile/personal-details';
+
   // Client shell tabs
   static const clientHome = '/client';
   static const clientChat = '/client/chat';
@@ -55,6 +60,10 @@ class AppRoutes {
   static const sellerAttendanceScan = '/seller/attendance/scan';
   static const sellerNotifications = '/seller/notifications';
   static const sellerSettings = '/seller/settings';
+  static const sellerInvoiceDetails = '/seller/invoice-details';
+  static const sellerInvoices = '/seller/invoices';
+  static const sellerInvoice = '/seller/invoices/:id';
+  static const clientInvoice = '/client/invoices/:id';
   static const sellerDashboard = '/seller/dashboard';
   static const sellerPlatformShare = '/seller/platform-share';
   static const sellerProfileDetails = '/seller/profile/details';
@@ -64,6 +73,8 @@ class AppRoutes {
   // Path helpers for deep links / notifications
   static String clientJobDetailsOf(String id) => '/client/jobs/$id';
   static String clientOrderDetailsOf(String id) => '/client/orders/$id';
+  static String clientInvoiceOf(String id) => '/client/invoices/$id';
+  static String sellerInvoiceOf(String id) => '/seller/invoices/$id';
   static String clientChatInboxOf(String id) => '/client/chat/$id';
   static String sellerOrderDetailsOf(String id) => '/seller/orders/$id';
   static String sellerBuyerRequestDetailsOf(String id) =>

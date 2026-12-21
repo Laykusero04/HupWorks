@@ -151,9 +151,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favorite => 'Save';
 
   @override
-  String get transaction => 'Transaction';
-
-  @override
   String get saving => 'Saving...';
 
   @override
@@ -515,11 +512,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appOnboardPage5Body => 'Finish your shift and leave a review.';
 
   @override
-  String get appOnboardPage6Title => 'Get paid';
+  String get appOnboardPage6Title => 'Hours & payment';
 
   @override
   String get appOnboardPage6Body =>
-      'Enter your hours and send your invoice to the employer. Once they approve it based on your clock-in and clock-out times, you get paid according to your preferences!';
+      'Your hours come from your clock-in and clock-out times. Once the employer approves them, you and the employer arrange payment directly. Payment happens outside the app.';
 
   @override
   String get appOnboardPage7Title => 'Huppakee — update your admin';
@@ -611,12 +608,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authOrContinueWith => 'Or continue with';
 
   @override
-  String get authAgreeToThe => 'I agree to the ';
-
-  @override
-  String get authTermsOfService => 'Terms of Service';
-
-  @override
   String get authFirstName => 'First name';
 
   @override
@@ -654,9 +645,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authPasswordMinLength => 'Password must be at least 6 characters';
-
-  @override
-  String get authMustAgreeTerms => 'Please agree to the Terms of Service';
 
   @override
   String get authForgotPasswordTitle => 'Forgot Password?';
@@ -953,9 +941,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activeContracts => 'Active contracts';
 
   @override
-  String get wallet => 'Wallet';
-
-  @override
   String get needsAttention => 'Needs attention';
 
   @override
@@ -1041,6 +1026,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Also report a payment or contract dispute';
 
   @override
+  String get blockReportFailed =>
+      'The user is blocked, but your report wasn\'t sent. Try again.';
+
+  @override
   String get blockSuccess => 'User blocked';
 
   @override
@@ -1049,7 +1038,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactBlocked =>
-      'Messaging is unavailable while you are blocked. Finish or settle any open job first, or unblock to continue.';
+      'Messaging is unavailable while a block is active. Finish or settle any open job first.';
 
   @override
   String get contactBlockedShort => 'Contact blocked';
@@ -1171,19 +1160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deposit => 'Deposit';
 
   @override
-  String get withdraw => 'Withdraw';
-
-  @override
-  String get addPaymentMethod => 'Add payment method';
-
-  @override
   String get amount => 'Amount';
 
   @override
   String get history => 'History';
-
-  @override
-  String get noTransactionsYet => 'No transactions yet';
 
   @override
   String get supportChat => 'Support chat';
@@ -1341,7 +1321,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewCount(int count) {
-    return '$count reviews';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1639,18 +1625,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depositHistory => 'Deposit History';
 
   @override
-  String get paymentMethods => 'Payment Methods';
-
-  @override
-  String get withdrawals => 'Withdrawals';
-
-  @override
-  String get withdrawMoney => 'Withdraw Money';
-
-  @override
-  String get withdrawHistory => 'Withdraw History';
-
-  @override
   String balanceWithAmount(String amount) {
     return 'Balance: $amount';
   }
@@ -1700,7 +1674,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ageHiddenOnProfile(int age) {
-    return 'Age $age (birth date is hidden on profile)';
+    return 'Age $age';
   }
 
   @override
@@ -1711,7 +1685,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agePrivacyHint =>
-      'Your age is shown on your profile. Your birth date is never displayed.';
+      'Your birth date is never displayed. Your age is only shown on your public profile if you turn the switch below on.';
+
+  @override
+  String get showAgeOnProfile => 'Show my age on my profile';
+
+  @override
+  String get showAgeOnProfileHint =>
+      'Off by default. When on, employers see only your age in whole years, never your date of birth. It is calculated from your private date of birth below.';
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredBody =>
+      'This version of HupWorks is no longer supported. Please update the app to continue.';
+
+  @override
+  String get updateRequiredButton => 'Update the app';
 
   @override
   String get dateOfBirth => 'Date of birth';
@@ -1988,28 +1979,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDepositHistory => 'No deposit history';
 
   @override
-  String get withdrawalRequestSubmitted => 'Withdrawal request submitted!';
-
-  @override
-  String get withdrawMethod => 'Withdraw method';
-
-  @override
   String get enterAmount => 'Enter amount';
 
   @override
   String get creditOrDebitCard => 'Credit or Debit Card';
-
-  @override
-  String get txnTypeDeposit => 'Deposit';
-
-  @override
-  String get txnTypeWithdrawal => 'Withdrawal';
-
-  @override
-  String get txnTypeEarning => 'Earning';
-
-  @override
-  String get txnTypePayment => 'Payment';
 
   @override
   String get processingOrder => 'We\'re processing\nyour Order';
@@ -2062,19 +2035,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gotIt => 'Got it!';
 
   @override
-  String get withdrawAmount => 'Withdraw Amount';
-
-  @override
-  String get reviewWithdrawalDetails => 'Review your withdrawal details';
-
-  @override
   String get transferTo => 'Transfer To';
 
   @override
   String get account => 'Account';
-
-  @override
-  String get withdrawalCompleted => 'Withdrawal Completed';
 
   @override
   String get orderCompleted => 'Order Completed';
@@ -2932,18 +2896,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noWithdrawalHistory => 'No withdrawal history';
-
-  @override
-  String get paymentPayPal => 'PayPal';
-
-  @override
-  String get paymentCreditCard => 'Credit Card';
-
-  @override
-  String get paymentBkash => 'Bkash';
-
-  @override
   String get bidOfferLabel => 'Application price';
 
   @override
@@ -3161,9 +3113,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseSetDateOfBirth => 'Please set your date of birth';
-
-  @override
-  String get mustBeAtLeast18 => 'You must be at least 18 years old';
 
   @override
   String get pleaseUploadClearProfilePhoto =>
@@ -3473,7 +3422,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get employerVerifyUpgradeHint =>
-      'Complete your profile to post jobs. Optionally verify with a personal ID or company documents for a Verified employer badge.';
+      'Employer verification is required to post jobs. Verify with a personal ID or company documents; once an admin approves it you can post jobs and get a Verified employer badge.';
 
   @override
   String get chooseVerificationPath => 'Choose how to verify';
@@ -4722,7 +4671,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideSetupReqDesc =>
-      'Add your job title and birth date. Your age is shown; your birth date stays private.';
+      'Add your job title and phone number. If we still need your birth date, add it here too; it stays private.';
 
   @override
   String get guideSetupContinueTitle => 'Continue';
@@ -4842,7 +4791,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideEmpVerifScoreDesc =>
-      'Verification is optional. Once an admin accepts your Selfie with ID, it adds points and a Verified badge.';
+      'Verification is required to post jobs. Once an admin accepts your ID selfie or company docs, you can post and get a Verified badge.';
 
   @override
   String get guideEmpVerifHistoryTitle => 'Hiring history';
@@ -5345,7 +5294,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideDeliverMessageDesc =>
-      'Tell the client what you did. This is required.';
+      'Tell the client what you did. Optional: if you leave it empty, we send “Work finished.”';
 
   @override
   String get guideDeliverSendTitle => 'Send';
@@ -5503,5 +5452,1602 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 revision',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get authErrorServer =>
+      'Something went wrong on our side while creating your account. Please try again in a few minutes.';
+
+  @override
+  String get authErrorRateLimit =>
+      'Too many emails were requested. Please wait a few minutes and try again.';
+
+  @override
+  String get authErrorEmailSend =>
+      'We could not send the confirmation email. Please check the address and try again later.';
+
+  @override
+  String get authErrorAlreadyRegistered =>
+      'An account with this email already exists. Try logging in instead.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'This password is too weak. Choose a longer, less common password.';
+
+  @override
+  String get authErrorInvalidEmail => 'Please enter a valid email address.';
+
+  @override
+  String get authErrorNetwork =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Incorrect email or password.';
+
+  @override
+  String get authErrorEmailNotConfirmed =>
+      'Please confirm your email first. Check your inbox for the link.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get authErrorSamePassword =>
+      'The new password must be different from your current one.';
+
+  @override
+  String get authErrorLinkExpired =>
+      'This link or code has expired. Please request a new one.';
+
+  @override
+  String get authErrorSignupDisabled =>
+      'Sign-ups are currently unavailable. Please try again later.';
+
+  @override
+  String get authErrorUserBanned =>
+      'This account has been blocked. Contact support if you think this is a mistake.';
+
+  @override
+  String get authPasswordStrengthWeak => 'Strength: Weak';
+
+  @override
+  String get authPasswordStrengthMedium => 'Strength: Medium';
+
+  @override
+  String get authPasswordStrengthStrong => 'Strength: Strong';
+
+  @override
+  String get authPasswordStrengthHint =>
+      'Tip: use 8+ characters with a number and a symbol.';
+
+  @override
+  String recentJobPostedOn(String date) {
+    return 'Posted $date';
+  }
+
+  @override
+  String get notificationDeleteAction => 'Delete';
+
+  @override
+  String get notificationDeleteConfirmTitle => 'Delete this notification?';
+
+  @override
+  String get notificationDeleteConfirmBody => 'This cannot be undone.';
+
+  @override
+  String get notificationDeleted => 'Notification deleted';
+
+  @override
+  String get deleteAllNotifications => 'Delete all';
+
+  @override
+  String get deleteAllNotificationsTitle => 'Delete all notifications?';
+
+  @override
+  String get deleteAllNotificationsBody =>
+      'Are you sure you want to delete all notifications? This cannot be undone.';
+
+  @override
+  String get allNotificationsDeleted => 'All notifications deleted';
+
+  @override
+  String get attendanceStatusCheckedInShift => 'Checked in this shift';
+
+  @override
+  String get attendanceStatusNotCheckedIn => 'Not checked in yet';
+
+  @override
+  String get attendanceStatusClockedIn => 'Clocked in';
+
+  @override
+  String get attendanceStatusClockedOut => 'Clocked out';
+
+  @override
+  String get attendanceStatusNotClockedIn => 'Not clocked in';
+
+  @override
+  String drawerRatingReviews(String rating, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$rating · $_temp0';
+  }
+
+  @override
+  String get notificationNewMessage => 'You have a new message.';
+
+  @override
+  String notificationNewMessageAbout(String context) {
+    return 'You have a new message about \"$context\".';
+  }
+
+  @override
+  String get notificationSentAttachment => 'Sent an attachment';
+
+  @override
+  String get budgetLongPerHour => 'per hour';
+
+  @override
+  String get budgetLongPerDay => 'per day';
+
+  @override
+  String get budgetLongPerMonth => 'per month';
+
+  @override
+  String get budgetLongFixedProject => '(fixed project)';
+
+  @override
+  String get budgetLongFixedTotal => '(fixed total)';
+
+  @override
+  String get skillsTierTop => 'Top skills (5★)';
+
+  @override
+  String get skillsTierFour => '4★ skills';
+
+  @override
+  String get skillsTierLow => '1–3★ skills';
+
+  @override
+  String get authTermsOpenFailed =>
+      'Could not open the Terms of Service. Please try again later.';
+
+  @override
+  String get employerVerifyRequiredTitle =>
+      'Verify your employer account to post jobs';
+
+  @override
+  String get employerVerifyRequiredBody =>
+      'Employer verification is required (verplicht). You can post jobs once an admin has approved your personal ID or company documents.';
+
+  @override
+  String get employerVerifyRejectedBody =>
+      'Your last verification was rejected. Submit it again to post jobs. Employer verification is required (verplicht).';
+
+  @override
+  String get employerVerifyPendingTitle => 'Verification under review';
+
+  @override
+  String get employerVerifyPendingBody =>
+      'Your employer verification is under review. You can post jobs as soon as an admin approves it.';
+
+  @override
+  String get employerVerifyStartButton => 'Verify now';
+
+  @override
+  String get employerVerifyViewStatusButton => 'View verification status';
+
+  @override
+  String get employerVerifyRequiredPostError =>
+      'Posting is blocked until your employer verification is approved.';
+
+  @override
+  String get employerVerifyCheckFailedTitle =>
+      'Couldn\'t check your verification';
+
+  @override
+  String get employerVerifyCheckFailedBody =>
+      'We couldn\'t check your employer verification. Check your connection and try again.';
+
+  @override
+  String get pdTitle => 'A few details before you start';
+
+  @override
+  String get pdLead =>
+      'We need your date of birth to check that you are 16 or older. It stays private and is never shown to other users.';
+
+  @override
+  String get pdDobLabel => 'Date of birth';
+
+  @override
+  String get pdDobDay => 'Day';
+
+  @override
+  String get pdDobMonth => 'Month';
+
+  @override
+  String get pdDobYear => 'Year';
+
+  @override
+  String get pdDobErrorEmpty => 'Enter your date of birth.';
+
+  @override
+  String get pdDobErrorInvalid =>
+      'That date doesn\'t exist. Check the day, month and year.';
+
+  @override
+  String get pdDobErrorFuture => 'Date of birth can\'t be in the future.';
+
+  @override
+  String get pdDobErrorUnder16 =>
+      'You must be 16 or older to sign up for HupWorks.';
+
+  @override
+  String get pdConsentIntro => 'I agree to the ';
+
+  @override
+  String get pdConsentPrivacy => 'Privacy Policy';
+
+  @override
+  String get pdConsentAnd => ' and the ';
+
+  @override
+  String get pdConsentTerms => 'Terms';
+
+  @override
+  String get pdConsentOutro =>
+      '. I understand that HupWorks stores my date of birth, name and address privately and only uses them for age checks, contracts and invoices.';
+
+  @override
+  String get pdConsentRequired => 'Tick the box to continue.';
+
+  @override
+  String get pdSaveError =>
+      'Couldn\'t save. Check your connection and try again.';
+
+  @override
+  String get pdTryAgain => 'Try again';
+
+  @override
+  String get pdInvalidValue =>
+      'One of the details isn\'t accepted. Check them and try again.';
+
+  @override
+  String get pdLinkOpenFailed =>
+      'Could not open the link. Please try again later.';
+
+  @override
+  String get pdSaved => 'Personal details saved';
+
+  @override
+  String get pdSectionTitle => 'Personal details (private)';
+
+  @override
+  String get pdSectionCallout =>
+      'Only you can see these details. They never appear on your public profile.';
+
+  @override
+  String get pdLegalName => 'Legal name';
+
+  @override
+  String get pdLegalNameHint => 'As on your ID. This is not your public name.';
+
+  @override
+  String get pdStreet => 'Street and house number';
+
+  @override
+  String get pdPostal => 'Postal code';
+
+  @override
+  String get pdErrLegalName =>
+      'Enter your legal name, or leave the field empty.';
+
+  @override
+  String get pdErrStreet =>
+      'Enter your street and house number, or leave the field empty.';
+
+  @override
+  String get pdErrPostal => 'Use the format 1234 AB.';
+
+  @override
+  String get pdNotAddedYet =>
+      'Not added yet. Legal name and address are optional. We do ask for your date of birth.';
+
+  @override
+  String get pdConsentRowTitle => 'Consent';
+
+  @override
+  String pdConsentRowValue(String version, String date) {
+    return 'Version $version, accepted on $date';
+  }
+
+  @override
+  String get pdTrustTitle => 'Personal details';
+
+  @override
+  String get pdTrustMissing =>
+      'Complete your personal details. They stay private.';
+
+  @override
+  String get pdTrustDone => 'Added. Only you can see them.';
+
+  @override
+  String get pdTrustAdd => 'Add personal details';
+
+  @override
+  String pdConsentVersionCaption(String version) {
+    return 'Consent text version: $version';
+  }
+
+  @override
+  String get pdSignupDobHelper =>
+      'You must be 16 or older. We keep this private.';
+
+  @override
+  String get pdLoadError =>
+      'Couldn\'t load your details. Check your connection and try again.';
+
+  @override
+  String get pdPublicSavedPrivateFailed =>
+      'Your profile was saved, but your private details were not. Check them and try again.';
+
+  @override
+  String get invDetailsTitle => 'Invoice details';
+
+  @override
+  String get invDetailsSettingsSubtitle =>
+      'Your name, address, tax and bank details for invoices';
+
+  @override
+  String get invDetailsMissingChip => 'Missing';
+
+  @override
+  String get invDetailsCompleteChip => 'Complete';
+
+  @override
+  String get invPrivacyNote =>
+      'Your IBAN is private. It is only shown on invoices you send, to that employer.';
+
+  @override
+  String get invAddressPrivacyNote =>
+      'Your address will appear on your invoices. Use a business address if you prefer.';
+
+  @override
+  String get invAccountantNote =>
+      'Check your tax details with your accountant. HupWorks is a tool, not tax advice.';
+
+  @override
+  String get invChangesNewOnly => 'Changes apply to new invoices only.';
+
+  @override
+  String get invCountry => 'Country';
+
+  @override
+  String get invCountryNl => 'Netherlands';
+
+  @override
+  String get invCountryOther => 'Other country';
+
+  @override
+  String get invFieldCountryCode => 'Country code (2 letters, for example BE)';
+
+  @override
+  String get invFieldLegalName => 'Full name or business name';
+
+  @override
+  String get invFieldStreet => 'Street and number';
+
+  @override
+  String get invFieldPostal => 'Postcode';
+
+  @override
+  String get invFieldCity => 'City';
+
+  @override
+  String get invFieldKvk => 'KvK number';
+
+  @override
+  String get invKvkHelper => '8 digits on your KvK extract';
+
+  @override
+  String get invFieldVatId => 'BTW id';
+
+  @override
+  String get invVatIdHelper => 'Example NL123456789B01. This is not your BSN.';
+
+  @override
+  String get invFieldIban => 'IBAN';
+
+  @override
+  String get invIbanHelper => 'Employers pay you directly to this account.';
+
+  @override
+  String get invFieldBic => 'BIC (optional)';
+
+  @override
+  String get invVatSectionTitle => 'VAT';
+
+  @override
+  String get invRegimeStandard => 'Charge VAT (21% or 9%)';
+
+  @override
+  String get invRegimeStandardHelper =>
+      'You pick 21% or 9% on each invoice line.';
+
+  @override
+  String get invRegimeKor => 'No VAT, KOR small business scheme';
+
+  @override
+  String get invRegimeKorHelper =>
+      'The invoice will say VAT is not charged under the KOR.';
+
+  @override
+  String get invPaymentTerm => 'Payment term';
+
+  @override
+  String get invFieldOtherTaxId => 'Tax ID or company number (optional)';
+
+  @override
+  String get invFieldOtherTaxLabel => 'Tax name (for example VAT or GST)';
+
+  @override
+  String get invFieldOtherTaxRate => 'Tax rate in %';
+
+  @override
+  String get invOtherTaxRateHelper => 'Enter 0 if you do not charge tax.';
+
+  @override
+  String get invOtherCountryInfo =>
+      'Invoices are in euros for now. Only an IBAN is supported for bank details.';
+
+  @override
+  String get invErrRequired => 'Required';
+
+  @override
+  String get invErrKvk => 'Enter 8 digits';
+
+  @override
+  String get invErrVatId => 'Format: NL123456789B01';
+
+  @override
+  String get invErrIban => 'Check the IBAN';
+
+  @override
+  String get invErrBic => 'Check the BIC';
+
+  @override
+  String get invErrCountry => 'Enter 2 letters, for example BE';
+
+  @override
+  String get invErrRate => 'Enter a number from 0 to 100';
+
+  @override
+  String get invErrLabelLong => 'Use at most 30 characters';
+
+  @override
+  String get invErrTooLong => 'Too long';
+
+  @override
+  String get invSave => 'Save';
+
+  @override
+  String get invSavedSnack => 'Invoice details saved';
+
+  @override
+  String get invFixErrors => 'Check the fields marked in red.';
+
+  @override
+  String get invDiscardTitle => 'Discard changes?';
+
+  @override
+  String get invDiscardBody =>
+      'Your changes to the invoice details have not been saved.';
+
+  @override
+  String get invDiscard => 'Discard';
+
+  @override
+  String get invKeepEditing => 'Keep editing';
+
+  @override
+  String get invLoadError =>
+      'Couldn\'t load your invoice details. Check your connection and try again.';
+
+  @override
+  String get invTryAgain => 'Try again';
+
+  @override
+  String get invPaymentNotice =>
+      'HupWorks does not process payments. The employer pays the freelancer directly, for example to the IBAN on the invoice.';
+
+  @override
+  String get invPaymentNoticeShort =>
+      'Pay the freelancer directly. Not via HupWorks.';
+
+  @override
+  String get invPaymentNoticeEmployer =>
+      'You pay outside the app. HupWorks never takes or holds money.';
+
+  @override
+  String get invGateTitle => 'Add your invoice details first';
+
+  @override
+  String get invGateBodyNl =>
+      'We need your name, address, KvK, BTW id and IBAN to put on the invoice.';
+
+  @override
+  String get invGateBodyOther =>
+      'We need your name, address and bank details to put on the invoice.';
+
+  @override
+  String get invGateAdd => 'Add details';
+
+  @override
+  String get invGateNotNow => 'Not now';
+
+  @override
+  String get invErrGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get invErrOffline =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get invErrPermission => 'You don\'t have access to this.';
+
+  @override
+  String get invErrNotFound => 'This invoice could not be found.';
+
+  @override
+  String get invErrOrderNotInvoiceable =>
+      'Invoices can only be made for active or finished contracts.';
+
+  @override
+  String get invErrTooManyDrafts =>
+      'You have too many drafts. Delete some first.';
+
+  @override
+  String get invErrHoursNotInvoiceable =>
+      'Some hours can\'t be invoiced. Only accepted hours can.';
+
+  @override
+  String get invErrHoursAlready => 'Some hours are already on another invoice.';
+
+  @override
+  String get invErrWrongStatus =>
+      'This invoice can\'t be changed any more. Refresh and try again.';
+
+  @override
+  String get invErrInvalidContent => 'Check the invoice details and lines.';
+
+  @override
+  String get invErrTooManyLines => 'An invoice can have at most 50 lines.';
+
+  @override
+  String get invErrContactBlocked =>
+      'You can\'t send an invoice to this person.';
+
+  @override
+  String get invErrDetailsMissing => 'Add your invoice details first.';
+
+  @override
+  String get invErrIncomplete =>
+      'Some details are missing. Check your invoice details and the customer details.';
+
+  @override
+  String get invErrTotalNotPositive => 'The total must be more than zero.';
+
+  @override
+  String get invErrTotalTooLarge => 'The total is too large.';
+
+  @override
+  String get invErrPaidOnFuture => 'The payment date can\'t be in the future.';
+
+  @override
+  String get invErrPaidOnBeforeIssue =>
+      'The payment date can\'t be before the invoice date.';
+
+  @override
+  String get invErrNoticeAlready =>
+      'You already told the freelancer that you paid.';
+
+  @override
+  String get invErrReasonRequired => 'Enter a reason.';
+
+  @override
+  String get invErrOrderHasInvoices =>
+      'Payment for this contract is tracked on its invoices.';
+
+  @override
+  String get invErrDetailsRejected =>
+      'One of the details isn\'t accepted. Check them and try again.';
+
+  @override
+  String get invErrRegimeCountry =>
+      'The Dutch VAT options need the country Netherlands.';
+
+  @override
+  String invDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invListTitle => 'Invoices';
+
+  @override
+  String get invListSubtitle => 'Your drafts and sent invoices';
+
+  @override
+  String get invFilterAll => 'All';
+
+  @override
+  String get invStatusDraft => 'Draft';
+
+  @override
+  String get invStatusSent => 'Sent';
+
+  @override
+  String get invStatusPaid => 'Paid';
+
+  @override
+  String get invStatusCancelled => 'Cancelled';
+
+  @override
+  String get invStatusCreditNote => 'Credit note';
+
+  @override
+  String get invStatusOverdue => 'Overdue';
+
+  @override
+  String get invSubAwaiting => 'Awaiting payment';
+
+  @override
+  String get invSubCredited => 'Credited';
+
+  @override
+  String get invEmptyTitle => 'No invoices yet';
+
+  @override
+  String get invEmptyBody =>
+      'Create an invoice from a contract with accepted hours.';
+
+  @override
+  String get invListLoadError => 'Could not load invoices.';
+
+  @override
+  String invRowDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get invNoCustomerName => 'No customer name yet';
+
+  @override
+  String get invSecTitle => 'Invoices';
+
+  @override
+  String invSecHoursSummary(String hours) {
+    return '$hours accepted, not yet invoiced';
+  }
+
+  @override
+  String get invSecNoHours =>
+      'No accepted hours to invoice yet. You can still add your own lines.';
+
+  @override
+  String get invSecAllInvoiced => 'All accepted hours are on an invoice.';
+
+  @override
+  String get invCreateInvoice => 'Create invoice';
+
+  @override
+  String get invCreateOwnLines => 'Create invoice with my own lines';
+
+  @override
+  String get invSeeAll => 'See all invoices';
+
+  @override
+  String invHoursAbbrev(String qty) {
+    return '$qty h';
+  }
+
+  @override
+  String get invPickerTitle => 'Choose hours';
+
+  @override
+  String get invPickerIntro =>
+      'Pick the accepted hours to put on this invoice. Hours that are already on another invoice are not shown.';
+
+  @override
+  String get invPickerNone =>
+      'No accepted hours to invoice. You can start with your own lines.';
+
+  @override
+  String get invPickerSelectAll => 'Select all';
+
+  @override
+  String get invPickerClear => 'Clear selection';
+
+  @override
+  String invPickerSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String invPickerPerHour(String price) {
+    return '$price per hour';
+  }
+
+  @override
+  String get invPickerNoRate => 'No hourly rate, you enter the price';
+
+  @override
+  String get invPickerCreate => 'Create draft';
+
+  @override
+  String get invEditorTitle => 'Invoice draft';
+
+  @override
+  String get invDeleteDraft => 'Delete draft';
+
+  @override
+  String get invDeleteTitle => 'Delete this draft?';
+
+  @override
+  String get invDeleteBody =>
+      'The hours on it can be invoiced again. A draft has no invoice number, so nothing is lost.';
+
+  @override
+  String get invDelete => 'Delete';
+
+  @override
+  String get invCancel => 'Cancel';
+
+  @override
+  String get invDraftDeletedSnack => 'Draft deleted';
+
+  @override
+  String get invNumberLater => 'The number is assigned when you send.';
+
+  @override
+  String get invSecBillTo => 'Bill to';
+
+  @override
+  String get invBillToHint =>
+      'You type these details yourself. HupWorks does not share the employer\'s private details with you.';
+
+  @override
+  String get invBillToName => 'Customer name';
+
+  @override
+  String get invBillToLine2 => 'Address line 2';
+
+  @override
+  String get invBillToCountry => 'Country (2 letters)';
+
+  @override
+  String get invBillToVatId => 'Customer BTW id';
+
+  @override
+  String get invSecLines => 'Lines';
+
+  @override
+  String get invLinesEmpty => 'No lines yet. Add a line to continue.';
+
+  @override
+  String get invAddLine => 'Add line';
+
+  @override
+  String get invRemoveLine => 'Remove line';
+
+  @override
+  String invLineNumber(int n) {
+    return 'Line $n';
+  }
+
+  @override
+  String get invLineFromHours => 'From accepted hours';
+
+  @override
+  String invLineHoursQty(String qty) {
+    return 'Hours: $qty';
+  }
+
+  @override
+  String get invLineDescription => 'Description';
+
+  @override
+  String get invLineDescriptionOpt => 'Description (optional)';
+
+  @override
+  String get invLineQty => 'Quantity';
+
+  @override
+  String get invLineUnit => 'Unit';
+
+  @override
+  String get invUnitHour => 'Hour';
+
+  @override
+  String get invUnitDay => 'Day';
+
+  @override
+  String get invUnitPiece => 'Piece';
+
+  @override
+  String get invUnitFixed => 'Fixed amount';
+
+  @override
+  String get invLinePrice => 'Price excl. VAT';
+
+  @override
+  String get invLineVat => 'VAT';
+
+  @override
+  String get invVat21 => '21% VAT';
+
+  @override
+  String get invVat9 => '9% VAT';
+
+  @override
+  String get invVat0 => '0% VAT';
+
+  @override
+  String get invVatKor => 'No VAT (KOR)';
+
+  @override
+  String get invVatOther => 'Your tax rate';
+
+  @override
+  String get invErrNumber => 'Enter a valid number';
+
+  @override
+  String get invErrQty => 'Enter an amount above 0, up to 2 decimals';
+
+  @override
+  String get invErrPrice =>
+      'Enter an amount like 12.50. Don\'t use thousands separators.';
+
+  @override
+  String get invSecExtra => 'Reference and note';
+
+  @override
+  String get invReference => 'Your reference';
+
+  @override
+  String get invNotes => 'Note on the invoice';
+
+  @override
+  String get invTotalsTitle => 'Totals (last saved)';
+
+  @override
+  String get invSubtotal => 'Subtotal excl. VAT';
+
+  @override
+  String invVatRow(String rate) {
+    return 'VAT $rate%';
+  }
+
+  @override
+  String get invTotal => 'Total';
+
+  @override
+  String get invTotalInclVat => 'Total incl. VAT';
+
+  @override
+  String get invKorNoVat => 'No VAT charged (KOR)';
+
+  @override
+  String get invTotalsFromServer => 'Calculated by HupWorks when you save.';
+
+  @override
+  String get invTotalsUnsavedNote =>
+      'You have unsaved changes. These totals are from your last save.';
+
+  @override
+  String get invTotalsStale =>
+      'Could not refresh the totals. Reopen the draft to see them.';
+
+  @override
+  String invEstimate(String amount) {
+    return 'Estimate before saving, not final: $amount excl. VAT';
+  }
+
+  @override
+  String invPayTo(String iban) {
+    return 'Employer pays to: $iban';
+  }
+
+  @override
+  String get invEditDetailsLink => 'Edit invoice details';
+
+  @override
+  String get invBlockersTitle => 'Before you can send';
+
+  @override
+  String get invBlkNoLines => 'Add at least one line';
+
+  @override
+  String get invBlkName => 'Enter the customer name';
+
+  @override
+  String get invBlkAddress => 'Enter the customer\'s street and number';
+
+  @override
+  String get invBlkPostal => 'Enter the customer\'s postcode';
+
+  @override
+  String get invBlkCity => 'Enter the customer\'s city';
+
+  @override
+  String get invBlkCountry => 'Enter the customer\'s country code';
+
+  @override
+  String get invBlkLines => 'Fix the lines marked in red';
+
+  @override
+  String get invBlkDetails => 'Complete your invoice details';
+
+  @override
+  String get invSaveDraft => 'Save draft';
+
+  @override
+  String get invDraftSaved => 'Draft saved';
+
+  @override
+  String get invUnsaved => 'Unsaved changes';
+
+  @override
+  String get invPreview => 'Preview';
+
+  @override
+  String get invEditorDiscardBody =>
+      'Your changes to this draft have not been saved.';
+
+  @override
+  String get invDraftLoadError =>
+      'Couldn\'t load this invoice. Check your connection and try again.';
+
+  @override
+  String get invPreviewTitle => 'Invoice preview';
+
+  @override
+  String get invPreviewChip => 'Preview, number assigned on send';
+
+  @override
+  String get invPreviewBack => 'Back to edit';
+
+  @override
+  String get invNumberLabel => 'Invoice number';
+
+  @override
+  String get invIssueDate => 'Invoice date';
+
+  @override
+  String get invDueDate => 'Due date';
+
+  @override
+  String invDueAfterSend(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days after sending',
+      one: '1 day after sending',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invFromLabel => 'From';
+
+  @override
+  String get invToLabel => 'To';
+
+  @override
+  String invKvkLine(String value) {
+    return 'KvK: $value';
+  }
+
+  @override
+  String invVatIdLine(String value) {
+    return 'BTW id: $value';
+  }
+
+  @override
+  String invIbanLine(String value) {
+    return 'IBAN: $value';
+  }
+
+  @override
+  String invLineCalc(String qty, String unit, String price) {
+    return '$qty $unit × $price';
+  }
+
+  @override
+  String invReferenceLine(String value) {
+    return 'Your reference: $value';
+  }
+
+  @override
+  String get invPreviewNeedsSave => 'Saving your draft first...';
+
+  @override
+  String get invSendInvoiceHook => 'Send invoice';
+
+  @override
+  String get invOptional => 'Optional';
+
+  @override
+  String get invBack => 'Back';
+
+  @override
+  String invHourLineDesc(String date) {
+    return 'Hours $date';
+  }
+
+  @override
+  String invVatSchemeRow(String scheme) {
+    return 'VAT scheme: $scheme';
+  }
+
+  @override
+  String get invRegimeOtherShort => 'Other country, your own tax rate';
+
+  @override
+  String get invVatLocked => 'Set by your VAT scheme';
+
+  @override
+  String get invNumberWhenSent => 'Number assigned when sent';
+
+  @override
+  String invOverdueSince(String date) {
+    return 'Overdue since $date';
+  }
+
+  @override
+  String get invDetailTitle => 'Invoice';
+
+  @override
+  String get invDetailTitleCredit => 'Credit note';
+
+  @override
+  String get invSharePdf => 'Share PDF';
+
+  @override
+  String get invPdfFailed => 'Could not create the PDF. Try again.';
+
+  @override
+  String get invMarkPaid => 'Mark as paid';
+
+  @override
+  String get invMarkPaidTitle => 'Mark as paid?';
+
+  @override
+  String get invMarkPaidBody =>
+      'Only mark this invoice as paid when the money has reached your account outside the app. HupWorks does not process payments. You can undo this.';
+
+  @override
+  String invPaidOnLabel(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get invPaidOnChange => 'Change date';
+
+  @override
+  String get invMarkPaidConfirm => 'Mark as paid';
+
+  @override
+  String get invMarkedPaidSnack => 'Marked as paid';
+
+  @override
+  String get invUndoPaid => 'Undo paid';
+
+  @override
+  String get invUndoPaidTitle => 'Undo paid?';
+
+  @override
+  String get invUndoPaidBody =>
+      'The invoice goes back to Sent. The employer is not notified.';
+
+  @override
+  String get invUndoPaidSnack => 'Back to sent';
+
+  @override
+  String get invCancelInvoice => 'Cancel invoice (credit note)';
+
+  @override
+  String get invCancelInvTitle => 'Cancel this invoice?';
+
+  @override
+  String get invCancelInvBody =>
+      'A credit note cancels the whole invoice. It gets its own number and is sent to the employer. To change an invoice, credit it and create a new one.';
+
+  @override
+  String get invCancelReasonLabel => 'Reason';
+
+  @override
+  String get invCancelReasonHelper => 'Required. Shown on the credit note.';
+
+  @override
+  String get invCancelInvConfirm => 'Cancel invoice';
+
+  @override
+  String invCreditNoteSnack(String number) {
+    return 'Credit note $number created';
+  }
+
+  @override
+  String get invRefundOutside => 'Refund is arranged outside the app.';
+
+  @override
+  String invCreditedBy(String number) {
+    return 'Credited by credit note $number';
+  }
+
+  @override
+  String invCreditFor(String number) {
+    return 'Credit note for invoice $number';
+  }
+
+  @override
+  String get invOpenCreditNote => 'View credit note';
+
+  @override
+  String invOpenOriginal(String number) {
+    return 'View invoice $number';
+  }
+
+  @override
+  String invReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get invHistoryTitle => 'History';
+
+  @override
+  String invTlSent(String date) {
+    return 'Sent on $date';
+  }
+
+  @override
+  String invTlNotice(String date) {
+    return 'Employer says they paid ($date)';
+  }
+
+  @override
+  String invTlCancelled(String date) {
+    return 'Cancelled on $date';
+  }
+
+  @override
+  String get invSellerNoticeTitle => 'The employer says they paid';
+
+  @override
+  String get invSellerNoticeBody =>
+      'Check your bank. Mark the invoice as paid when the money has arrived.';
+
+  @override
+  String get invPaymentStatusSent => 'Awaiting payment';
+
+  @override
+  String get invDetailLoadMissing => 'This invoice is not available.';
+
+  @override
+  String invPayBlockTitle(String name) {
+    return 'Pay $name directly';
+  }
+
+  @override
+  String get invPayBlockTitleNoName => 'Pay the freelancer directly';
+
+  @override
+  String get invAmountLabel => 'Amount';
+
+  @override
+  String get invIbanLabel => 'IBAN';
+
+  @override
+  String get invBicLabel => 'BIC';
+
+  @override
+  String get invAccountHolderLabel => 'In the name of';
+
+  @override
+  String get invPayRefLabel => 'Payment reference';
+
+  @override
+  String get invCopyIban => 'Copy IBAN';
+
+  @override
+  String get invCopyRef => 'Copy reference';
+
+  @override
+  String get invCopied => 'Copied';
+
+  @override
+  String get invIPaid => 'I\'ve paid, tell the freelancer';
+
+  @override
+  String get invIPaidTitle => 'Tell the freelancer you paid?';
+
+  @override
+  String get invIPaidBody =>
+      'Only tap this after you paid the freelancer directly. They get a message and mark the invoice as paid when the money arrives. HupWorks does not process payments.';
+
+  @override
+  String get invIPaidConfirm => 'Send notice';
+
+  @override
+  String get invIPaidSnack => 'The freelancer has been notified';
+
+  @override
+  String invIPaidDone(String date) {
+    return 'You told the freelancer you paid on $date.';
+  }
+
+  @override
+  String invPaidByFreelancer(String date) {
+    return 'The freelancer marked this invoice as paid on $date.';
+  }
+
+  @override
+  String get invCancelledEmployer =>
+      'This invoice was cancelled. You do not have to pay it.';
+
+  @override
+  String get invCreditNoteEmployer =>
+      'This credit note cancels an invoice. Nothing to pay.';
+
+  @override
+  String invSendTitle(String name) {
+    return 'Send invoice to $name?';
+  }
+
+  @override
+  String get invSendBody =>
+      'You cannot edit it after sending. Fix mistakes with a credit note. The invoice number is assigned now.';
+
+  @override
+  String invSendTotalLine(String amount) {
+    return 'Total: $amount';
+  }
+
+  @override
+  String invSendDueLine(String term) {
+    return 'Payment term: $term';
+  }
+
+  @override
+  String get invSendConfirm => 'Send';
+
+  @override
+  String get invSendFailed => 'Not sent. Nothing was changed. Try again.';
+
+  @override
+  String invSentSnack(String number) {
+    return 'Invoice $number sent';
+  }
+
+  @override
+  String get invSentNoChat =>
+      'Invoice sent. The chat message could not be posted, the employer was notified.';
+
+  @override
+  String invCardTitle(String number) {
+    return 'Invoice $number';
+  }
+
+  @override
+  String invCardCreditTitle(String number) {
+    return 'Credit note $number';
+  }
+
+  @override
+  String invCardDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get invCardView => 'View invoice';
+
+  @override
+  String get invCardViewCredit => 'View credit note';
+
+  @override
+  String invCardPaidOn(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get invClientEmptyTitle => 'No invoice yet';
+
+  @override
+  String get invClientEmptyBody =>
+      'Your freelancer can send an invoice here after the work is done.';
+
+  @override
+  String invFromSeller(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get invNotifTitleInvoice => 'New invoice';
+
+  @override
+  String invNotifBodyInvoice(String name, String number, String amount) {
+    return '$name sent you invoice $number of $amount.';
+  }
+
+  @override
+  String get invNotifTitlePaid => 'Invoice marked as paid';
+
+  @override
+  String invNotifBodyPaid(String number) {
+    return 'Invoice $number was marked as paid by the freelancer (payment happens outside the app).';
+  }
+
+  @override
+  String get invNotifTitleNotice => 'Employer says they paid';
+
+  @override
+  String invNotifBodyNotice(String name, String number) {
+    return '$name says invoice $number is paid. Check your bank and mark it as paid.';
+  }
+
+  @override
+  String get invNotifTitleCredit => 'Credit note';
+
+  @override
+  String invNotifBodyCredit(String number, String creditNumber, String amount) {
+    return 'Invoice $number was cancelled. Credit note $creditNumber of $amount.';
+  }
+
+  @override
+  String get pdfInvoiceTitle => 'INVOICE';
+
+  @override
+  String get pdfCreditTitle => 'CREDIT NOTE';
+
+  @override
+  String pdfInvoiceNumber(String value) {
+    return 'Invoice number: $value';
+  }
+
+  @override
+  String pdfCreditNumber(String value) {
+    return 'Credit note number: $value';
+  }
+
+  @override
+  String pdfInvoiceDate(String value) {
+    return 'Invoice date: $value';
+  }
+
+  @override
+  String pdfPeriod(String value) {
+    return 'Delivery date/period: $value';
+  }
+
+  @override
+  String pdfDueDate(String value) {
+    return 'Due date: $value';
+  }
+
+  @override
+  String get pdfBillTo => 'Bill to';
+
+  @override
+  String get pdfColDescription => 'Description';
+
+  @override
+  String get pdfColQuantity => 'Quantity';
+
+  @override
+  String get pdfColPrice => 'Price';
+
+  @override
+  String get pdfColVat => 'VAT';
+
+  @override
+  String get pdfColAmount => 'Amount (excl.)';
+
+  @override
+  String pdfVatLine(String rate, String net) {
+    return 'VAT $rate% over $net';
+  }
+
+  @override
+  String pdfTaxLine(String label, String rate, String net) {
+    return '$label $rate% over $net';
+  }
+
+  @override
+  String pdfTaxIdLine(String value) {
+    return 'Tax ID: $value';
+  }
+
+  @override
+  String get pdfPaymentHeading => 'Payment';
+
+  @override
+  String pdfPayInstruction(
+      String days, String iban, String name, String number) {
+    return 'Please pay within $days days to IBAN $iban, in the name of $name, quoting invoice number $number.';
+  }
+
+  @override
+  String pdfBicLine(String value) {
+    return 'BIC: $value';
+  }
+
+  @override
+  String pdfCreditRegards(String number) {
+    return 'Regarding invoice $number';
+  }
+
+  @override
+  String get pdfMadeWith =>
+      'This document was created with HupWorks. HupWorks does not process payments: pay the freelancer directly.';
+
+  @override
+  String pdfFileInvoice(String number) {
+    return 'Invoice-$number.pdf';
+  }
+
+  @override
+  String pdfFileCredit(String number) {
+    return 'Credit-note-$number.pdf';
+  }
+
+  @override
+  String get pdfTotal => 'Total';
+
+  @override
+  String pdfReference(String value) {
+    return 'Reference: $value';
+  }
+
+  @override
+  String get invSendUnknown =>
+      'We could not confirm whether the invoice was sent. Check your invoice list before trying again.';
+
+  @override
+  String get invLocalNewInvoice => 'You have a new invoice';
+
+  @override
+  String get invLocalPaid => 'An invoice was marked as paid';
+
+  @override
+  String get invLocalNotice => 'An employer says they paid';
+
+  @override
+  String get invLocalCredit => 'You have a new credit note';
+
+  @override
+  String get invLocalBody => 'Open HupWorks to view it.';
+
+  @override
+  String pdfCreditRegardsDate(String number, String date) {
+    return 'Regarding invoice $number of $date';
+  }
+
+  @override
+  String pdfCreditDate(String value) {
+    return 'Credit note date: $value';
+  }
+
+  @override
+  String get pdfPayAmount => 'Amount';
+
+  @override
+  String get pdfPayIban => 'IBAN';
+
+  @override
+  String get pdfPayHolder => 'In the name of';
+
+  @override
+  String get pdfPayBic => 'BIC';
+
+  @override
+  String get pdfPayRef => 'Payment reference';
+
+  @override
+  String get pdfPayDue => 'Due date';
+
+  @override
+  String get pdfMadeWithCredit =>
+      'This document was created with HupWorks. HupWorks does not process payments.';
+
+  @override
+  String get invOverdueWord => 'Overdue';
+
+  @override
+  String get reviewSkip => 'Skip';
+
+  @override
+  String get reviewPublishedSnack => 'Thanks! Your review is published.';
+
+  @override
+  String get deliveryNoteOptional => 'Delivery note (optional)';
+
+  @override
+  String get deliveryNoteHint => 'Leave empty to send “Work finished.”';
+
+  @override
+  String get deliveryDefaultMessage => 'Work finished.';
+
+  @override
+  String chatPreferredContact(String label) {
+    return 'Prefers messages $label';
+  }
+
+  @override
+  String get chatPreferredInWindow => 'You are in a preferred window.';
+
+  @override
+  String get chatPreferredOutsideWindow =>
+      'Outside preferred hours. You can still message.';
+
+  @override
+  String get contactBlockedByMe =>
+      'You blocked this person. Unblock them to send messages again.';
+
+  @override
+  String get unblockSuccess => 'User unblocked';
+
+  @override
+  String unblockConfirmTitle(String name) {
+    return 'Unblock $name?';
+  }
+
+  @override
+  String get unblockConfirmBody => 'Your block will be removed.';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatPhotoOpen => 'Open photo';
+
+  @override
+  String get chatPhotoLoadFailed => 'This photo could not be loaded.';
+
+  @override
+  String get attendanceShiftDone => 'You\'re done for this shift.';
+
+  @override
+  String get attendanceNotClockedIn => 'You are not clocked in yet.';
+
+  @override
+  String get attendanceAlreadyClockedIn =>
+      'You are already clocked in. Clock out first.';
+
+  @override
+  String get guideApplyMessageOptionalDesc => 'Say why you fit. Optional.';
+
+  @override
+  String chatPreviewApplication(String title) {
+    return 'Application for \"$title\"';
+  }
+
+  @override
+  String chatPreviewBid(String title) {
+    return 'New bid for \"$title\"';
+  }
+
+  @override
+  String chatPreviewCounter(String title) {
+    return 'Counter offer for \"$title\"';
   }
 }

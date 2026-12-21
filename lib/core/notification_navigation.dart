@@ -3,6 +3,7 @@ import 'package:freelancer/data/models/notification_model.dart';
 import 'package:freelancer/l10n/l10n.dart';
 import 'package:freelancer/router/route_names.dart';
 import 'package:freelancer/core/utils/chat_navigation.dart';
+import 'package:freelancer/services/invoice_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -55,8 +56,12 @@ class NotificationNavigation {
         case 'hire_onboarding':
           await _openOrder(context, role: role, orderId: refId);
           return;
-        case 'attendance':
         case 'hour_report':
+          // reference_id = order id; the Accept/Decline buttons live on the
+          // contract page for both roles.
+          await _openOrder(context, role: role, orderId: refId);
+          return;
+        case 'attendance':
           await _openAttendance(context, role: role, orderId: refId);
           return;
         case 'job_offer':
@@ -72,6 +77,20 @@ class NotificationNavigation {
           return;
         case 'review':
           await _openOrder(context, role: role, orderId: refId);
+          return;
+        case 'invoice':
+        case 'invoice_paid':
+        case 'invoice_paid_notice':
+        case 'credit_note':
+          // reference_id = invoice / credit note id. Refetch first so the
+          // screen never shows a stale status (the views are not realtime).
+          InvoiceService.notifyChanged();
+          if (!context.mounted) return;
+          context.push(
+            role == NotificationUserRole.seller
+                ? AppRoutes.sellerInvoiceOf(refId)
+                : AppRoutes.clientInvoiceOf(refId),
+          );
           return;
         case 'message':
           await openChatFromNotification(

@@ -72,14 +72,28 @@ class _OnBoardState extends State<OnBoard> {
     ];
   }
 
+  /// Scrollable page body: identical to the old fixed Column when it fits
+  /// (Spacers still centre the content), scrolls instead of overflowing at
+  /// large text scale.
+  Widget _scrollablePage(Widget Function() column) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 28),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: column()),
+        ),
+      ),
+    );
+  }
+
   Widget _buildLanguagePage(LocaleController localeController) {
     return ListenableBuilder(
       listenable: localeController,
       builder: (context, _) {
         final l10n = context.l10n;
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
-          child: Column(
+        return _scrollablePage(
+          () => Column(
             children: [
               const Spacer(flex: 1),
               Icon(
@@ -127,9 +141,8 @@ class _OnBoardState extends State<OnBoard> {
   }
 
   Widget _buildContentPage(_OnboardPageData page, AppLocalizations l10n) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Column(
+    return _scrollablePage(
+      () => Column(
         children: [
           const Spacer(flex: 1),
           Image.asset(

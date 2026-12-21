@@ -1,3 +1,4 @@
+import 'package:freelancer/core/utils/contract_text.dart';
 import 'package:freelancer/screen/widgets/label_value_row.dart';
 import 'package:freelancer/core/chat/chat_contact_policy.dart';
 import 'package:freelancer/core/guide/guide_anchor.dart';
@@ -5,6 +6,7 @@ import 'package:freelancer/core/guide/guide_host.dart';
 import 'package:freelancer/core/guide/guide_info_button.dart';
 import 'package:freelancer/core/guide/guide_step.dart';
 import 'package:freelancer/l10n/l10n.dart';
+import 'package:freelancer/l10n/l10n_labels.dart';
 import 'package:freelancer/core/widgets/empty_state_widget.dart';
 import 'package:freelancer/core/widgets/rubik_refresh_indicator.dart';
 import 'package:freelancer/core/widgets/loading_widget.dart';
@@ -497,8 +499,8 @@ class _JobDetailsState extends State<JobDetails> with GuideHost<JobDetails> {
     if (!mounted) return;
     final l10n = context.l10n;
     final sellerName = seller?['name'] ?? l10n.thisFreelancer;
-    final priceLabel = JobPostsService.formatOfferAmountShort(
-        offer['price'], offer['price_basis']);
+    final priceLabel =
+        L10nLabels.offerAmountShort(l10n, offer['price'], offer['price_basis']);
     final accepted = JobPostsService.countAcceptedOffers(_offers);
     final unlimited =
         JobPostsService.workersNeededIsUnlimited(_jobPost?['workers_needed']);
@@ -752,7 +754,7 @@ class _JobDetailsState extends State<JobDetails> with GuideHost<JobDetails> {
                         if (budgetMin != null || budgetMax != null) ...[
                           _buildRow(
                               l10n.budgetLabel,
-                              JobPostsService.formatBudgetRange(budgetMin,
+                              L10nLabels.budgetRange(l10n, budgetMin,
                                   budgetMax, _jobPost?['budget_basis'])),
                           const SizedBox(height: 8.0),
                         ],
@@ -887,7 +889,7 @@ class _JobDetailsState extends State<JobDetails> with GuideHost<JobDetails> {
                                                         ),
                                                       ),
                                                       Text(
-                                                        '${JobPostsService.formatOfferAmountShort(offer['price'], offer['price_basis'])} • ${JobOfferDelivery.formatLabel(offer['delivery_time'], offer['delivery_time_unit'])}',
+                                                        '${L10nLabels.offerAmountShort(context.l10n, offer['price'], offer['price_basis'])} • ${ContractText.localizeLegacy(context.l10n, JobOfferDelivery.formatLabel(offer['delivery_time'], offer['delivery_time_unit']))}',
                                                         style:
                                                             kTextStyle.copyWith(
                                                           color: kSubTitleColor,

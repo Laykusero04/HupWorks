@@ -48,6 +48,10 @@ class FreelancerPublicProfile extends StatefulWidget {
 class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
   Map<String, dynamic>? _profile;
   bool _contactBlocked = false;
+
+  /// First active service of this freelancer, loaded together with the rest so
+  /// the first painted frame already shows the right buttons.
+  String? _serviceId;
   List<Map<String, dynamic>> _reviews = [];
   SellerWorkTrust _workTrust = SellerWorkTrust.empty;
   bool _isLoading = true;
@@ -70,6 +74,9 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
             .then((v) => v)
             .catchError((_) => false),
         SavedTalentService.isSaved(widget.sellerId).catchError((_) => false),
+        ClientHomeService.getFirstActiveServiceIdForSeller(widget.sellerId)
+            .then<String?>((v) => v)
+            .catchError((_) => null),
       ]);
       if (!mounted) return;
       setState(() {
@@ -80,6 +87,7 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
         _workTrust = results[2] as SellerWorkTrust;
         _contactBlocked = results[3] as bool;
         _isSaved = results[4] as bool;
+        _serviceId = results[5] as String?;
         _isLoading = false;
       });
     } catch (e) {
@@ -122,16 +130,9 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
   }
 
   Future<void> _openService() async {
-    final serviceId = await ClientHomeService.getFirstActiveServiceIdForSeller(
-        widget.sellerId);
-    if (!mounted) return;
-    if (serviceId != null) {
-      await ClientServiceDetails(serviceId: serviceId).launch(context);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.noActiveServiceListing)),
-      );
-    }
+    final serviceId = _serviceId;
+    if (serviceId == null) return;
+    await ClientServiceDetails(serviceId: serviceId).launch(context);
   }
 
   Future<void> _handleMessage() async {
@@ -204,8 +205,10 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
     final verificationStatus = VerificationService.statusFromProfile(_profile);
     final verificationScore = VerificationService.scoreFromProfile(_profile);
     final about = ProfileService.sellerAboutFromProfile(_profile!);
-    final address = ProfileService.sellerAddressFromProfile(_profile!);
-    final age = ProfileService.sellerAgeFromProfile(_profile!);
+    // Public view: city/country only (never a street address) and age only when
+    // the freelancer opted in (server-provided age_years).
+    final address = ProfileService.publicLocationFromProfile(_profile!);
+    final age = ProfileService.publicAgeFromProfile(_profile!);
     final skills = ProfileService.sellerSkillsFromProfile(_profile!);
     final reviewStats = ProfileService.resolveReviewDisplay(
       profile: _profile,
@@ -377,21 +380,52 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
               Row(
                 children: [
                   Expanded(
-                    child: SizedBox(
-                      height: 44,
+                    child: FilledButton(
+                      onPressed: _contactBlocked ? null : _handleMessage,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: brand,
+                        foregroundColor: kWhite,
+                        // Blocked: grey fill with dark text (readable).
+                        disabledBackgroundColor: const Color(0xFFE5E7EB),
+                        disabledForegroundColor: kNeutralColor,
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: Text(
+                        _contactBlocked
+                            ? l10n.contactBlockedShort
+                            : l10n.message,
+                        textAlign: TextAlign.center,
+                        style: kTextStyle.copyWith(
+                          color: _contactBlocked ? kNeutralColor : kWhite,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Only freelancers with an active service listing.
+                  if (_serviceId != null) ...[
+                    const SizedBox(width: 12),
+                    Expanded(
                       child: OutlinedButton(
-                        onPressed: _contactBlocked ? null : _handleMessage,
+                        onPressed: _openService,
                         style: OutlinedButton.styleFrom(
                           foregroundColor: brand,
                           side: BorderSide(color: brand),
+                          minimumSize: const Size(48, 48),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 10),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: Text(
-                          _contactBlocked
-                              ? l10n.contactBlockedShort
-                              : l10n.message,
+                          l10n.viewServices,
+                          textAlign: TextAlign.center,
                           style: kTextStyle.copyWith(
                             color: brand,
                             fontWeight: FontWeight.w600,
@@ -399,29 +433,7 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: SizedBox(
-                      height: 44,
-                      child: FilledButton(
-                        onPressed: _openService,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: brand,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: Text(
-                          l10n.viewServices,
-                          style: kTextStyle.copyWith(
-                            color: kWhite,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  ],
                 ],
               ),
               if (bio != null && bio.trim().isNotEmpty) ...[
@@ -487,7 +499,7 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
                       if (age != null)
                         _detailRow(l10n.ageLabel, l10n.ageYearsOld(age)),
                       if (address != null && address.isNotEmpty)
-                        _detailRow(l10n.address, address),
+                        _detailRow(l10n.locationLabel, address),
                     ],
                   ),
                 ),
@@ -500,17 +512,22 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Text(
-                    l10n.reviews,
-                    style: kTextStyle.copyWith(
-                      color: brand,
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: Text(
+                      l10n.reviews,
+                      style: kTextStyle.copyWith(
+                        color: brand,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                  const Spacer(),
-                  Text(
-                    l10n.countTotal(reviewCount),
-                    style: kTextStyle.copyWith(color: kLightNeutralColor),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.countTotal(reviewCount),
+                      textAlign: TextAlign.end,
+                      style: kTextStyle.copyWith(color: kLightNeutralColor),
+                    ),
                   ),
                 ],
               ),
@@ -558,9 +575,14 @@ class _FreelancerPublicProfileState extends State<FreelancerPublicProfile> {
             ),
           ),
           const SizedBox(height: 1),
-          Text(
-            label,
-            style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 11),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              softWrap: false,
+              style: kTextStyle.copyWith(color: kSubTitleColor, fontSize: 11),
+            ),
           ),
         ],
       ),

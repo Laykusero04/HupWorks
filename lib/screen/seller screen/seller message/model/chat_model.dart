@@ -50,6 +50,9 @@ class Message {
   final DateTime createdAt;
   final String messageType;
   final String? jobOfferId;
+
+  /// Invoice or credit note id for message types `invoice` / `credit_note`.
+  final String? invoiceId;
   final Map<String, dynamic>? sender;
 
   Message({
@@ -62,6 +65,7 @@ class Message {
     required this.createdAt,
     this.messageType = 'text',
     this.jobOfferId,
+    this.invoiceId,
     this.sender,
   });
 
@@ -76,6 +80,7 @@ class Message {
       createdAt: DateTime.parse(map['created_at'] as String),
       messageType: (map['message_type'] as String?) ?? 'text',
       jobOfferId: map['job_offer_id'] as String?,
+      invoiceId: map['invoice_id'] as String?,
       sender: map['sender'] != null
           ? Map<String, dynamic>.from(map['sender'])
           : null,
@@ -84,6 +89,12 @@ class Message {
 
   bool get isJobOfferMessage =>
       messageType == 'job_offer' || messageType == 'counter_offer';
+
+  /// Invoice / credit note card (plain text fallback for older builds is the
+  /// server-written `content`). Unknown types still render as text.
+  bool get isInvoiceMessage =>
+      (messageType == 'invoice' || messageType == 'credit_note') &&
+      invoiceId != null;
 
   bool isMine(String currentUserId) => senderId == currentUserId;
 

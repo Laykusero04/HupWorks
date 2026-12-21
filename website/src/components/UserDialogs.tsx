@@ -11,6 +11,7 @@ import {
   type ContractRow,
 } from '../lib/adminApi'
 import { ago, dateLabel, errorText, isBlocked, money, roleLabel } from '../lib/format'
+import { contractStatus } from '../lib/reports'
 import { useAdminData } from './AdminData'
 import { StatusAlert } from './StatusAlert'
 import { Facts, StatusTag } from './ui'
@@ -252,23 +253,6 @@ const CANCEL_REASON: Record<string, string> = {
   personal_emergency: 'Personal emergency',
   client_issue: 'Problem with the employer',
   other: 'Other reason',
-}
-
-export function contractStatus(c: ContractRow): [string, string] {
-  switch (c.status) {
-    case 'completed':
-      return c.payment_received_at ? ['Finished and paid', 'hw-ok'] : ['Finished, payment not confirmed', 'hw-wait']
-    case 'cancellation_requested':
-      return ['Wants to cancel', 'hw-wait']
-    case 'delivered':
-      return ['Work done, waiting for the employer', 'hw-ok']
-    case 'active':
-      return ['In progress', 'hw-ok']
-    case 'cancelled':
-      return ['Cancelled', '']
-    default:
-      return ['Not started', '']
-  }
 }
 
 function Contact({ person }: { person: ContractPerson | null }) {

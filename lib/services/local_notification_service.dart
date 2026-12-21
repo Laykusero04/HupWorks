@@ -2,8 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:freelancer/core/notifications/notification_payload.dart';
+import 'package:freelancer/core/notifications/notification_text.dart';
+import 'package:freelancer/l10n/app_localizations.dart';
+import 'package:freelancer/services/invoice_service.dart';
+import 'package:intl/intl.dart';
 import 'package:freelancer/core/notifications/push_notification_prefs.dart';
 import 'package:freelancer/core/utils/app_logger.dart';
 import 'package:freelancer/data/models/notification_model.dart';
@@ -143,6 +148,27 @@ class LocalNotificationService {
   Future<void> show(AppNotification notification) async {
     if (!_initialized) return;
     if (!await PushNotificationPrefs.isEnabled()) return;
+
+    // Invoice notifications: generic localised text only (no name, number or
+    // amount on the lock screen). The tap payload carries the same text.
+    if (InvoiceService.isInvoiceNotificationType(notification.type)) {
+      final lang =
+          (Intl.defaultLocale ?? '').startsWith('nl') ? 'nl' : 'en';
+      final g = genericInvoiceNotificationText(
+          lookupAppLocalizations(Locale(lang)), notification.type);
+      if (g != null) {
+        notification = AppNotification(
+          id: notification.id,
+          userId: notification.userId,
+          title: g.title,
+          body: g.body,
+          type: notification.type,
+          referenceId: notification.referenceId,
+          read: notification.read,
+          createdAt: notification.createdAt,
+        );
+      }
+    }
 
     final payload = NotificationPayload.fromNotification(notification);
     final id = notification.id.hashCode & 0x7fffffff;

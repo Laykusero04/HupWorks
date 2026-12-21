@@ -99,13 +99,26 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
   bool _loading = true;
   bool _submitting = false;
   bool _hasOpenObligation = false;
+
+  /// Off by default: a report must be something the user chose to send.
   bool _alsoReportPayment = false;
   List<String> _openOrderIds = const [];
+  final _reportController = TextEditingController();
+  String? _reportError;
+
+  /// Set once the block is saved, so a retry only sends the report again.
+  BlockResult? _blockResult;
 
   @override
   void initState() {
     super.initState();
     _loadObligation();
+  }
+
+  @override
+  void dispose() {
+    _reportController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadObligation() async {
@@ -115,7 +128,6 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
       setState(() {
         _openOrderIds = ids;
         _hasOpenObligation = ids.isNotEmpty;
-        _alsoReportPayment = ids.isNotEmpty;
         _loading = false;
       });
     } catch (_) {
@@ -126,12 +138,25 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
 
   Future<void> _confirmBlock() async {
     if (_submitting) return;
-    setState(() => _submitting = true);
     final l10n = context.l10n;
+    final details = _reportController.text.trim();
+    if (_alsoReportPayment && details.length < 10) {
+      setState(() => _reportError = l10n.reportDetailsTooShort);
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _reportError = null;
+    });
     try {
-      final result = await BlockService.blockUser(
-        blockedUserId: widget.blockedUserId,
-      );
+      var result = _blockResult;
+      if (result == null) {
+        result = await BlockService.blockUser(
+          blockedUserId: widget.blockedUserId,
+        );
+        _blockResult = result;
+        widget.onBlocked?.call();
+      }
 
       if (_alsoReportPayment) {
         final orderId = widget.orderId?.trim().isNotEmpty == true
@@ -139,30 +164,34 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
             : (result.openOrderIds.isNotEmpty
                 ? result.openOrderIds.first
                 : (_openOrderIds.isNotEmpty ? _openOrderIds.first : null));
-        final name = widget.blockedUserName?.trim();
         try {
           await ReportService.createReport(
             reportedUserId: widget.blockedUserId,
             reason: 'Payment or contract dispute',
-            details: name == null || name.isEmpty
-                ? 'Blocked user while an open or unpaid job may still exist. Please review payment status.'
-                : 'Blocked $name while an open or unpaid job may still exist. Please review payment status.',
+            details: details,
             orderId: orderId,
           );
         } catch (_) {
-          // Block already succeeded; report is best-effort for PoC.
+          // The block is saved. Keep the text on screen so it can be resent.
+          if (!mounted) return;
+          setState(() {
+            _submitting = false;
+            _reportError = l10n.blockReportFailed;
+          });
+          return;
         }
       }
 
       if (!mounted) return;
       final open = result.hasOpenObligation || _hasOpenObligation;
       final messenger = ScaffoldMessenger.maybeOf(context);
-      widget.onBlocked?.call();
       finish(context);
+      final blocked =
+          open ? l10n.blockSuccessOpenObligation : l10n.blockSuccess;
       messenger?.showSnackBar(
         SnackBar(
           content: Text(
-            open ? l10n.blockSuccessOpenObligation : l10n.blockSuccess,
+            _alsoReportPayment ? '$blocked ${l10n.reportSubmitted}' : blocked,
           ),
         ),
       );
@@ -233,9 +262,12 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 value: _alsoReportPayment,
-                onChanged: _submitting
+                onChanged: _submitting || _blockResult != null
                     ? null
-                    : (v) => setState(() => _alsoReportPayment = v ?? false),
+                    : (v) => setState(() {
+                          _alsoReportPayment = v ?? false;
+                          _reportError = null;
+                        }),
                 title: Text(
                   l10n.blockAlsoReportPayment,
                   style: kTextStyle.copyWith(
@@ -244,6 +276,33 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
                   ),
                 ),
               ),
+              if (_alsoReportPayment) ...[
+                const SizedBox(height: 12.0),
+                TextField(
+                  controller: _reportController,
+                  enabled: !_submitting,
+                  keyboardType: TextInputType.multiline,
+                  minLines: 3,
+                  maxLines: 5,
+                  cursorColor: kNeutralColor,
+                  onChanged: (value) {
+                    if (_reportError != null && value.trim().length >= 10) {
+                      setState(() => _reportError = null);
+                    }
+                  },
+                  decoration: kInputDecoration.copyWith(
+                    labelText: l10n.reportAdditionalInfo,
+                    labelStyle: kTextStyle.copyWith(color: kNeutralColor),
+                    hintText: l10n.reportEnterInformation,
+                    hintStyle: kTextStyle.copyWith(color: kSubTitleColor),
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    border: const OutlineInputBorder(),
+                    alignLabelWithHint: true,
+                    errorText: _reportError,
+                    errorMaxLines: 4,
+                  ),
+                ),
+              ],
             ],
             const SizedBox(height: 16.0),
             Row(
@@ -261,7 +320,9 @@ class _BlockingReasonPopUpState extends State<BlockingReasonPopUp> {
                   child: Button(
                     containerBg: kPrimaryFill,
                     borderColor: Colors.transparent,
-                    buttonText: _submitting ? '…' : l10n.block,
+                    buttonText: _submitting
+                        ? '…'
+                        : (_blockResult == null ? l10n.block : l10n.retry),
                     textColor: kWhite,
                     onPressed: _submitting || _loading ? () {} : _confirmBlock,
                   ),

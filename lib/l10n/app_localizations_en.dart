@@ -1026,6 +1026,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Also report a payment or contract dispute';
 
   @override
+  String get blockReportFailed =>
+      'The user is blocked, but your report wasn\'t sent. Try again.';
+
+  @override
   String get blockSuccess => 'User blocked';
 
   @override

@@ -407,6 +407,7 @@
   "blockUserBody": "You won’t see each other for new work or messages. Existing chat history stays visible.",
   "blockUserBodyOpenObligation": "You still have an open or unpaid job together. Blocking won’t cancel payment rights — you can both finish the job, confirm payment, and report a dispute.",
   "blockAlsoReportPayment": "Also report a payment or contract dispute",
+  "blockReportFailed": "The user is blocked, but your report wasn't sent. Try again.",
   "blockSuccess": "User blocked",
   "blockSuccessOpenObligation": "User blocked. You can still manage your open job and payment.",
   "contactBlocked": "Messaging is unavailable while a block is active. Finish or settle any open job first.",

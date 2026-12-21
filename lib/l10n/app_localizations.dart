@@ -1978,6 +1978,12 @@ abstract class AppLocalizations {
   /// **'Also report a payment or contract dispute'**
   String get blockAlsoReportPayment;
 
+  /// No description provided for @blockReportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The user is blocked, but your report wasn\'t sent. Try again.'**
+  String get blockReportFailed;
+
   /// No description provided for @blockSuccess.
   ///
   /// In en, this message translates to:

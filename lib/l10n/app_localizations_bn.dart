@@ -1027,6 +1027,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'পেমেন্ট বা চুক্তি সংক্রান্ত বিরোধও রিপোর্ট করুন';
 
   @override
+  String get blockReportFailed =>
+      'ব্যবহারকারী ব্লক হয়েছে, কিন্তু আপনার রিপোর্ট পাঠানো যায়নি। আবার চেষ্টা করুন।';
+
+  @override
   String get blockSuccess => 'ব্যবহারকারী ব্লক হয়েছে';
 
   @override

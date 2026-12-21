@@ -1033,6 +1033,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ook een betalings- of contractgeschil melden';
 
   @override
+  String get blockReportFailed =>
+      'De gebruiker is geblokkeerd, maar je melding is niet verzonden. Probeer het opnieuw.';
+
+  @override
   String get blockSuccess => 'Gebruiker geblokkeerd';
 
   @override

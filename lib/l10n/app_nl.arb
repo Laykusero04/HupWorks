@@ -334,6 +334,7 @@
   "blockUserBody": "Jullie zien elkaar niet meer voor nieuw werk of berichten. Bestaande chatgeschiedenis blijft zichtbaar.",
   "blockUserBodyOpenObligation": "Jullie hebben nog een open of onbetaalde klus samen. Blokkeren annuleert geen betalingsrechten — jullie kunnen de klus afronden, betaling bevestigen en een geschil melden.",
   "blockAlsoReportPayment": "Ook een betalings- of contractgeschil melden",
+  "blockReportFailed": "De gebruiker is geblokkeerd, maar je melding is niet verzonden. Probeer het opnieuw.",
   "blockSuccess": "Gebruiker geblokkeerd",
   "blockSuccessOpenObligation": "Gebruiker geblokkeerd. Je kunt je open klus en betaling nog beheren.",
   "contactBlocked": "Berichten zijn niet beschikbaar zolang een blokkade actief is. Rond eerst een open klus af.",

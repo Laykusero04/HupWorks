@@ -31,6 +31,7 @@ export type Event =
   | { kind: 'query'; table: string; op: QueryRec['op']; filters: Filter[]; payload: unknown; mode: QueryRec['mode'] }
   | { kind: 'rpc'; name: string; args: unknown }
   | { kind: 'storage.remove'; bucket: string; paths: unknown }
+  | { kind: 'auth.admin.getUserById'; id: string }
   | { kind: 'auth.admin.deleteUser'; id: string }
   | { kind: 'auth.admin.updateUserById'; id: string; attrs: unknown }
 
@@ -55,7 +56,7 @@ export type FakeConfig = {
   /** Override rpc(). Return undefined to fall through. */
   rpc?: (name: string, args: unknown) => Result | undefined
   /** Override auth.admin.* calls. Return undefined to fall through. */
-  authAdmin?: (kind: 'deleteUser' | 'updateUserById', args: unknown[]) => Result | undefined
+  authAdmin?: (kind: 'deleteUser' | 'updateUserById' | 'getUserById', args: unknown[]) => Result | undefined
 }
 
 export type Fake = { events: Event[]; clientOptions: unknown[] }
@@ -198,6 +199,10 @@ export function installFake(cfg: FakeConfig = {}): Fake {
         return cfg.getUser ? await cfg.getUser(token) : defaultGetUser(token)
       },
       admin: {
+        async getUserById(id: string) {
+          events.push({ kind: 'auth.admin.getUserById', id })
+          return cfg.authAdmin?.('getUserById', [id]) ?? { data: { user: { id, banned_until: null } }, error: null }
+        },
         async deleteUser(id: string) {
           events.push({ kind: 'auth.admin.deleteUser', id })
           const o = cfg.authAdmin?.('deleteUser', [id])

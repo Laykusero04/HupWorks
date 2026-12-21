@@ -2,23 +2,43 @@ import { useEffect, useRef, useState } from 'react'
 import { Button, Dropdown, Nav, Offcanvas } from 'react-bootstrap'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import type { AdminOverview } from '../lib/adminApi'
+import { AdminDataProvider, useAdminData } from './AdminData'
 
-const nav = [
-  { to: '/', label: 'Overview', end: true, icon: 'bi-speedometer2' },
-  { to: '/verification', label: 'Seller verification', icon: 'bi-shield-check' },
+type NavItem = {
+  to: string
+  label: string
+  icon: string
+  end?: boolean
+  count?: (o: AdminOverview) => number
+}
+
+const nav: NavItem[] = [
+  { to: '/', label: 'Home', end: true, icon: 'bi-house' },
+  { to: '/people', label: 'Check people', icon: 'bi-shield-check', count: (o) => o.peopleWaiting },
+  { to: '/reports', label: 'Reports', icon: 'bi-flag', count: (o) => o.openReports },
   {
-    to: '/employer-verification',
-    label: 'Employer verification',
-    icon: 'bi-building-check',
+    to: '/contracts',
+    label: 'Contracts',
+    icon: 'bi-briefcase',
+    count: (o) => o.unpaidContracts + o.cancelContracts,
   },
-  { to: '/reports', label: 'Reports', icon: 'bi-flag' },
   { to: '/users', label: 'Users', icon: 'bi-people' },
-  { to: '/jobs', label: 'Jobs & orders', icon: 'bi-briefcase' },
-  { to: '/catalog', label: 'Catalog', icon: 'bi-tags' },
+  { to: '/categories', label: 'Categories', icon: 'bi-tags' },
 ]
 
+/** Saves a decision that is still waiting for Undo, then signs out. */
+function useSignOut() {
+  const { signOut } = useAuth()
+  const { flush } = useAdminData()
+  // Never let a slow save block signing out.
+  const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 5000))
+  return () => void Promise.race([flush(), wait()]).then(signOut)
+}
+
 function AccountBlock() {
-  const { email, signOut } = useAuth()
+  const { email } = useAuth()
+  const signOut = useSignOut()
   return (
     <div className="admin-account mt-auto px-2 py-2">
       {email && (
@@ -29,7 +49,7 @@ function AccountBlock() {
       <button
         type="button"
         className="admin-signout admin-nav-link d-flex align-items-center gap-2 border-0"
-        onClick={() => void signOut()}
+        onClick={signOut}
       >
         <i className="bi bi-box-arrow-right" aria-hidden />
         Sign out
@@ -39,6 +59,7 @@ function AccountBlock() {
 }
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+  const { overview } = useAdminData()
   return (
     <div className="d-flex flex-column flex-grow-1 h-100">
       <div className="admin-brand d-flex align-items-center gap-2 px-3 py-3">
@@ -59,7 +80,13 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
           >
             <i className={`bi ${item.icon}`} aria-hidden />
-            {item.label}
+            <span className="flex-grow-1">{item.label}</span>
+            {overview && item.count && item.count(overview) > 0 && (
+              <span className="admin-count">
+                {item.count(overview)}
+                <span className="visually-hidden"> waiting</span>
+              </span>
+            )}
           </Nav.Link>
         ))}
       </Nav>
@@ -69,8 +96,17 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function AdminLayout() {
+  return (
+    <AdminDataProvider>
+      <Shell />
+    </AdminDataProvider>
+  )
+}
+
+function Shell() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { email, signOut } = useAuth()
+  const { email } = useAuth()
+  const signOut = useSignOut()
   const location = useLocation()
   const firstRender = useRef(true)
   const focusAfterClose = useRef(false)
@@ -126,7 +162,7 @@ export function AdminLayout() {
             </Dropdown.Toggle>
             <Dropdown.Menu>
               {email && <Dropdown.ItemText className="text-break">{email}</Dropdown.ItemText>}
-              <Dropdown.Item as="button" type="button" onClick={() => void signOut()}>
+              <Dropdown.Item as="button" type="button" onClick={signOut}>
                 <i className="bi bi-box-arrow-right me-2" aria-hidden />
                 Sign out
               </Dropdown.Item>

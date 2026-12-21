@@ -7,6 +7,7 @@ import { BlockDialog, ContractDialog, UserDialog } from '../components/UserDialo
 import { Empty, RefreshButton, Segments } from '../components/ui'
 import { fetchReports, fetchUser, updateReport, type ReportRow, type ReportTab } from '../lib/adminApi'
 import { ago, errorText, isBlocked, money, roleLabel } from '../lib/format'
+import { automaticAdvice, contractStatus, isAutomatic } from '../lib/reports'
 
 const isOpen = (r: ReportRow) => r.status === 'open' || r.status === 'reviewing'
 
@@ -55,6 +56,7 @@ export function ReportsPage() {
   const inTab = (r: ReportRow) => isOpen(r) === (tab === 'open')
   const report = rows.find((r) => r.id === pickedId) ?? rows[0]
   const next = rows.find((r) => r.id !== report?.id && inTab(r))
+  const automatic = Boolean(report) && isAutomatic(report)
   const reportedId = report?.reported_user_id ?? null
 
   // Is the reported user already blocked? Decides whether "Block" is offered.
@@ -136,6 +138,7 @@ export function ReportsPage() {
                 </span>
                 <span className="hw-mute hw-sm">
                   About {r.reported?.name || r.reported?.email || r.job_title || 'a deleted user'}
+                  {isAutomatic(r) && ', sent automatically'}
                 </span>
               </button>
             ))}
@@ -148,7 +151,18 @@ export function ReportsPage() {
               <h2>{report.reason}</h2>
               <p className="hw-mute hw-sm">Sent {ago(report.created_at)}</p>
             </div>
-            <p className="hw-text">{report.details || 'They didn’t write any details.'}</p>
+            {automatic ? (
+              <div className="hw-box hw-plain">
+                <b>
+                  Sent automatically when {report.reporter?.name || 'a user'} blocked{' '}
+                  {report.reported?.name || 'another user'}.
+                </b>{' '}
+                They still had an unfinished or unpaid job together. Nobody wrote this report, so it
+                doesn’t mean someone did something wrong.
+              </div>
+            ) : (
+              <p className="hw-text">{report.details || 'They didn’t write any details.'}</p>
+            )}
             <div className="hw-docs">
               <Party label="Reported by" person={report.reporter} onOpen={(id) => setDialog({ kind: 'user', id })} />
               <Party
@@ -165,10 +179,12 @@ export function ReportsPage() {
             )}
             {report.pair_blocked && <p className="hw-mute">One of these users has blocked the other in the app.</p>}
             {report.order && (
-              <div className={`hw-box hw-between ${report.unpaid_completed ? 'hw-wait' : 'hw-plain'}`}>
+              <div className="hw-box hw-plain hw-between">
                 <span>
-                  <b>Linked contract:</b> {money(report.order.price)}
-                  {report.unpaid_completed ? ', finished, payment not confirmed' : ''}
+                  <b>Linked contract:</b> {money(report.order.price)}{' '}
+                  <span className={`hw-tag ${contractStatus(report.order)[1]}`}>
+                    {contractStatus(report.order)[0]}
+                  </span>
                 </span>
                 <button
                   type="button"
@@ -178,6 +194,11 @@ export function ReportsPage() {
                   Open contract
                 </button>
               </div>
+            )}
+            {automatic && isOpen(report) && (
+              <p>
+                <b>What to do:</b> {automaticAdvice(report.order)}
+              </p>
             )}
             {!inTab(report) ? (
               <div className="hw-between">

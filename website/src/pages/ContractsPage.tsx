@@ -4,10 +4,11 @@ import { useAdminData } from '../components/AdminData'
 import { LoadingState } from '../components/LoadingState'
 import { PageHeader } from '../components/PageHeader'
 import { StatusAlert } from '../components/StatusAlert'
-import { ContractDialog, contractStatus } from '../components/UserDialogs'
+import { ContractDialog } from '../components/UserDialogs'
 import { Empty, RefreshButton, Segments } from '../components/ui'
 import { fetchContracts, type ContractRow, type ContractTab } from '../lib/adminApi'
 import { ago, errorText, money } from '../lib/format'
+import { contractStatus } from '../lib/reports'
 
 const TEXT: Record<ContractTab, { subtitle: string; when: string; empty: string }> = {
   unpaid: {

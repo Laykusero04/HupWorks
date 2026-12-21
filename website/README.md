@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 — Overview should show **Connected** and live KPI counts.
+Open http://localhost:5173 — Home should show what needs attention, with live counts.
 
 Restart `npm run dev` after any `.env` change.
 
@@ -42,9 +42,9 @@ In **Environment Variables** on the same New Project screen (or Project → Sett
 
 Apply to **Production**, **Preview**, and **Development**.
 
-Then click **Deploy**. After deploy, open the URL and check Overview → Connected.
+Then click **Deploy**. After deploy, open the URL, sign in and check that Home loads.
 
-SPA routes (`/verification`, `/catalog`, …) are handled by `vercel.json` rewrites. Admin APIs run as Vercel serverless functions under `api/admin/`.
+SPA routes (`/people`, `/categories`, …) are handled by `vercel.json` rewrites. Admin APIs run as Vercel serverless functions under `api/admin/`.
 
 ## How Supabase is connected
 
@@ -57,4 +57,5 @@ SPA routes (`/verification`, `/catalog`, …) are handled by `vercel.json` rewri
 ## Notes
 
 - Product blueprint: [`docs/ADMIN_PANEL.md`](../docs/ADMIN_PANEL.md)
-- Routes: Overview, Verification, Reports, Users, Jobs & orders, Catalog
+- Routes: Home, Check people, Reports, Contracts, Users, Categories (old addresses redirect)
+- Accept/Reject and report decisions are held for 7 seconds before saving, so Undo cancels them fully. Don't change Undo to "save, then reverse": an employer's first approval permanently allows posting jobs (migration 0061)

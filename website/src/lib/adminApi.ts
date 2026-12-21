@@ -1,24 +1,12 @@
 import { supabase } from './supabase'
 
-export type AdminHealth = {
-  ok: boolean
-  usingServiceRole?: boolean
-  userReportsReady?: boolean
-  userBlocksReady?: boolean
-  schemaHint?: string | null
-  error?: string
-}
-
 export type AdminOverview = {
   ok: boolean
-  pendingVerification: number
-  pendingIdentity?: number
-  pendingProfilePhoto?: number
-  pendingEmployerVerification?: number
+  peopleWaiting: number
   openReports: number
-  unpaidCompleted: number
+  unpaidContracts: number
+  cancelContracts: number
   activeContracts: number
-  error?: string
 }
 
 export type VerificationProfile = {
@@ -120,6 +108,7 @@ export type ReportRow = {
     seller_id: string
     price: number | null
   } | null
+  job_title?: string | null
   unpaid_completed?: boolean
   pair_blocked?: boolean
 }
@@ -227,10 +216,6 @@ export async function probeAdmin(): Promise<AdminProbe> {
   }
 }
 
-export function fetchHealth() {
-  return getJson<AdminHealth>('/api/admin/health')
-}
-
 export function fetchOverview() {
   return getJson<AdminOverview>('/api/admin/overview')
 }
@@ -247,8 +232,81 @@ export function fetchEmployerVerifications(status = 'pending') {
   )
 }
 
-export function fetchReports() {
-  return getJson<{ ok: boolean; rows: ReportRow[] }>('/api/admin/reports')
+export type ReportTab = 'open' | 'handled'
+
+export function fetchReports(status: ReportTab = 'open') {
+  return getJson<{ ok: boolean; rows: ReportRow[] }>(`/api/admin/reports?status=${status}`)
+}
+
+export function updateReport(id: string, status: 'resolved' | 'dismissed' | 'open') {
+  return postJson<{ ok: boolean; error?: string }>('/api/admin/report-update', { id, status })
+}
+
+export type ContractTab = 'unpaid' | 'cancel' | 'active'
+
+export type ContractPerson = {
+  id: string
+  name: string | null
+  email: string | null
+  phone: string | null
+}
+
+export type ContractRow = {
+  id: string
+  status: string | null
+  price: number | null
+  price_basis: string | null
+  title: string | null
+  created_at: string | null
+  completed_at: string | null
+  payment_received_at: string | null
+  cancellation_requested_at: string | null
+  cancellation_requested_by: string | null
+  cancellation_reason_code: string | null
+  client_id: string
+  seller_id: string
+  employer: ContractPerson | null
+  freelancer: ContractPerson | null
+}
+
+export function fetchContracts(status: ContractTab) {
+  return getJson<{ ok: boolean; rows: ContractRow[] }>(`/api/admin/contracts?status=${status}`)
+}
+
+export async function fetchContract(id: string): Promise<ContractRow> {
+  const res = await getJson<{ ok: boolean; rows: ContractRow[] }>(
+    `/api/admin/contracts?id=${encodeURIComponent(id)}`,
+  )
+  if (!res.rows[0]) throw new Error('Contract not found')
+  return res.rows[0]
+}
+
+export type AdminUserDetail = {
+  id: string
+  name: string | null
+  email: string | null
+  phone: string | null
+  role: string | null
+  city: string | null
+  country: string | null
+  bio: string | null
+  profile_image_url: string | null
+  rating: number | null
+  created_at: string | null
+  verification_status: string | null
+  profile_photo_status: string | null
+  seller_onboarding_completed: boolean | null
+  company_name: string | null
+  last_sign_in_at: string | null
+  email_confirmed_at: string | null
+  banned_until: string | null
+}
+
+export async function fetchUser(id: string): Promise<AdminUserDetail> {
+  const res = await getJson<{ ok: boolean; user: AdminUserDetail }>(
+    `/api/admin/user?id=${encodeURIComponent(id)}`,
+  )
+  return res.user
 }
 
 export type CategoryRow = {
@@ -277,11 +335,11 @@ export type AdminUserRow = {
   bio: string | null
   profile_image_url: string | null
   rating: number | null
-  balance: number | null
   created_at: string | null
   verification_status: string | null
   profile_photo_status: string | null
   seller_onboarding_completed: boolean | null
+  company_name: string | null
   seller: { user_id: string; job_title: string | null } | null
   auth: {
     last_sign_in_at: string | null
@@ -375,17 +433,4 @@ export function formatLanguages(languages: unknown): string {
   if (!languages) return '—'
   if (Array.isArray(languages)) return languages.map(String).filter(Boolean).join(', ') || '—'
   return String(languages)
-}
-
-export function statusLabel(status: string | null | undefined): string {
-  switch (status) {
-    case 'verified':
-      return 'Accepted'
-    case 'pending':
-      return 'Pending'
-    case 'rejected':
-      return 'Rejected'
-    default:
-      return 'Not submitted'
-  }
 }

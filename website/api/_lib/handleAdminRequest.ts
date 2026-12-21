@@ -45,6 +45,7 @@ const MUTATING_ROUTES: Record<string, string> = {
   '/api/admin/users/delete': 'users-delete',
   '/api/admin/users-block': 'users-block',
   '/api/admin/users/block': 'users-block',
+  '/api/admin/report-update': 'report-update',
 }
 
 function fail(status: number, error: string): AdminResponse {
@@ -164,6 +165,8 @@ function auditDetail(action: string, body: unknown): Record<string, unknown> {
     case 'verification-review':
     case 'employer-verification-review':
       return { decision: str(b.decision), track: str(b.track) }
+    case 'report-update':
+      return { status: str(b.status) }
     default:
       return {}
   }
@@ -271,83 +274,37 @@ async function routeAdminRequest(
     }
 
     if (path === '/api/admin/overview' && method === 'GET') {
-      const [
-        pendingIdentity,
-        pendingProfilePhoto,
-        pendingEmployerIdentity,
-        pendingEmployerPhoto,
-        openReports,
-        unpaidCompleted,
-        activeContracts,
-      ] = await Promise.all([
-        sb
-          .from('seller_identity_verifications')
-          .select('user_id', { count: 'exact', head: true })
-          .eq('status', 'pending'),
-        sb
-          .from('profiles')
-          .select('id', { count: 'exact', head: true })
-          .eq('role', 'seller')
-          .eq('profile_photo_status', 'pending'),
-        sb
-          .from('employer_verifications')
-          .select('user_id', { count: 'exact', head: true })
-          .eq('status', 'pending'),
-        sb
-          .from('profiles')
-          .select('id', { count: 'exact', head: true })
-          .eq('role', 'client')
-          .eq('profile_photo_status', 'pending'),
-        sb
-          .from('user_reports')
-          .select('id', { count: 'exact', head: true })
-          .in('status', ['open', 'reviewing']),
-        sb
-          .from('orders')
-          .select('id', { count: 'exact', head: true })
-          .eq('status', 'completed')
-          .is('payment_received_at', null),
-        sb
-          .from('orders')
-          .select('id', { count: 'exact', head: true })
-          .in('status', ['active', 'delivered', 'cancellation_requested']),
+      const count = (table: string, column = 'id') =>
+        sb.from(table).select(column, { count: 'exact', head: true })
+
+      const results = await Promise.all([
+        // One per person (photo and/or document waiting), matching the queue.
+        count('profiles')
+          .in('role', ['seller', 'client'])
+          .or('profile_photo_status.eq.pending,verification_status.eq.pending'),
+        count('user_reports').in('status', ['open', 'reviewing']),
+        count('orders').eq('status', 'completed').is('payment_received_at', null),
+        count('orders').eq('status', 'cancellation_requested'),
+        count('orders').in('status', ['active', 'delivered']),
       ])
 
-      const errors = [
-        pendingIdentity.error,
-        pendingProfilePhoto.error,
-        openReports.error,
-        unpaidCompleted.error,
-        activeContracts.error,
-      ].filter(Boolean)
-
+      const errors = results.map((r) => r.error).filter(Boolean)
       if (errors.length) {
         console.error('[admin/overview]', errors.map((e) => e!.message).join('; '))
-        return {
-          status: 500,
-          body: { ok: false, error: 'Request failed' },
-        }
+        return fail(500, 'Request failed')
       }
 
-      const employerTableMissing = Boolean(
-        pendingEmployerIdentity.error || pendingEmployerPhoto.error,
-      )
-      const pendingEmployer = employerTableMissing
-        ? 0
-        : (pendingEmployerIdentity.count ?? 0) + (pendingEmployerPhoto.count ?? 0)
-
+      const [peopleWaiting, openReports, unpaidContracts, cancelContracts, activeContracts] =
+        results.map((r) => r.count ?? 0)
       return {
         status: 200,
         body: {
           ok: true,
-          pendingVerification:
-            (pendingIdentity.count ?? 0) + (pendingProfilePhoto.count ?? 0),
-          pendingIdentity: pendingIdentity.count ?? 0,
-          pendingProfilePhoto: pendingProfilePhoto.count ?? 0,
-          pendingEmployerVerification: pendingEmployer,
-          openReports: openReports.count ?? 0,
-          unpaidCompleted: unpaidCompleted.count ?? 0,
-          activeContracts: activeContracts.count ?? 0,
+          peopleWaiting,
+          openReports,
+          unpaidContracts,
+          cancelContracts,
+          activeContracts,
         },
       }
     }
@@ -360,6 +317,8 @@ async function routeAdminRequest(
           'id, name, email, phone, role, city, country, bio, profile_image_url, verification_status, verification_rejection_reason, profile_photo_status, profile_photo_rejection_reason, seller_onboarding_completed',
         )
         .eq('role', 'seller')
+        // Oldest accounts first, so a capped list never drops the longest waits at random.
+        .order('created_at', { ascending: true })
         .limit(200)
 
       if (status === 'pending') {
@@ -367,9 +326,8 @@ async function routeAdminRequest(
           'profile_photo_status.eq.pending,verification_status.eq.pending',
         )
       } else if (status === 'verified') {
-        profileQuery = profileQuery
-          .eq('profile_photo_status', 'verified')
-          .eq('verification_status', 'verified')
+        // The photo may be missing; the page leaves out waiting/rejected photos.
+        profileQuery = profileQuery.eq('verification_status', 'verified')
       } else if (status === 'rejected') {
         profileQuery = profileQuery.or(
           'profile_photo_status.eq.rejected,verification_status.eq.rejected',
@@ -457,7 +415,12 @@ async function routeAdminRequest(
         rejectionReason?: string
       }
 
-      if (!body.userId || !body.decision || !body.track) {
+      if (
+        !body.userId ||
+        !UUID_RE.test(body.userId) ||
+        !['verified', 'rejected'].includes(body.decision ?? '') ||
+        !['profile', 'identity'].includes(body.track ?? '')
+      ) {
         return {
           status: 400,
           body: {
@@ -466,7 +429,10 @@ async function routeAdminRequest(
           },
         }
       }
-      if (body.decision === 'rejected' && !body.rejectionReason?.trim()) {
+      if (
+        body.decision === 'rejected' &&
+        (typeof body.rejectionReason !== 'string' || !body.rejectionReason.trim())
+      ) {
         return { status: 400, body: { ok: false, error: 'rejectionReason required' } }
       }
 
@@ -519,6 +485,8 @@ async function routeAdminRequest(
           'id, name, email, phone, role, city, country, bio, profile_image_url, verification_status, verification_rejection_reason, profile_photo_status, profile_photo_rejection_reason, company_name, company_registration_number, company_website',
         )
         .eq('role', 'client')
+        // Oldest accounts first, so a capped list never drops the longest waits at random.
+        .order('created_at', { ascending: true })
         .limit(200)
 
       if (status === 'pending') {
@@ -526,9 +494,8 @@ async function routeAdminRequest(
           'profile_photo_status.eq.pending,verification_status.eq.pending',
         )
       } else if (status === 'verified') {
-        profileQuery = profileQuery
-          .eq('profile_photo_status', 'verified')
-          .eq('verification_status', 'verified')
+        // The photo may be missing; the page leaves out waiting/rejected photos.
+        profileQuery = profileQuery.eq('verification_status', 'verified')
       } else if (status === 'rejected') {
         profileQuery = profileQuery.or(
           'profile_photo_status.eq.rejected,verification_status.eq.rejected',
@@ -626,7 +593,12 @@ async function routeAdminRequest(
         rejectionReason?: string
       }
 
-      if (!body.userId || !body.decision || !body.track) {
+      if (
+        !body.userId ||
+        !UUID_RE.test(body.userId) ||
+        !['verified', 'rejected'].includes(body.decision ?? '') ||
+        !['profile', 'identity'].includes(body.track ?? '')
+      ) {
         return {
           status: 400,
           body: {
@@ -635,7 +607,10 @@ async function routeAdminRequest(
           },
         }
       }
-      if (body.decision === 'rejected' && !body.rejectionReason?.trim()) {
+      if (
+        body.decision === 'rejected' &&
+        (typeof body.rejectionReason !== 'string' || !body.rejectionReason.trim())
+      ) {
         return { status: 400, body: { ok: false, error: 'rejectionReason required' } }
       }
 
@@ -683,14 +658,16 @@ async function routeAdminRequest(
     }
 
     if (path === '/api/admin/reports' && method === 'GET') {
+      // Open: longest wait first. Handled: newest first.
+      const handled = req.searchParams.get('status') === 'handled'
       const { data, error } = await sb
         .from('user_reports')
         .select(
           'id, reporter_id, reported_user_id, reason, details, status, created_at, job_post_id, order_id',
         )
-        .in('status', ['open', 'reviewing'])
-        .order('created_at', { ascending: true })
-        .limit(50)
+        .in('status', handled ? ['resolved', 'dismissed'] : ['open', 'reviewing'])
+        .order('created_at', { ascending: !handled })
+        .limit(100)
 
       if (error) throw error
 
@@ -745,6 +722,19 @@ async function routeAdminRequest(
         }
       }
 
+      const jobIds = [
+        ...new Set(rows.map((r) => r.job_post_id).filter((id): id is string => Boolean(id))),
+      ]
+      const jobTitles = new Map<string, string | null>()
+      if (jobIds.length) {
+        const { data: jobs, error: jobsError } = await sb
+          .from('job_posts')
+          .select('id, title')
+          .in('id', jobIds)
+        if (jobsError) throw jobsError
+        for (const j of jobs ?? []) jobTitles.set(j.id, j.title ?? null)
+      }
+
       const blockPairs = rows
         .filter((r) => r.reporter_id && r.reported_user_id)
         .map((r) => ({
@@ -787,12 +777,119 @@ async function routeAdminRequest(
             ? profilesById.get(row.reported_user_id) ?? null
             : null,
           order,
+          job_title: row.job_post_id ? jobTitles.get(row.job_post_id) ?? null : null,
           unpaid_completed: unpaid,
           pair_blocked: pairKey ? blockedPairKeys.has(pairKey) : false,
         }
       })
 
       return { status: 200, body: { ok: true, rows: enriched } }
+    }
+
+    if (path === '/api/admin/report-update' && method === 'POST') {
+      const body = (req.body ?? {}) as { id?: unknown; status?: unknown }
+      const id = typeof body.id === 'string' ? body.id.trim() : ''
+      if (!UUID_RE.test(id)) return fail(400, 'Invalid report id')
+      if (!['resolved', 'dismissed', 'open'].includes(String(body.status))) {
+        return fail(400, 'Invalid report status')
+      }
+      const { data, error } = await sb
+        .from('user_reports')
+        .update({ status: body.status })
+        .eq('id', id)
+        .select('id')
+        .maybeSingle()
+      if (error) throw error
+      if (!data) return fail(404, 'Report not found')
+      return { status: 200, body: { ok: true } }
+    }
+
+    // Read-only: the employer and freelancer change contracts in the app.
+    if (path === '/api/admin/contracts' && method === 'GET') {
+      let query = sb
+        .from('orders')
+        .select(
+          'id, status, price, created_at, completed_at, payment_received_at, cancellation_requested_at, cancellation_requested_by, cancellation_reason_code, client_id, seller_id, job_offers!job_offer_id(price_basis, job_posts(title))',
+        )
+      const id = req.searchParams.get('id')
+      const status = req.searchParams.get('status') ?? 'unpaid'
+      if (id !== null) {
+        if (!UUID_RE.test(id)) return fail(400, 'Invalid contract id')
+        query = query.eq('id', id)
+      } else if (status === 'unpaid') {
+        query = query
+          .eq('status', 'completed')
+          .is('payment_received_at', null)
+          .order('completed_at', { ascending: true })
+      } else if (status === 'cancel') {
+        query = query
+          .eq('status', 'cancellation_requested')
+          .order('cancellation_requested_at', { ascending: true })
+      } else if (status === 'active') {
+        query = query
+          .in('status', ['active', 'delivered'])
+          .order('created_at', { ascending: false })
+      } else {
+        return fail(400, 'Invalid contract status')
+      }
+
+      const { data, error } = await query.limit(200)
+      if (error) throw error
+      const orders = data ?? []
+
+      const peopleIds = [...new Set(orders.flatMap((o) => [o.client_id, o.seller_id]))]
+      const people = new Map<string, unknown>()
+      if (peopleIds.length) {
+        const { data: profiles, error: profilesError } = await sb
+          .from('profiles')
+          .select('id, name, email, phone, role')
+          .in('id', peopleIds)
+        if (profilesError) throw profilesError
+        for (const p of profiles ?? []) people.set(p.id, p)
+      }
+
+      const first = (v: unknown) => (Array.isArray(v) ? v[0] : v) as Record<string, unknown> | null
+      const rows = orders.map(({ job_offers, ...order }) => {
+        const offer = first(job_offers)
+        return {
+          ...order,
+          title: (first(offer?.job_posts)?.title as string | undefined) ?? null,
+          price_basis: (offer?.price_basis as string | undefined) ?? null,
+          employer: people.get(order.client_id) ?? null,
+          freelancer: people.get(order.seller_id) ?? null,
+        }
+      })
+      return { status: 200, body: { ok: true, rows } }
+    }
+
+    if (path === '/api/admin/user' && method === 'GET') {
+      const id = req.searchParams.get('id') ?? ''
+      if (!UUID_RE.test(id)) return fail(400, 'Invalid user id')
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select(
+          'id, name, email, phone, role, city, country, bio, profile_image_url, rating, created_at, verification_status, profile_photo_status, seller_onboarding_completed, company_name',
+        )
+        .eq('id', id)
+        .maybeSingle()
+      if (error) throw error
+      if (!profile) return fail(404, 'User not found')
+
+      const { data: authData, error: authError } = await sb.auth.admin.getUserById(id)
+      if (authError) throw authError
+      const user = authData.user
+      return {
+        status: 200,
+        body: {
+          ok: true,
+          user: {
+            ...profile,
+            last_sign_in_at: user?.last_sign_in_at ?? null,
+            email_confirmed_at: user?.email_confirmed_at ?? null,
+            banned_until: (user as { banned_until?: string | null } | null)?.banned_until ?? null,
+          },
+        },
+      }
     }
 
     if (path === '/api/admin/categories' && method === 'GET') {
@@ -905,7 +1002,7 @@ async function routeAdminRequest(
       let query = sb
         .from('profiles')
         .select(
-          'id, name, email, phone, role, city, country, bio, profile_image_url, rating, balance, created_at, verification_status, profile_photo_status, seller_onboarding_completed',
+          'id, name, email, phone, role, city, country, bio, profile_image_url, rating, created_at, verification_status, profile_photo_status, seller_onboarding_completed, company_name',
         )
         .order('created_at', { ascending: false })
         .limit(300)
@@ -991,6 +1088,7 @@ async function routeAdminRequest(
             row.city,
             row.country,
             row.seller?.job_title,
+            row.company_name,
           ]
             .filter(Boolean)
             .join(' ')
